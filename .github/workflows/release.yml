@@ -125,7 +125,7 @@ jobs:
         if: always() && steps.key.outputs.present == 'true'
         run: rm -rf "$RUNNER_TEMP/gnupg"
 
-      - uses: actions/upload-pages-artifact@v4
+      - uses: actions/upload-pages-artifact@v5
         if: steps.build.outputs.built == 'true'
         with:
           path: ${{ runner.temp }}/site
