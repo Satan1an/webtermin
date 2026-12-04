@@ -1,0 +1,96 @@
+import { test, expect } from "@playwright/test";
+import { ADMIN, DOCKER_FIXTURE, apiLogin, uiLogin } from "./helpers";
+
+test.beforeEach(async ({ page }) => {
+  await uiLogin(page, ADMIN);
+});
+
+test("login lands on a rendered dashboard", async ({ page }) => {
+  await expect(page.getByRole("heading", { name: "Dashboard" })).toBeVisible();
+  // Metric cards are filled from /api/system/metrics.
+  await expect(page.getByText("CPU", { exact: true }).first()).toBeVisible();
+  await expect(page.getByText("Memory", { exact: true }).first()).toBeVisible();
+});
+
+test("services page lists webtermin.service", async ({ page }) => {
+  await page.goto("/services");
+  await expect(page.getByRole("heading", { name: "Services" })).toBeVisible();
+  await page.getByPlaceholder("Filter units…").fill("webtermin");
+  await expect(page.getByText("webtermin.service", { exact: true })).toBeVisible();
+});
+
+test("docker page lists the container started inside the stand", async ({ page }) => {
+  await page.goto("/docker");
+  await expect(page.getByRole("heading", { name: "Docker" })).toBeVisible();
+  await expect(page.getByText(DOCKER_FIXTURE, { exact: true }).first()).toBeVisible();
+});
+
+test("stack editor (Monaco) loads from the panel itself, with no CSP violations", async ({ page }) => {
+  // Regression: Monaco used to come from a CDN that the panel's CSP blocks,
+  // so the editor never rendered.
+  const errors: string[] = [];
+  page.on("console", (m) => m.type() === "error" && errors.push(m.text()));
+  await page.goto("/stacks");
+  await page.getByRole("button", { name: /Deploy stack/ }).click();
+  await expect(page.locator(".monaco-editor").first()).toBeVisible({ timeout: 20_000 });
+  expect(errors.filter((e) => e.includes("Content Security Policy"))).toEqual([]);
+});
+
+test("network page falls back to a read-only view without NetworkManager", async ({ page }) => {
+  await page.goto("/network");
+  await expect(page.getByText(/shown read-only from/)).toBeVisible();
+  await expect(page.getByRole("button", { name: /Install network-manager/ })).toBeVisible();
+});
+
+test("security page explains both scanners before anything is sent or installed", async ({ page }) => {
+  await page.goto("/security");
+  await expect(page.getByRole("heading", { name: "Security" })).toBeVisible();
+  // Online check: says what leaves the host and waits for the admin.
+  await expect(page.getByText(/sends the names and versions of the installed packages/)).toBeVisible();
+  await expect(page.getByRole("button", { name: /Allow and scan now/ })).toBeVisible();
+  // Offline scanner: disk cost stated up front; the stand has room, so nothing blocks it.
+  await expect(page.getByText(/It needs about 3\.0 GB of disk/)).toBeVisible();
+  await expect(page.getByText("This host cannot run the scanner:")).toHaveCount(0);
+  await expect(page.getByRole("button", { name: /Install offline scanner and scan/ })).toBeEnabled();
+});
+
+// Keep this last: it allows the online check, which the test above expects to be untouched.
+test("online CVE scan of the stand produces a ranked report", async ({ page }) => {
+  test.setTimeout(300_000);
+  await page.goto("/security");
+  await page.getByRole("button", { name: /Allow and scan now/ }).click();
+  // Real request to osv.dev for the stand's Debian packages.
+  await expect(page.getByText(/online check \(osv\.dev\)/)).toBeVisible({ timeout: 240_000 });
+  await expect(page.getByText("The last run failed.")).toHaveCount(0);
+  await expect(page.getByText(/^debian \d+/).first()).toBeVisible();
+  await page.getByRole("button", { name: /^Watch/ }).click();
+  // A stock Debian always carries unfixed low-severity CVEs (glibc, coreutils, …).
+  await expect(page.locator(".font-mono", { hasText: /^glibc$/ })).toBeVisible();
+});
+
+test("a finding can be acknowledged with a reason and the acknowledgement withdrawn", async ({ request }) => {
+  const headers = await apiLogin(request, ADMIN);
+  const report = await (await request.get("/api/security/report")).json();
+  const pkg = report.packages[0];
+  const cve = pkg.cves.find((c: { ack?: unknown }) => !c.ack).id;
+
+  const noNote = await request.post("/api/security/ack", { headers, data: { package: pkg.name, cves: [cve], note: " " } });
+  expect(noNote.status()).toBe(400);
+
+  const res = await request.post("/api/security/ack", { headers, data: { package: pkg.name, cves: [cve], note: "not reachable in the stand" } });
+  expect(res.status(), await res.text()).toBe(200);
+  const acked = (await res.json()).packages.find((p: { name: string }) => p.name === pkg.name);
+  expect(acked.acked).toBe(pkg.acked + 1);
+  expect(acked.cves.find((c: { id: string }) => c.id === cve).ack).toMatchObject({ by: ADMIN.username, note: "not reachable in the stand" });
+
+  // Who accepted what, and why, is in the audit log.
+  const audit: { action: string; outcome: string; target: string; detail: string }[] =
+    await (await request.get("/api/auth/audit")).json();
+  const entry = audit.find((e) => e.action === "security.ack" && e.outcome === "ok");
+  expect(entry?.target).toContain(cve);
+  expect(entry?.detail).toContain("not reachable in the stand");
+
+  const undo = await request.post("/api/security/unack", { headers, data: { package: pkg.name, cves: [cve] } });
+  expect(undo.status()).toBe(200);
+  expect((await undo.json()).packages.find((p: { name: string }) => p.name === pkg.name).acked).toBe(pkg.acked);
+});

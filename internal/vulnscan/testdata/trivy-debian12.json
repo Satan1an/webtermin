@@ -1,0 +1,3099 @@
+{
+ "SchemaVersion": 2,
+ "Metadata": {
+  "OS": {
+   "Family": "debian",
+   "Name": "12.4"
+  }
+ },
+ "Results": [
+  {
+   "Target": "rootfs (debian 12.4)",
+   "Class": "os-pkgs",
+   "Type": "debian",
+   "Packages": [
+    {
+     "Name": "apt",
+     "SrcName": "apt",
+     "Version": "2.6.1"
+    },
+    {
+     "Name": "bash",
+     "SrcName": "bash",
+     "Version": "5.2.15"
+    },
+    {
+     "Name": "libapt-pkg6.0",
+     "SrcName": "apt",
+     "Version": "2.6.1"
+    },
+    {
+     "Name": "libc-bin",
+     "SrcName": "glibc",
+     "Version": "2.36"
+    },
+    {
+     "Name": "libc6",
+     "SrcName": "glibc",
+     "Version": "2.36"
+    },
+    {
+     "Name": "libgnutls30",
+     "SrcName": "gnutls28",
+     "Version": "3.7.9"
+    },
+    {
+     "Name": "login",
+     "SrcName": "shadow",
+     "Version": "4.13+dfsg1"
+    },
+    {
+     "Name": "passwd",
+     "SrcName": "shadow",
+     "Version": "4.13+dfsg1"
+    },
+    {
+     "Name": "perl-base",
+     "SrcName": "perl",
+     "Version": "5.36.0"
+    },
+    {
+     "Name": "tar",
+     "SrcName": "tar",
+     "Version": "1.34+dfsg"
+    },
+    {
+     "Name": "zlib1g",
+     "SrcName": "zlib",
+     "Version": "1.2.13.dfsg"
+    }
+   ],
+   "Vulnerabilities": [
+    {
+     "VulnerabilityID": "CVE-2026-109518",
+     "PkgName": "apt",
+     "InstalledVersion": "2.6.1",
+     "FixedVersion": "2.6.2",
+     "Status": "fixed",
+     "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-109518",
+     "Title": "apt: apt: Remote code execution via hard link reuse during package download retries",
+     "Severity": "HIGH",
+     "CVSS": {
+      "redhat": {
+       "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H",
+       "V3Score": 8.1
+      }
+     }
+    },
+    {
+     "VulnerabilityID": "CVE-2011-3374",
+     "PkgName": "apt",
+     "InstalledVersion": "2.6.1",
+     "Status": "affected",
+     "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2011-3374",
+     "Title": "It was found that apt-key in apt, all versions, do not correctly valid ...",
+     "Severity": "LOW",
+     "CVSS": {
+      "nvd": {
+       "V2Vector": "AV:N/AC:M/Au:N/C:N/I:P/A:N",
+       "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:L/A:N",
+       "V2Score": 4.3,
+       "V3Score": 3.7
+      }
+     }
+    },
+    {
+     "VulnerabilityID": "TEMP-0841856-B18BAF",
+     "PkgName": "bash",
+     "InstalledVersion": "5.2.15-2+b2",
+     "Status": "affected",
+     "PrimaryURL": "https://security-tracker.debian.org/tracker/TEMP-0841856-B18BAF",
+     "Title": "[Privilege escalation possible to other user than root]",
+     "Severity": "LOW"
+    },
+    {
+     "VulnerabilityID": "CVE-2026-109518",
+     "PkgName": "libapt-pkg6.0",
+     "InstalledVersion": "2.6.1",
+     "FixedVersion": "2.6.2",
+     "Status": "fixed",
+     "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-109518",
+     "Title": "apt: apt: Remote code execution via hard link reuse during package download retries",
+     "Severity": "HIGH",
+     "CVSS": {
+      "redhat": {
+       "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H",
+       "V3Score": 8.1
+      }
+     }
+    },
+    {
+     "VulnerabilityID": "CVE-2011-3374",
+     "PkgName": "libapt-pkg6.0",
+     "InstalledVersion": "2.6.1",
+     "Status": "affected",
+     "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2011-3374",
+     "Title": "It was found that apt-key in apt, all versions, do not correctly valid ...",
+     "Severity": "LOW",
+     "CVSS": {
+      "nvd": {
+       "V2Vector": "AV:N/AC:M/Au:N/C:N/I:P/A:N",
+       "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:L/A:N",
+       "V2Score": 4.3,
+       "V3Score": 3.7
+      }
+     }
+    },
+    {
+     "VulnerabilityID": "CVE-2023-6246",
+     "PkgName": "libc-bin",
+     "InstalledVersion": "2.36-9+deb12u3",
+     "FixedVersion": "2.36-9+deb12u4",
+     "Status": "fixed",
+     "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2023-6246",
+     "Title": "glibc: heap-based buffer overflow in __vsyslog_internal()",
+     "Severity": "HIGH",
+     "CVSS": {
+      "nvd": {
+       "V3Vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+       "V3Score": 7.8
+      },
+      "redhat": {
+       "V3Vector": "CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+       "V3Score": 8.4
+      }
+     }
+    },
+    {
+     "VulnerabilityID": "CVE-2023-6779",
+     "PkgName": "libc-bin",
+     "InstalledVersion": "2.36-9+deb12u3",
+     "FixedVersion": "2.36-9+deb12u4",
+     "Status": "fixed",
+     "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2023-6779",
+     "Title": "glibc: off-by-one heap-based buffer overflow in __vsyslog_internal()",
+     "Severity": "HIGH",
+     "CVSS": {
+      "nvd": {
+       "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+       "V3Score": 7.5
+      },
+      "redhat": {
+       "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:H",
+       "V3Score": 8.2
+      }
+     }
+    },
+    {
+     "VulnerabilityID": "CVE-2024-2961",
+     "PkgName": "libc-bin",
+     "InstalledVersion": "2.36-9+deb12u3",
+     "FixedVersion": "2.36-9+deb12u6",
+     "Status": "fixed",
+     "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2024-2961",
+     "Title": "glibc: Out of bounds write in iconv may lead to remote code execution",
+     "Severity": "HIGH",
+     "CVSS": {
+      "julia": {
+       "V3Vector": "CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:H",
+       "V3Score": 7.3
+      },
+      "redhat": {
+       "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+       "V3Score": 8.8
+      }
+     }
+    },
+    {
+     "VulnerabilityID": "CVE-2024-33599",
+     "PkgName": "libc-bin",
+     "InstalledVersion": "2.36-9+deb12u3",
+     "FixedVersion": "2.36-9+deb12u7",
+     "Status": "fixed",
+     "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2024-33599",
+     "Title": "glibc: stack-based buffer overflow in netgroup cache",
+     "Severity": "HIGH",
+     "CVSS": {
+      "julia": {
+       "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H",
+       "V3Score": 8.1
+      },
+      "redhat": {
+       "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:L/A:H",
+       "V3Score": 7.6
+      }
+     }
+    },
+    {
+     "VulnerabilityID": "CVE-2023-6780",
+     "PkgName": "libc-bin",
+     "InstalledVersion": "2.36-9+deb12u3",
+     "FixedVersion": "2.36-9+deb12u4",
+     "Status": "fixed",
+     "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2023-6780",
+     "Title": "glibc: integer overflow in __vsyslog_internal()",
+     "Severity": "MEDIUM",
+     "CVSS": {
+      "nvd": {
+       "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L",
+       "V3Score": 5.3
+      },
+      "redhat": {
+       "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L",
+       "V3Score": 5.3
+      }
+     }
+    },
+    {
+     "VulnerabilityID": "CVE-2024-33600",
+     "PkgName": "libc-bin",
+     "InstalledVersion": "2.36-9+deb12u3",
+     "FixedVersion": "2.36-9+deb12u7",
+     "Status": "fixed",
+     "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2024-33600",
+     "Title": "glibc: null pointer dereferences after failed netgroup cache insertion",
+     "Severity": "MEDIUM",
+     "CVSS": {
+      "julia": {
+       "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H",
+       "V3Score": 5.9
+      },
+      "redhat": {
+       "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L",
+       "V3Score": 5.3
+      }
+     }
+    },
+    {
+     "VulnerabilityID": "CVE-2025-0395",
+     "PkgName": "libc-bin",
+     "InstalledVersion": "2.36-9+deb12u3",
+     "FixedVersion": "2.36-9+deb12u10",
+     "Status": "fixed",
+     "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2025-0395",
+     "Title": "glibc: buffer overflow in the GNU C Library's assert()",
+     "Severity": "MEDIUM",
+     "CVSS": {
+      "redhat": {
+       "V3Vector": "CVSS:3.1/AV:L/AC:H/PR:L/UI:R/S:U/C:L/I:L/A:H",
+       "V3Score": 5.5
+      }
+     }
+    },
+    {
+     "VulnerabilityID": "CVE-2025-4802",
+     "PkgName": "libc-bin",
+     "InstalledVersion": "2.36-9+deb12u3",
+     "FixedVersion": "2.36-9+deb12u11",
+     "Status": "fixed",
+     "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2025-4802",
+     "Title": "glibc: static setuid binary dlopen may incorrectly search LD_LIBRARY_PATH",
+     "Severity": "MEDIUM",
+     "CVSS": {
+      "julia": {
+       "V3Vector": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
+       "V3Score": 7.8
+      },
+      "redhat": {
+       "V3Vector": "CVSS:3.1/AV:L/AC:H/PR:N/UI:R/S:U/C:H/I:H/A:H",
+       "V3Score": 7
+      }
+     }
+    },
+    {
+     "VulnerabilityID": "CVE-2025-8058",
+     "PkgName": "libc-bin",
+     "InstalledVersion": "2.36-9+deb12u3",
+     "FixedVersion": "2.36-9+deb12u13",
+     "Status": "fixed",
+     "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2025-8058",
+     "Title": "glibc: Double free in glibc",
+     "Severity": "MEDIUM",
+     "CVSS": {
+      "redhat": {
+       "V3Vector": "CVSS:3.1/AV:L/AC:H/PR:L/UI:R/S:U/C:L/I:L/A:L",
+       "V3Score": 4.2
+      }
+     }
+    },
+    {
+     "VulnerabilityID": "CVE-2026-0915",
+     "PkgName": "libc-bin",
+     "InstalledVersion": "2.36-9+deb12u3",
+     "FixedVersion": "2.36-9+deb12u14",
+     "Status": "fixed",
+     "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-0915",
+     "Title": "glibc: glibc: Information disclosure via zero-valued network query",
+     "Severity": "MEDIUM",
+     "CVSS": {
+      "julia": {
+       "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+       "V3Score": 7.5
+      },
+      "redhat": {
+       "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
+       "V3Score": 5.3
+      }
+     }
+    },
+    {
+     "VulnerabilityID": "CVE-2026-115819",
+     "PkgName": "libc-bin",
+     "InstalledVersion": "2.36-9+deb12u3",
+     "Status": "affected",
+     "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-115819",
+     "Title": "glibc: glibc: Memory corruption via out-of-bounds write in wide scanf functions",
+     "Severity": "MEDIUM",
+     "CVSS": {
+      "redhat": {
+       "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:L/A:L",
+       "V3Score": 4.8
+      }
+     }
+    },
+    {
+     "VulnerabilityID": "CVE-2026-121757",
+     "PkgName": "libc-bin",
+     "InstalledVersion": "2.36-9+deb12u3",
+     "Status": "affected",
+     "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-121757",
+     "Title": "glibc: glibc: Denial of Service via out-of-bounds read in CP949 character conversion",
+     "Severity": "MEDIUM",
+     "CVSS": {
+      "redhat": {
+       "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H",
+       "V3Score": 5.9
+      }
+     }
+    },
+    {
+     "VulnerabilityID": "CVE-2026-121758",
+     "PkgName": "libc-bin",
+     "InstalledVersion": "2.36-9+deb12u3",
+     "Status": "affected",
+     "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-121758",
+     "Title": "glibc: glibc: Denial of Service via out-of-bounds read in ISO-2022-CN-EXT decoder",
+     "Severity": "MEDIUM",
+     "CVSS": {
+      "redhat": {
+       "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H",
+       "V3Score": 5.9
+      }
+     }
+    },
+    {
+     "VulnerabilityID": "CVE-2026-124024",
+     "PkgName": "libc-bin",
+     "InstalledVersion": "2.36-9+deb12u3",
+     "Status": "affected",
+     "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-124024",
+     "Title": "Converting crafted input from UCS-4 to IBM1390 or IBM1399 character en ...",
+     "Severity": "MEDIUM"
+    },
+    {
+     "VulnerabilityID": "CVE-2026-18374",
+     "PkgName": "libc-bin",
+     "InstalledVersion": "2.36-9+deb12u3",
+     "Status": "fix_deferred",
+     "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-18374",
+     "Title": "glibc: glibc: Heap buffer overflow via attacker-controlled fopen mode string",
+     "Severity": "MEDIUM",
+     "CVSS": {
+      "redhat": {
+       "V3Vector": "CVSS:3.1/AV:L/AC:H/PR:N/UI:N/S:U/C:L/I:L/A:L",
+       "V3Score": 4.9
+      }
+     }
+    },
+    {
+     "VulnerabilityID": "CVE-2026-19499",
+     "PkgName": "libc-bin",
+     "InstalledVersion": "2.36-9+deb12u3",
+     "Status": "fix_deferred",
+     "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-19499",
+     "Title": "glibc: Buffer Overflow in strfmon right-justification padding",
+     "Severity": "MEDIUM",
+     "CVSS": {
+      "redhat": {
+       "V3Vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:R/S:U/C:L/I:H/A:H",
+       "V3Score": 6.8
+      }
+     }
+    },
+    {
+     "VulnerabilityID": "CVE-2026-19542",
+     "PkgName": "libc-bin",
+     "InstalledVersion": "2.36-9+deb12u3",
+     "Status": "fix_deferred",
+     "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-19542",
+     "Title": "glibc: Fix out-of-bounds array write in tdelete",
+     "Severity": "MEDIUM",
+     "CVSS": {
+      "redhat": {
+       "V3Vector": "CVSS:3.1/AV:L/AC:H/PR:L/UI:R/S:U/C:L/I:L/A:L",
+       "V3Score": 4.2
+      }
+     }
+    },
+    {
+     "VulnerabilityID": "CVE-2026-4046",
+     "PkgName": "libc-bin",
+     "InstalledVersion": "2.36-9+deb12u3",
+     "FixedVersion": "2.36-9+deb12u14",
+     "Status": "fixed",
+     "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-4046",
+     "Title": "glibc: glibc: Denial of Service via iconv() function with specific character sets",
+     "Severity": "MEDIUM",
+     "CVSS": {
+      "julia": {
+       "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+       "V3Score": 7.5
+      },
+      "redhat": {
+       "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L",
+       "V3Score": 5.3
+      }
+     }
+    },
+    {
+     "VulnerabilityID": "CVE-2026-4437",
+     "PkgName": "libc-bin",
+     "InstalledVersion": "2.36-9+deb12u3",
+     "FixedVersion": "2.36-9+deb12u14",
+     "Status": "fixed",
+     "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-4437",
+     "Title": "glibc: glibc: Incorrect DNS response parsing via crafted DNS server response",
+     "Severity": "MEDIUM",
+     "CVSS": {
+      "julia": {
+       "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+       "V3Score": 7.5
+      },
+      "redhat": {
+       "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:L",
+       "V3Score": 6.5
+      }
+     }
+    },
+    {
+     "VulnerabilityID": "CVE-2026-5435",
+     "PkgName": "libc-bin",
+     "InstalledVersion": "2.36-9+deb12u3",
+     "Status": "affected",
+     "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-5435",
+     "Title": "glibc: glibc: Out-of-bounds write via TSIG record processing",
+     "Severity": "MEDIUM",
+     "CVSS": {
+      "julia": {
+       "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:L",
+       "V3Score": 7.3
+      },
+      "redhat": {
+       "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:L/I:N/A:H",
+       "V3Score": 5.9
+      }
+     }
+    },
+    {
+     "VulnerabilityID": "CVE-2026-5450",
+     "PkgName": "libc-bin",
+     "InstalledVersion": "2.36-9+deb12u3",
+     "Status": "affected",
+     "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-5450",
+     "Title": "glibc: glibc: Heap Buffer Overflow in `scanf` with `%mc` format specifier and large width",
+     "Severity": "MEDIUM",
+     "CVSS": {
+      "julia": {
+       "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+       "V3Score": 9.8
+      },
+      "redhat": {
+       "V3Vector": "CVSS:3.1/AV:L/AC:H/PR:L/UI:R/S:U/C:N/I:L/A:H",
+       "V3Score": 5
+      }
+     }
+    },
+    {
+     "VulnerabilityID": "CVE-2026-5928",
+     "PkgName": "libc-bin",
+     "InstalledVersion": "2.36-9+deb12u3",
+     "Status": "affected",
+     "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-5928",
+     "Title": "glibc: glibc: Information disclosure or denial of service via ungetwc function with specific wide character encodings",
+     "Severity": "MEDIUM",
+     "CVSS": {
+      "julia": {
+       "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+       "V3Score": 7.5
+      },
+      "redhat": {
+       "V3Vector": "CVSS:3.1/AV:L/AC:H/PR:L/UI:R/S:U/C:L/I:N/A:H",
+       "V3Score": 5
+      }
+     }
+    },
+    {
+     "VulnerabilityID": "CVE-2026-6238",
+     "PkgName": "libc-bin",
+     "InstalledVersion": "2.36-9+deb12u3",
+     "Status": "affected",
+     "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-6238",
+     "Title": "glibc: glibc: Application crash or uninitialized memory read via crafted DNS response",
+     "Severity": "MEDIUM",
+     "CVSS": {
+      "julia": {
+       "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:L",
+       "V3Score": 6.5
+      },
+      "redhat": {
+       "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:N/A:H",
+       "V3Score": 6.5
+      }
+     }
+    },
+    {
+     "VulnerabilityID": "CVE-2026-6368",
+     "PkgName": "libc-bin",
+     "InstalledVersion": "2.36-9+deb12u3",
+     "Status": "fix_deferred",
+     "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-6368",
+     "Title": "glibc: glibc: Process abort due to invalid memory in wordexp",
+     "Severity": "MEDIUM",
+     "CVSS": {
+      "redhat": {
+       "V3Vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H",
+       "V3Score": 5.5
+      }
+     }
+    },
+    {
+     "VulnerabilityID": "CVE-2026-6791",
+     "PkgName": "libc-bin",
+     "InstalledVersion": "2.36-9+deb12u3",
+     "Status": "fix_deferred",
+     "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-6791",
+     "Title": "glibc: Glibc: Denial of Service via stack exhaustion during tilde expansion",
+     "Severity": "MEDIUM",
+     "CVSS": {
+      "redhat": {
+       "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H",
+       "V3Score": 5.9
+      }
+     }
+    },
+    {
+     "VulnerabilityID": "CVE-2026-77117",
+     "PkgName": "libc-bin",
+     "InstalledVersion": "2.36-9+deb12u3",
+     "Status": "fix_deferred",
+     "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-77117",
+     "Title": "glibc: Non-progress DoS in SHIFT_JISX0213 -&gt",
+     "Severity": "MEDIUM",
+     "CVSS": {
+      "redhat": {
+       "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H",
+       "V3Score": 5.9
+      }
+     }
+    },
+    {
+     "VulnerabilityID": "CVE-2026-80489",
+     "PkgName": "libc-bin",
+     "InstalledVersion": "2.36-9+deb12u3",
+     "Status": "fix_deferred",
+     "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-80489",
+     "Title": "glibc: Non-progress DoS in EUC_JISX0213 -> UCS-4 conversion state",
+     "Severity": "MEDIUM",
+     "CVSS": {
+      "redhat": {
+       "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H",
+       "V3Score": 5.9
+      }
+     }
+    },
+    {
+     "VulnerabilityID": "CVE-2026-84243",
+     "PkgName": "libc-bin",
+     "InstalledVersion": "2.36-9+deb12u3",
+     "Status": "affected",
+     "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-84243",
+     "Title": "glibc: glibc: Arbitrary code execution via directory traversal in LANGUAGE environment variable",
+     "Severity": "MEDIUM",
+     "CVSS": {
+      "redhat": {
+       "V3Vector": "CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H",
+       "V3Score": 7
+      }
+     }
+    },
+    {
+     "VulnerabilityID": "CVE-2026-8674",
+     "PkgName": "libc-bin",
+     "InstalledVersion": "2.36-9+deb12u3",
+     "Status": "fix_deferred",
+     "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-8674",
+     "Title": "glibc: glibc DNS stub resolver: Denial of Service via long search domain in configuration",
+     "Severity": "MEDIUM",
+     "CVSS": {
+      "redhat": {
+       "V3Vector": "CVSS:3.1/AV:A/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H",
+       "V3Score": 5.3
+      }
+     }
+    },
+    {
+     "VulnerabilityID": "CVE-2026-86805",
+     "PkgName": "libc-bin",
+     "InstalledVersion": "2.36-9+deb12u3",
+     "Status": "affected",
+     "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-86805",
+     "Title": "glibc: glibc: Privilege escalation and arbitrary code execution via TOCTOU race condition in dynamic loader",
+     "Severity": "MEDIUM",
+     "CVSS": {
+      "redhat": {
+       "V3Vector": "CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H",
+       "V3Score": 7
+      }
+     }
+    },
+    {
+     "VulnerabilityID": "CVE-2026-89092",
+     "PkgName": "libc-bin",
+     "InstalledVersion": "2.36-9+deb12u3",
+     "Status": "fix_deferred",
+     "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-89092",
+     "Title": "glibc: nscd stack overflow leads to degraded DNS resolution",
+     "Severity": "MEDIUM",
+     "CVSS": {
+      "redhat": {
+       "V3Vector": "CVSS:3.1/AV:A/AC:H/PR:N/UI:N/S:U/C:N/I:L/A:L",
+       "V3Score": 4.2
+      }
+     }
+    },
+    {
+     "VulnerabilityID": "CVE-2026-95818",
+     "PkgName": "libc-bin",
+     "InstalledVersion": "2.36-9+deb12u3",
+     "Status": "affected",
+     "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-95818",
+     "Title": "glibc: glibc: Local attacker can cause denial of service and information disclosure via stack-based buffer overflow.",
+     "Severity": "MEDIUM",
+     "CVSS": {
+      "redhat": {
+       "V3Vector": "CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H",
+       "V3Score": 7
+      }
+     }
+    },
+    {
+     "VulnerabilityID": "CVE-2010-4756",
+     "PkgName": "libc-bin",
+     "InstalledVersion": "2.36-9+deb12u3",
+     "Status": "affected",
+     "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2010-4756",
+     "Title": "glibc: glob implementation can cause excessive CPU and memory consumption due to crafted glob expressions",
+     "Severity": "LOW",
+     "CVSS": {
+      "nvd": {
+       "V2Vector": "AV:N/AC:L/Au:S/C:N/I:N/A:P",
+       "V2Score": 4
+      },
+      "redhat": {
+       "V2Vector": "AV:N/AC:L/Au:N/C:N/I:N/A:P",
+       "V2Score": 5
+      }
+     }
+    },
+    {
+     "VulnerabilityID": "CVE-2018-20796",
+     "PkgName": "libc-bin",
+     "InstalledVersion": "2.36-9+deb12u3",
+     "Status": "affected",
+     "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2018-20796",
+     "Title": "glibc: uncontrolled recursion in function check_dst_limits_calc_pos_1 in posix/regexec.c",
+     "Severity": "LOW",
+     "CVSS": {
+      "julia": {
+       "V3Vector": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+       "V3Score": 7.5
+      },
+      "nvd": {
+       "V2Vector": "AV:N/AC:L/Au:N/C:N/I:N/A:P",
+       "V3Vector": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+       "V2Score": 5,
+       "V3Score": 7.5
+      },
+      "redhat": {
+       "V3Vector": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L",
+       "V3Score": 5.3
+      }
+     }
+    },
+    {
+     "VulnerabilityID": "CVE-2019-1010022",
+     "PkgName": "libc-bin",
+     "InstalledVersion": "2.36-9+deb12u3",
+     "Status": "affected",
+     "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2019-1010022",
+     "Title": "glibc: stack guard protection bypass",
+     "Severity": "LOW",
+     "CVSS": {
+      "nvd": {
+       "V2Vector": "AV:N/AC:L/Au:N/C:P/I:P/A:P",
+       "V3Vector": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+       "V2Score": 7.5,
+       "V3Score": 9.8
+      }
+     }
+    },
+    {
+     "VulnerabilityID": "CVE-2019-1010023",
+     "PkgName": "libc-bin",
+     "InstalledVersion": "2.36-9+deb12u3",
+     "Status": "affected",
+     "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2019-1010023",
+     "Title": "glibc: running ldd on malicious ELF leads to code execution because of wrong size computation",
+     "Severity": "LOW",
+     "CVSS": {
+      "nvd": {
+       "V2Vector": "AV:N/AC:M/Au:N/C:P/I:P/A:P",
+       "V3Vector": "CVSS:3.0/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
+       "V2Score": 6.8,
+       "V3Score": 8.8
+      },
+      "redhat": {
+       "V3Vector": "CVSS:3.0/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
+       "V3Score": 7.8
+      }
+     }
+    },
+    {
+     "VulnerabilityID": "CVE-2019-1010024",
+     "PkgName": "libc-bin",
+     "InstalledVersion": "2.36-9+deb12u3",
+     "Status": "affected",
+     "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2019-1010024",
+     "Title": "glibc: ASLR bypass using cache of thread stack and heap",
+     "Severity": "LOW",
+     "CVSS": {
+      "nvd": {
+       "V2Vector": "AV:N/AC:L/Au:N/C:P/I:N/A:N",
+       "V3Vector": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
+       "V2Score": 5,
+       "V3Score": 5.3
+      },
+      "redhat": {
+       "V3Vector": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
+       "V3Score": 5.3
+      }
+     }
+    },
+    {
+     "VulnerabilityID": "CVE-2019-1010025",
+     "PkgName": "libc-bin",
+     "InstalledVersion": "2.36-9+deb12u3",
+     "Status": "affected",
+     "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2019-1010025",
+     "Title": "glibc: information disclosure of heap addresses of pthread_created thread",
+     "Severity": "LOW",
+     "CVSS": {
+      "nvd": {
+       "V2Vector": "AV:N/AC:L/Au:N/C:P/I:N/A:N",
+       "V3Vector": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
+       "V2Score": 5,
+       "V3Score": 5.3
+      },
+      "redhat": {
+       "V3Vector": "CVSS:3.0/AV:L/AC:H/PR:N/UI:N/S:U/C:L/I:N/A:N",
+       "V3Score": 2.9
+      }
+     }
+    },
+    {
+     "VulnerabilityID": "CVE-2019-9192",
+     "PkgName": "libc-bin",
+     "InstalledVersion": "2.36-9+deb12u3",
+     "Status": "affected",
+     "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2019-9192",
+     "Title": "glibc: uncontrolled recursion in function check_dst_limits_calc_pos_1 in posix/regexec.c",
+     "Severity": "LOW",
+     "CVSS": {
+      "nvd": {
+       "V2Vector": "AV:N/AC:L/Au:N/C:N/I:N/A:P",
+       "V3Vector": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+       "V2Score": 5,
+       "V3Score": 7.5
+      },
+      "redhat": {
+       "V3Vector": "CVSS:3.0/AV:L/AC:L/PR:L/UI:R/S:U/C:N/I:N/A:L",
+       "V3Score": 2.8
+      }
+     }
+    },
+    {
+     "VulnerabilityID": "CVE-2024-33601",
+     "PkgName": "libc-bin",
+     "InstalledVersion": "2.36-9+deb12u3",
+     "FixedVersion": "2.36-9+deb12u7",
+     "Status": "fixed",
+     "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2024-33601",
+     "Title": "glibc: netgroup cache may terminate daemon on memory allocation failure",
+     "Severity": "LOW",
+     "CVSS": {
+      "julia": {
+       "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:L",
+       "V3Score": 7.3
+      },
+      "redhat": {
+       "V3Vector": "CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L",
+       "V3Score": 4
+      }
+     }
+    },
+    {
+     "VulnerabilityID": "CVE-2024-33602",
+     "PkgName": "libc-bin",
+     "InstalledVersion": "2.36-9+deb12u3",
+     "FixedVersion": "2.36-9+deb12u7",
+     "Status": "fixed",
+     "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2024-33602",
+     "Title": "glibc: netgroup cache assumes NSS callback uses in-buffer strings",
+     "Severity": "LOW",
+     "CVSS": {
+      "julia": {
+       "V3Vector": "CVSS:3.1/AV:L/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H",
+       "V3Score": 7.4
+      },
+      "redhat": {
+       "V3Vector": "CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L",
+       "V3Score": 4
+      }
+     }
+    },
+    {
+     "VulnerabilityID": "CVE-2025-15281",
+     "PkgName": "libc-bin",
+     "InstalledVersion": "2.36-9+deb12u3",
+     "FixedVersion": "2.36-9+deb12u14",
+     "Status": "fixed",
+     "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2025-15281",
+     "Title": "glibc: wordexp with WRDE_REUSE and WRDE_APPEND may return uninitialized memory",
+     "Severity": "LOW",
+     "CVSS": {
+      "julia": {
+       "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+       "V3Score": 7.5
+      },
+      "redhat": {
+       "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H",
+       "V3Score": 5.9
+      }
+     }
+    },
+    {
+     "VulnerabilityID": "CVE-2026-0861",
+     "PkgName": "libc-bin",
+     "InstalledVersion": "2.36-9+deb12u3",
+     "FixedVersion": "2.36-9+deb12u14",
+     "Status": "fixed",
+     "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-0861",
+     "Title": "glibc: Integer overflow in memalign leads to heap corruption",
+     "Severity": "LOW",
+     "CVSS": {
+      "julia": {
+       "V3Vector": "CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+       "V3Score": 8.4
+      },
+      "redhat": {
+       "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H",
+       "V3Score": 8.1
+      }
+     }
+    },
+    {
+     "VulnerabilityID": "CVE-2026-100290",
+     "PkgName": "libc-bin",
+     "InstalledVersion": "2.36-9+deb12u3",
+     "Status": "affected",
+     "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-100290",
+     "Title": "glibc: glibc: Denial of Service via memory allocation failure during regular expression processing",
+     "Severity": "LOW",
+     "CVSS": {
+      "redhat": {
+       "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:L",
+       "V3Score": 3.7
+      }
+     }
+    },
+    {
+     "VulnerabilityID": "CVE-2026-126765",
+     "PkgName": "libc-bin",
+     "InstalledVersion": "2.36-9+deb12u3",
+     "Status": "affected",
+     "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-126765",
+     "Title": "glibc: glibc: Denial of Service via double free in glob functions",
+     "Severity": "LOW",
+     "CVSS": {
+      "redhat": {
+       "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:L",
+       "V3Score": 3.7
+      }
+     }
+    },
+    {
+     "VulnerabilityID": "CVE-2026-4438",
+     "PkgName": "libc-bin",
+     "InstalledVersion": "2.36-9+deb12u3",
+     "FixedVersion": "2.36-9+deb12u14",
+     "Status": "fixed",
+     "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-4438",
+     "Title": "glibc: glibc: Invalid DNS hostname returned via gethostbyaddr functions",
+     "Severity": "LOW",
+     "CVSS": {
+      "julia": {
+       "V3Vector": "CVSS:3.1/AV:A/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:N",
+       "V3Score": 5.4
+      },
+      "redhat": {
+       "V3Vector": "CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N",
+       "V3Score": 4
+      }
+     }
+    },
+    {
+     "VulnerabilityID": "CVE-2026-97399",
+     "PkgName": "libc-bin",
+     "InstalledVersion": "2.36-9+deb12u3",
+     "Status": "affected",
+     "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-97399",
+     "Title": "glibc: glibc: Denial of Service via out-of-bounds read in strncasecmp",
+     "Severity": "LOW",
+     "CVSS": {
+      "redhat": {
+       "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:L",
+       "V3Score": 3.7
+      }
+     }
+    },
+    {
+     "VulnerabilityID": "CVE-2023-6246",
+     "PkgName": "libc6",
+     "InstalledVersion": "2.36-9+deb12u3",
+     "FixedVersion": "2.36-9+deb12u4",
+     "Status": "fixed",
+     "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2023-6246",
+     "Title": "glibc: heap-based buffer overflow in __vsyslog_internal()",
+     "Severity": "HIGH",
+     "CVSS": {
+      "nvd": {
+       "V3Vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+       "V3Score": 7.8
+      },
+      "redhat": {
+       "V3Vector": "CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+       "V3Score": 8.4
+      }
+     }
+    },
+    {
+     "VulnerabilityID": "CVE-2023-6779",
+     "PkgName": "libc6",
+     "InstalledVersion": "2.36-9+deb12u3",
+     "FixedVersion": "2.36-9+deb12u4",
+     "Status": "fixed",
+     "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2023-6779",
+     "Title": "glibc: off-by-one heap-based buffer overflow in __vsyslog_internal()",
+     "Severity": "HIGH",
+     "CVSS": {
+      "nvd": {
+       "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+       "V3Score": 7.5
+      },
+      "redhat": {
+       "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:H",
+       "V3Score": 8.2
+      }
+     }
+    },
+    {
+     "VulnerabilityID": "CVE-2024-2961",
+     "PkgName": "libc6",
+     "InstalledVersion": "2.36-9+deb12u3",
+     "FixedVersion": "2.36-9+deb12u6",
+     "Status": "fixed",
+     "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2024-2961",
+     "Title": "glibc: Out of bounds write in iconv may lead to remote code execution",
+     "Severity": "HIGH",
+     "CVSS": {
+      "julia": {
+       "V3Vector": "CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:H",
+       "V3Score": 7.3
+      },
+      "redhat": {
+       "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+       "V3Score": 8.8
+      }
+     }
+    },
+    {
+     "VulnerabilityID": "CVE-2024-33599",
+     "PkgName": "libc6",
+     "InstalledVersion": "2.36-9+deb12u3",
+     "FixedVersion": "2.36-9+deb12u7",
+     "Status": "fixed",
+     "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2024-33599",
+     "Title": "glibc: stack-based buffer overflow in netgroup cache",
+     "Severity": "HIGH",
+     "CVSS": {
+      "julia": {
+       "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H",
+       "V3Score": 8.1
+      },
+      "redhat": {
+       "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:L/A:H",
+       "V3Score": 7.6
+      }
+     }
+    },
+    {
+     "VulnerabilityID": "CVE-2023-6780",
+     "PkgName": "libc6",
+     "InstalledVersion": "2.36-9+deb12u3",
+     "FixedVersion": "2.36-9+deb12u4",
+     "Status": "fixed",
+     "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2023-6780",
+     "Title": "glibc: integer overflow in __vsyslog_internal()",
+     "Severity": "MEDIUM",
+     "CVSS": {
+      "nvd": {
+       "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L",
+       "V3Score": 5.3
+      },
+      "redhat": {
+       "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L",
+       "V3Score": 5.3
+      }
+     }
+    },
+    {
+     "VulnerabilityID": "CVE-2024-33600",
+     "PkgName": "libc6",
+     "InstalledVersion": "2.36-9+deb12u3",
+     "FixedVersion": "2.36-9+deb12u7",
+     "Status": "fixed",
+     "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2024-33600",
+     "Title": "glibc: null pointer dereferences after failed netgroup cache insertion",
+     "Severity": "MEDIUM",
+     "CVSS": {
+      "julia": {
+       "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H",
+       "V3Score": 5.9
+      },
+      "redhat": {
+       "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L",
+       "V3Score": 5.3
+      }
+     }
+    },
+    {
+     "VulnerabilityID": "CVE-2025-0395",
+     "PkgName": "libc6",
+     "InstalledVersion": "2.36-9+deb12u3",
+     "FixedVersion": "2.36-9+deb12u10",
+     "Status": "fixed",
+     "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2025-0395",
+     "Title": "glibc: buffer overflow in the GNU C Library's assert()",
+     "Severity": "MEDIUM",
+     "CVSS": {
+      "redhat": {
+       "V3Vector": "CVSS:3.1/AV:L/AC:H/PR:L/UI:R/S:U/C:L/I:L/A:H",
+       "V3Score": 5.5
+      }
+     }
+    },
+    {
+     "VulnerabilityID": "CVE-2025-4802",
+     "PkgName": "libc6",
+     "InstalledVersion": "2.36-9+deb12u3",
+     "FixedVersion": "2.36-9+deb12u11",
+     "Status": "fixed",
+     "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2025-4802",
+     "Title": "glibc: static setuid binary dlopen may incorrectly search LD_LIBRARY_PATH",
+     "Severity": "MEDIUM",
+     "CVSS": {
+      "julia": {
+       "V3Vector": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
+       "V3Score": 7.8
+      },
+      "redhat": {
+       "V3Vector": "CVSS:3.1/AV:L/AC:H/PR:N/UI:R/S:U/C:H/I:H/A:H",
+       "V3Score": 7
+      }
+     }
+    },
+    {
+     "VulnerabilityID": "CVE-2025-8058",
+     "PkgName": "libc6",
+     "InstalledVersion": "2.36-9+deb12u3",
+     "FixedVersion": "2.36-9+deb12u13",
+     "Status": "fixed",
+     "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2025-8058",
+     "Title": "glibc: Double free in glibc",
+     "Severity": "MEDIUM",
+     "CVSS": {
+      "redhat": {
+       "V3Vector": "CVSS:3.1/AV:L/AC:H/PR:L/UI:R/S:U/C:L/I:L/A:L",
+       "V3Score": 4.2
+      }
+     }
+    },
+    {
+     "VulnerabilityID": "CVE-2026-0915",
+     "PkgName": "libc6",
+     "InstalledVersion": "2.36-9+deb12u3",
+     "FixedVersion": "2.36-9+deb12u14",
+     "Status": "fixed",
+     "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-0915",
+     "Title": "glibc: glibc: Information disclosure via zero-valued network query",
+     "Severity": "MEDIUM",
+     "CVSS": {
+      "julia": {
+       "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+       "V3Score": 7.5
+      },
+      "redhat": {
+       "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
+       "V3Score": 5.3
+      }
+     }
+    },
+    {
+     "VulnerabilityID": "CVE-2026-115819",
+     "PkgName": "libc6",
+     "InstalledVersion": "2.36-9+deb12u3",
+     "Status": "affected",
+     "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-115819",
+     "Title": "glibc: glibc: Memory corruption via out-of-bounds write in wide scanf functions",
+     "Severity": "MEDIUM",
+     "CVSS": {
+      "redhat": {
+       "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:L/A:L",
+       "V3Score": 4.8
+      }
+     }
+    },
+    {
+     "VulnerabilityID": "CVE-2026-121757",
+     "PkgName": "libc6",
+     "InstalledVersion": "2.36-9+deb12u3",
+     "Status": "affected",
+     "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-121757",
+     "Title": "glibc: glibc: Denial of Service via out-of-bounds read in CP949 character conversion",
+     "Severity": "MEDIUM",
+     "CVSS": {
+      "redhat": {
+       "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H",
+       "V3Score": 5.9
+      }
+     }
+    },
+    {
+     "VulnerabilityID": "CVE-2026-121758",
+     "PkgName": "libc6",
+     "InstalledVersion": "2.36-9+deb12u3",
+     "Status": "affected",
+     "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-121758",
+     "Title": "glibc: glibc: Denial of Service via out-of-bounds read in ISO-2022-CN-EXT decoder",
+     "Severity": "MEDIUM",
+     "CVSS": {
+      "redhat": {
+       "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H",
+       "V3Score": 5.9
+      }
+     }
+    },
+    {
+     "VulnerabilityID": "CVE-2026-124024",
+     "PkgName": "libc6",
+     "InstalledVersion": "2.36-9+deb12u3",
+     "Status": "affected",
+     "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-124024",
+     "Title": "Converting crafted input from UCS-4 to IBM1390 or IBM1399 character en ...",
+     "Severity": "MEDIUM"
+    },
+    {
+     "VulnerabilityID": "CVE-2026-18374",
+     "PkgName": "libc6",
+     "InstalledVersion": "2.36-9+deb12u3",
+     "Status": "fix_deferred",
+     "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-18374",
+     "Title": "glibc: glibc: Heap buffer overflow via attacker-controlled fopen mode string",
+     "Severity": "MEDIUM",
+     "CVSS": {
+      "redhat": {
+       "V3Vector": "CVSS:3.1/AV:L/AC:H/PR:N/UI:N/S:U/C:L/I:L/A:L",
+       "V3Score": 4.9
+      }
+     }
+    },
+    {
+     "VulnerabilityID": "CVE-2026-19499",
+     "PkgName": "libc6",
+     "InstalledVersion": "2.36-9+deb12u3",
+     "Status": "fix_deferred",
+     "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-19499",
+     "Title": "glibc: Buffer Overflow in strfmon right-justification padding",
+     "Severity": "MEDIUM",
+     "CVSS": {
+      "redhat": {
+       "V3Vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:R/S:U/C:L/I:H/A:H",
+       "V3Score": 6.8
+      }
+     }
+    },
+    {
+     "VulnerabilityID": "CVE-2026-19542",
+     "PkgName": "libc6",
+     "InstalledVersion": "2.36-9+deb12u3",
+     "Status": "fix_deferred",
+     "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-19542",
+     "Title": "glibc: Fix out-of-bounds array write in tdelete",
+     "Severity": "MEDIUM",
+     "CVSS": {
+      "redhat": {
+       "V3Vector": "CVSS:3.1/AV:L/AC:H/PR:L/UI:R/S:U/C:L/I:L/A:L",
+       "V3Score": 4.2
+      }
+     }
+    },
+    {
+     "VulnerabilityID": "CVE-2026-4046",
+     "PkgName": "libc6",
+     "InstalledVersion": "2.36-9+deb12u3",
+     "FixedVersion": "2.36-9+deb12u14",
+     "Status": "fixed",
+     "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-4046",
+     "Title": "glibc: glibc: Denial of Service via iconv() function with specific character sets",
+     "Severity": "MEDIUM",
+     "CVSS": {
+      "julia": {
+       "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+       "V3Score": 7.5
+      },
+      "redhat": {
+       "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L",
+       "V3Score": 5.3
+      }
+     }
+    },
+    {
+     "VulnerabilityID": "CVE-2026-4437",
+     "PkgName": "libc6",
+     "InstalledVersion": "2.36-9+deb12u3",
+     "FixedVersion": "2.36-9+deb12u14",
+     "Status": "fixed",
+     "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-4437",
+     "Title": "glibc: glibc: Incorrect DNS response parsing via crafted DNS server response",
+     "Severity": "MEDIUM",
+     "CVSS": {
+      "julia": {
+       "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+       "V3Score": 7.5
+      },
+      "redhat": {
+       "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:L",
+       "V3Score": 6.5
+      }
+     }
+    },
+    {
+     "VulnerabilityID": "CVE-2026-5435",
+     "PkgName": "libc6",
+     "InstalledVersion": "2.36-9+deb12u3",
+     "Status": "affected",
+     "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-5435",
+     "Title": "glibc: glibc: Out-of-bounds write via TSIG record processing",
+     "Severity": "MEDIUM",
+     "CVSS": {
+      "julia": {
+       "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:L",
+       "V3Score": 7.3
+      },
+      "redhat": {
+       "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:L/I:N/A:H",
+       "V3Score": 5.9
+      }
+     }
+    },
+    {
+     "VulnerabilityID": "CVE-2026-5450",
+     "PkgName": "libc6",
+     "InstalledVersion": "2.36-9+deb12u3",
+     "Status": "affected",
+     "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-5450",
+     "Title": "glibc: glibc: Heap Buffer Overflow in `scanf` with `%mc` format specifier and large width",
+     "Severity": "MEDIUM",
+     "CVSS": {
+      "julia": {
+       "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+       "V3Score": 9.8
+      },
+      "redhat": {
+       "V3Vector": "CVSS:3.1/AV:L/AC:H/PR:L/UI:R/S:U/C:N/I:L/A:H",
+       "V3Score": 5
+      }
+     }
+    },
+    {
+     "VulnerabilityID": "CVE-2026-5928",
+     "PkgName": "libc6",
+     "InstalledVersion": "2.36-9+deb12u3",
+     "Status": "affected",
+     "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-5928",
+     "Title": "glibc: glibc: Information disclosure or denial of service via ungetwc function with specific wide character encodings",
+     "Severity": "MEDIUM",
+     "CVSS": {
+      "julia": {
+       "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+       "V3Score": 7.5
+      },
+      "redhat": {
+       "V3Vector": "CVSS:3.1/AV:L/AC:H/PR:L/UI:R/S:U/C:L/I:N/A:H",
+       "V3Score": 5
+      }
+     }
+    },
+    {
+     "VulnerabilityID": "CVE-2026-6238",
+     "PkgName": "libc6",
+     "InstalledVersion": "2.36-9+deb12u3",
+     "Status": "affected",
+     "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-6238",
+     "Title": "glibc: glibc: Application crash or uninitialized memory read via crafted DNS response",
+     "Severity": "MEDIUM",
+     "CVSS": {
+      "julia": {
+       "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:L",
+       "V3Score": 6.5
+      },
+      "redhat": {
+       "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:N/A:H",
+       "V3Score": 6.5
+      }
+     }
+    },
+    {
+     "VulnerabilityID": "CVE-2026-6368",
+     "PkgName": "libc6",
+     "InstalledVersion": "2.36-9+deb12u3",
+     "Status": "fix_deferred",
+     "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-6368",
+     "Title": "glibc: glibc: Process abort due to invalid memory in wordexp",
+     "Severity": "MEDIUM",
+     "CVSS": {
+      "redhat": {
+       "V3Vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H",
+       "V3Score": 5.5
+      }
+     }
+    },
+    {
+     "VulnerabilityID": "CVE-2026-6791",
+     "PkgName": "libc6",
+     "InstalledVersion": "2.36-9+deb12u3",
+     "Status": "fix_deferred",
+     "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-6791",
+     "Title": "glibc: Glibc: Denial of Service via stack exhaustion during tilde expansion",
+     "Severity": "MEDIUM",
+     "CVSS": {
+      "redhat": {
+       "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H",
+       "V3Score": 5.9
+      }
+     }
+    },
+    {
+     "VulnerabilityID": "CVE-2026-77117",
+     "PkgName": "libc6",
+     "InstalledVersion": "2.36-9+deb12u3",
+     "Status": "fix_deferred",
+     "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-77117",
+     "Title": "glibc: Non-progress DoS in SHIFT_JISX0213 -&gt",
+     "Severity": "MEDIUM",
+     "CVSS": {
+      "redhat": {
+       "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H",
+       "V3Score": 5.9
+      }
+     }
+    },
+    {
+     "VulnerabilityID": "CVE-2026-80489",
+     "PkgName": "libc6",
+     "InstalledVersion": "2.36-9+deb12u3",
+     "Status": "fix_deferred",
+     "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-80489",
+     "Title": "glibc: Non-progress DoS in EUC_JISX0213 -> UCS-4 conversion state",
+     "Severity": "MEDIUM",
+     "CVSS": {
+      "redhat": {
+       "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H",
+       "V3Score": 5.9
+      }
+     }
+    },
+    {
+     "VulnerabilityID": "CVE-2026-84243",
+     "PkgName": "libc6",
+     "InstalledVersion": "2.36-9+deb12u3",
+     "Status": "affected",
+     "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-84243",
+     "Title": "glibc: glibc: Arbitrary code execution via directory traversal in LANGUAGE environment variable",
+     "Severity": "MEDIUM",
+     "CVSS": {
+      "redhat": {
+       "V3Vector": "CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H",
+       "V3Score": 7
+      }
+     }
+    },
+    {
+     "VulnerabilityID": "CVE-2026-8674",
+     "PkgName": "libc6",
+     "InstalledVersion": "2.36-9+deb12u3",
+     "Status": "fix_deferred",
+     "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-8674",
+     "Title": "glibc: glibc DNS stub resolver: Denial of Service via long search domain in configuration",
+     "Severity": "MEDIUM",
+     "CVSS": {
+      "redhat": {
+       "V3Vector": "CVSS:3.1/AV:A/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H",
+       "V3Score": 5.3
+      }
+     }
+    },
+    {
+     "VulnerabilityID": "CVE-2026-86805",
+     "PkgName": "libc6",
+     "InstalledVersion": "2.36-9+deb12u3",
+     "Status": "affected",
+     "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-86805",
+     "Title": "glibc: glibc: Privilege escalation and arbitrary code execution via TOCTOU race condition in dynamic loader",
+     "Severity": "MEDIUM",
+     "CVSS": {
+      "redhat": {
+       "V3Vector": "CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H",
+       "V3Score": 7
+      }
+     }
+    },
+    {
+     "VulnerabilityID": "CVE-2026-89092",
+     "PkgName": "libc6",
+     "InstalledVersion": "2.36-9+deb12u3",
+     "Status": "fix_deferred",
+     "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-89092",
+     "Title": "glibc: nscd stack overflow leads to degraded DNS resolution",
+     "Severity": "MEDIUM",
+     "CVSS": {
+      "redhat": {
+       "V3Vector": "CVSS:3.1/AV:A/AC:H/PR:N/UI:N/S:U/C:N/I:L/A:L",
+       "V3Score": 4.2
+      }
+     }
+    },
+    {
+     "VulnerabilityID": "CVE-2026-95818",
+     "PkgName": "libc6",
+     "InstalledVersion": "2.36-9+deb12u3",
+     "Status": "affected",
+     "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-95818",
+     "Title": "glibc: glibc: Local attacker can cause denial of service and information disclosure via stack-based buffer overflow.",
+     "Severity": "MEDIUM",
+     "CVSS": {
+      "redhat": {
+       "V3Vector": "CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H",
+       "V3Score": 7
+      }
+     }
+    },
+    {
+     "VulnerabilityID": "CVE-2010-4756",
+     "PkgName": "libc6",
+     "InstalledVersion": "2.36-9+deb12u3",
+     "Status": "affected",
+     "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2010-4756",
+     "Title": "glibc: glob implementation can cause excessive CPU and memory consumption due to crafted glob expressions",
+     "Severity": "LOW",
+     "CVSS": {
+      "nvd": {
+       "V2Vector": "AV:N/AC:L/Au:S/C:N/I:N/A:P",
+       "V2Score": 4
+      },
+      "redhat": {
+       "V2Vector": "AV:N/AC:L/Au:N/C:N/I:N/A:P",
+       "V2Score": 5
+      }
+     }
+    },
+    {
+     "VulnerabilityID": "CVE-2018-20796",
+     "PkgName": "libc6",
+     "InstalledVersion": "2.36-9+deb12u3",
+     "Status": "affected",
+     "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2018-20796",
+     "Title": "glibc: uncontrolled recursion in function check_dst_limits_calc_pos_1 in posix/regexec.c",
+     "Severity": "LOW",
+     "CVSS": {
+      "julia": {
+       "V3Vector": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+       "V3Score": 7.5
+      },
+      "nvd": {
+       "V2Vector": "AV:N/AC:L/Au:N/C:N/I:N/A:P",
+       "V3Vector": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+       "V2Score": 5,
+       "V3Score": 7.5
+      },
+      "redhat": {
+       "V3Vector": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L",
+       "V3Score": 5.3
+      }
+     }
+    },
+    {
+     "VulnerabilityID": "CVE-2019-1010022",
+     "PkgName": "libc6",
+     "InstalledVersion": "2.36-9+deb12u3",
+     "Status": "affected",
+     "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2019-1010022",
+     "Title": "glibc: stack guard protection bypass",
+     "Severity": "LOW",
+     "CVSS": {
+      "nvd": {
+       "V2Vector": "AV:N/AC:L/Au:N/C:P/I:P/A:P",
+       "V3Vector": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+       "V2Score": 7.5,
+       "V3Score": 9.8
+      }
+     }
+    },
+    {
+     "VulnerabilityID": "CVE-2019-1010023",
+     "PkgName": "libc6",
+     "InstalledVersion": "2.36-9+deb12u3",
+     "Status": "affected",
+     "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2019-1010023",
+     "Title": "glibc: running ldd on malicious ELF leads to code execution because of wrong size computation",
+     "Severity": "LOW",
+     "CVSS": {
+      "nvd": {
+       "V2Vector": "AV:N/AC:M/Au:N/C:P/I:P/A:P",
+       "V3Vector": "CVSS:3.0/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
+       "V2Score": 6.8,
+       "V3Score": 8.8
+      },
+      "redhat": {
+       "V3Vector": "CVSS:3.0/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
+       "V3Score": 7.8
+      }
+     }
+    },
+    {
+     "VulnerabilityID": "CVE-2019-1010024",
+     "PkgName": "libc6",
+     "InstalledVersion": "2.36-9+deb12u3",
+     "Status": "affected",
+     "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2019-1010024",
+     "Title": "glibc: ASLR bypass using cache of thread stack and heap",
+     "Severity": "LOW",
+     "CVSS": {
+      "nvd": {
+       "V2Vector": "AV:N/AC:L/Au:N/C:P/I:N/A:N",
+       "V3Vector": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
+       "V2Score": 5,
+       "V3Score": 5.3
+      },
+      "redhat": {
+       "V3Vector": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
+       "V3Score": 5.3
+      }
+     }
+    },
+    {
+     "VulnerabilityID": "CVE-2019-1010025",
+     "PkgName": "libc6",
+     "InstalledVersion": "2.36-9+deb12u3",
+     "Status": "affected",
+     "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2019-1010025",
+     "Title": "glibc: information disclosure of heap addresses of pthread_created thread",
+     "Severity": "LOW",
+     "CVSS": {
+      "nvd": {
+       "V2Vector": "AV:N/AC:L/Au:N/C:P/I:N/A:N",
+       "V3Vector": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
+       "V2Score": 5,
+       "V3Score": 5.3
+      },
+      "redhat": {
+       "V3Vector": "CVSS:3.0/AV:L/AC:H/PR:N/UI:N/S:U/C:L/I:N/A:N",
+       "V3Score": 2.9
+      }
+     }
+    },
+    {
+     "VulnerabilityID": "CVE-2019-9192",
+     "PkgName": "libc6",
+     "InstalledVersion": "2.36-9+deb12u3",
+     "Status": "affected",
+     "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2019-9192",
+     "Title": "glibc: uncontrolled recursion in function check_dst_limits_calc_pos_1 in posix/regexec.c",
+     "Severity": "LOW",
+     "CVSS": {
+      "nvd": {
+       "V2Vector": "AV:N/AC:L/Au:N/C:N/I:N/A:P",
+       "V3Vector": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+       "V2Score": 5,
+       "V3Score": 7.5
+      },
+      "redhat": {
+       "V3Vector": "CVSS:3.0/AV:L/AC:L/PR:L/UI:R/S:U/C:N/I:N/A:L",
+       "V3Score": 2.8
+      }
+     }
+    },
+    {
+     "VulnerabilityID": "CVE-2024-33601",
+     "PkgName": "libc6",
+     "InstalledVersion": "2.36-9+deb12u3",
+     "FixedVersion": "2.36-9+deb12u7",
+     "Status": "fixed",
+     "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2024-33601",
+     "Title": "glibc: netgroup cache may terminate daemon on memory allocation failure",
+     "Severity": "LOW",
+     "CVSS": {
+      "julia": {
+       "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:L",
+       "V3Score": 7.3
+      },
+      "redhat": {
+       "V3Vector": "CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L",
+       "V3Score": 4
+      }
+     }
+    },
+    {
+     "VulnerabilityID": "CVE-2024-33602",
+     "PkgName": "libc6",
+     "InstalledVersion": "2.36-9+deb12u3",
+     "FixedVersion": "2.36-9+deb12u7",
+     "Status": "fixed",
+     "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2024-33602",
+     "Title": "glibc: netgroup cache assumes NSS callback uses in-buffer strings",
+     "Severity": "LOW",
+     "CVSS": {
+      "julia": {
+       "V3Vector": "CVSS:3.1/AV:L/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H",
+       "V3Score": 7.4
+      },
+      "redhat": {
+       "V3Vector": "CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L",
+       "V3Score": 4
+      }
+     }
+    },
+    {
+     "VulnerabilityID": "CVE-2025-15281",
+     "PkgName": "libc6",
+     "InstalledVersion": "2.36-9+deb12u3",
+     "FixedVersion": "2.36-9+deb12u14",
+     "Status": "fixed",
+     "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2025-15281",
+     "Title": "glibc: wordexp with WRDE_REUSE and WRDE_APPEND may return uninitialized memory",
+     "Severity": "LOW",
+     "CVSS": {
+      "julia": {
+       "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+       "V3Score": 7.5
+      },
+      "redhat": {
+       "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H",
+       "V3Score": 5.9
+      }
+     }
+    },
+    {
+     "VulnerabilityID": "CVE-2026-0861",
+     "PkgName": "libc6",
+     "InstalledVersion": "2.36-9+deb12u3",
+     "FixedVersion": "2.36-9+deb12u14",
+     "Status": "fixed",
+     "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-0861",
+     "Title": "glibc: Integer overflow in memalign leads to heap corruption",
+     "Severity": "LOW",
+     "CVSS": {
+      "julia": {
+       "V3Vector": "CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+       "V3Score": 8.4
+      },
+      "redhat": {
+       "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H",
+       "V3Score": 8.1
+      }
+     }
+    },
+    {
+     "VulnerabilityID": "CVE-2026-100290",
+     "PkgName": "libc6",
+     "InstalledVersion": "2.36-9+deb12u3",
+     "Status": "affected",
+     "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-100290",
+     "Title": "glibc: glibc: Denial of Service via memory allocation failure during regular expression processing",
+     "Severity": "LOW",
+     "CVSS": {
+      "redhat": {
+       "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:L",
+       "V3Score": 3.7
+      }
+     }
+    },
+    {
+     "VulnerabilityID": "CVE-2026-126765",
+     "PkgName": "libc6",
+     "InstalledVersion": "2.36-9+deb12u3",
+     "Status": "affected",
+     "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-126765",
+     "Title": "glibc: glibc: Denial of Service via double free in glob functions",
+     "Severity": "LOW",
+     "CVSS": {
+      "redhat": {
+       "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:L",
+       "V3Score": 3.7
+      }
+     }
+    },
+    {
+     "VulnerabilityID": "CVE-2026-4438",
+     "PkgName": "libc6",
+     "InstalledVersion": "2.36-9+deb12u3",
+     "FixedVersion": "2.36-9+deb12u14",
+     "Status": "fixed",
+     "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-4438",
+     "Title": "glibc: glibc: Invalid DNS hostname returned via gethostbyaddr functions",
+     "Severity": "LOW",
+     "CVSS": {
+      "julia": {
+       "V3Vector": "CVSS:3.1/AV:A/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:N",
+       "V3Score": 5.4
+      },
+      "redhat": {
+       "V3Vector": "CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N",
+       "V3Score": 4
+      }
+     }
+    },
+    {
+     "VulnerabilityID": "CVE-2026-97399",
+     "PkgName": "libc6",
+     "InstalledVersion": "2.36-9+deb12u3",
+     "Status": "affected",
+     "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-97399",
+     "Title": "glibc: glibc: Denial of Service via out-of-bounds read in strncasecmp",
+     "Severity": "LOW",
+     "CVSS": {
+      "redhat": {
+       "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:L",
+       "V3Score": 3.7
+      }
+     }
+    },
+    {
+     "VulnerabilityID": "CVE-2026-33845",
+     "PkgName": "libgnutls30",
+     "InstalledVersion": "3.7.9-2+deb12u1",
+     "FixedVersion": "3.7.9-2+deb12u7",
+     "Status": "fixed",
+     "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-33845",
+     "Title": "gnutls: GnuTLS: Denial of Service via DTLS zero-length fragment",
+     "Severity": "CRITICAL",
+     "CVSS": {
+      "nvd": {
+       "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:H",
+       "V3Score": 9.1
+      },
+      "redhat": {
+       "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+       "V3Score": 7.5
+      }
+     }
+    },
+    {
+     "VulnerabilityID": "CVE-2026-42010",
+     "PkgName": "libgnutls30",
+     "InstalledVersion": "3.7.9-2+deb12u1",
+     "FixedVersion": "3.7.9-2+deb12u7",
+     "Status": "fixed",
+     "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-42010",
+     "Title": "gnutls: gnutls: Authentication Bypass via NUL Character in Username",
+     "Severity": "CRITICAL",
+     "CVSS": {
+      "nvd": {
+       "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+       "V3Score": 9.8
+      },
+      "redhat": {
+       "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:L/A:N",
+       "V3Score": 7.1
+      }
+     }
+    },
+    {
+     "VulnerabilityID": "CVE-2024-0553",
+     "PkgName": "libgnutls30",
+     "InstalledVersion": "3.7.9-2+deb12u1",
+     "FixedVersion": "3.7.9-2+deb12u2",
+     "Status": "fixed",
+     "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2024-0553",
+     "Title": "gnutls: incomplete fix for CVE-2023-5981",
+     "Severity": "HIGH",
+     "CVSS": {
+      "julia": {
+       "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+       "V3Score": 7.5
+      },
+      "nvd": {
+       "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+       "V3Score": 7.5
+      },
+      "redhat": {
+       "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+       "V3Score": 7.5
+      }
+     }
+    },
+    {
+     "VulnerabilityID": "CVE-2024-0567",
+     "PkgName": "libgnutls30",
+     "InstalledVersion": "3.7.9-2+deb12u1",
+     "FixedVersion": "3.7.9-2+deb12u2",
+     "Status": "fixed",
+     "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2024-0567",
+     "Title": "gnutls: rejects certificate chain with distributed trust",
+     "Severity": "HIGH",
+     "CVSS": {
+      "julia": {
+       "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+       "V3Score": 7.5
+      },
+      "nvd": {
+       "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+       "V3Score": 7.5
+      },
+      "redhat": {
+       "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+       "V3Score": 7.5
+      }
+     }
+    },
+    {
+     "VulnerabilityID": "CVE-2025-32988",
+     "PkgName": "libgnutls30",
+     "InstalledVersion": "3.7.9-2+deb12u1",
+     "FixedVersion": "3.7.9-2+deb12u5",
+     "Status": "fixed",
+     "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2025-32988",
+     "Title": "gnutls: Vulnerability in GnuTLS otherName SAN export",
+     "Severity": "HIGH",
+     "CVSS": {
+      "julia": {
+       "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:H",
+       "V3Score": 8.2
+      },
+      "nvd": {
+       "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:H",
+       "V3Score": 8.2
+      },
+      "redhat": {
+       "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:L/A:H",
+       "V3Score": 6.5
+      }
+     }
+    },
+    {
+     "VulnerabilityID": "CVE-2025-32990",
+     "PkgName": "libgnutls30",
+     "InstalledVersion": "3.7.9-2+deb12u1",
+     "FixedVersion": "3.7.9-2+deb12u5",
+     "Status": "fixed",
+     "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2025-32990",
+     "Title": "gnutls: Vulnerability in GnuTLS certtool template parsing",
+     "Severity": "HIGH",
+     "CVSS": {
+      "nvd": {
+       "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:H",
+       "V3Score": 8.2
+      },
+      "redhat": {
+       "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:L",
+       "V3Score": 6.5
+      }
+     }
+    },
+    {
+     "VulnerabilityID": "CVE-2026-33846",
+     "PkgName": "libgnutls30",
+     "InstalledVersion": "3.7.9-2+deb12u1",
+     "FixedVersion": "3.7.9-2+deb12u7",
+     "Status": "fixed",
+     "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-33846",
+     "Title": "gnutls: GnuTLS: Denial of Service via heap buffer overflow in DTLS handshake fragment reassembly",
+     "Severity": "HIGH",
+     "CVSS": {
+      "redhat": {
+       "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+       "V3Score": 7.5
+      }
+     }
+    },
+    {
+     "VulnerabilityID": "CVE-2026-3833",
+     "PkgName": "libgnutls30",
+     "InstalledVersion": "3.7.9-2+deb12u1",
+     "FixedVersion": "3.7.9-2+deb12u7",
+     "Status": "fixed",
+     "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-3833",
+     "Title": "gnutls: GnuTLS: Policy bypass due to case-sensitive nameConstraints comparison",
+     "Severity": "HIGH",
+     "CVSS": {
+      "nvd": {
+       "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:N",
+       "V3Score": 7.4
+      },
+      "redhat": {
+       "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:N",
+       "V3Score": 6.5
+      }
+     }
+    },
+    {
+     "VulnerabilityID": "CVE-2026-42009",
+     "PkgName": "libgnutls30",
+     "InstalledVersion": "3.7.9-2+deb12u1",
+     "FixedVersion": "3.7.9-2+deb12u7",
+     "Status": "fixed",
+     "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-42009",
+     "Title": "gnutls: gnutls: Denial of Service via DTLS packet reordering vulnerability",
+     "Severity": "HIGH",
+     "CVSS": {
+      "redhat": {
+       "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+       "V3Score": 7.5
+      }
+     }
+    },
+    {
+     "VulnerabilityID": "CVE-2024-12243",
+     "PkgName": "libgnutls30",
+     "InstalledVersion": "3.7.9-2+deb12u1",
+     "FixedVersion": "3.7.9-2+deb12u4",
+     "Status": "fixed",
+     "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2024-12243",
+     "Title": "gnutls: GnuTLS Impacted by Inefficient DER Decoding in libtasn1 Leading to Remote DoS",
+     "Severity": "MEDIUM",
+     "CVSS": {
+      "redhat": {
+       "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L",
+       "V3Score": 5.3
+      }
+     }
+    },
+    {
+     "VulnerabilityID": "CVE-2024-28834",
+     "PkgName": "libgnutls30",
+     "InstalledVersion": "3.7.9-2+deb12u1",
+     "FixedVersion": "3.7.9-2+deb12u3",
+     "Status": "fixed",
+     "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2024-28834",
+     "Title": "gnutls: vulnerable to Minerva side-channel information leak",
+     "Severity": "MEDIUM",
+     "CVSS": {
+      "redhat": {
+       "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:H/I:N/A:N",
+       "V3Score": 5.3
+      }
+     }
+    },
+    {
+     "VulnerabilityID": "CVE-2024-28835",
+     "PkgName": "libgnutls30",
+     "InstalledVersion": "3.7.9-2+deb12u1",
+     "FixedVersion": "3.7.9-2+deb12u3",
+     "Status": "fixed",
+     "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2024-28835",
+     "Title": "gnutls: potential crash during chain building/verification",
+     "Severity": "MEDIUM",
+     "CVSS": {
+      "redhat": {
+       "V3Vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:R/S:U/C:N/I:N/A:H",
+       "V3Score": 5
+      }
+     }
+    },
+    {
+     "VulnerabilityID": "CVE-2025-14831",
+     "PkgName": "libgnutls30",
+     "InstalledVersion": "3.7.9-2+deb12u1",
+     "FixedVersion": "3.7.9-2+deb12u6",
+     "Status": "fixed",
+     "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2025-14831",
+     "Title": "gnutls: GnuTLS: Denial of Service via excessive resource consumption during certificate verification",
+     "Severity": "MEDIUM",
+     "CVSS": {
+      "redhat": {
+       "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L",
+       "V3Score": 5.3
+      }
+     }
+    },
+    {
+     "VulnerabilityID": "CVE-2025-32989",
+     "PkgName": "libgnutls30",
+     "InstalledVersion": "3.7.9-2+deb12u1",
+     "FixedVersion": "3.7.9-2+deb12u5",
+     "Status": "fixed",
+     "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2025-32989",
+     "Title": "gnutls: Vulnerability in GnuTLS SCT extension parsing",
+     "Severity": "MEDIUM",
+     "CVSS": {
+      "redhat": {
+       "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
+       "V3Score": 5.3
+      }
+     }
+    },
+    {
+     "VulnerabilityID": "CVE-2025-6395",
+     "PkgName": "libgnutls30",
+     "InstalledVersion": "3.7.9-2+deb12u1",
+     "FixedVersion": "3.7.9-2+deb12u5",
+     "Status": "fixed",
+     "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2025-6395",
+     "Title": "gnutls: NULL pointer dereference in _gnutls_figure_common_ciphersuite()",
+     "Severity": "MEDIUM",
+     "CVSS": {
+      "redhat": {
+       "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:L/A:H",
+       "V3Score": 6.5
+      }
+     }
+    },
+    {
+     "VulnerabilityID": "CVE-2026-127039",
+     "PkgName": "libgnutls30",
+     "InstalledVersion": "3.7.9-2+deb12u1",
+     "Status": "fix_deferred",
+     "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-127039",
+     "Title": "The certificate authentication info handling in gnutls from 2.5.9 up t ...",
+     "Severity": "MEDIUM"
+    },
+    {
+     "VulnerabilityID": "CVE-2026-127040",
+     "PkgName": "libgnutls30",
+     "InstalledVersion": "3.7.9-2+deb12u1",
+     "Status": "fix_deferred",
+     "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-127040",
+     "Title": "The RSA-PSK ClientKeyExchange handler in gnutls before 3.8.14 does not ...",
+     "Severity": "MEDIUM"
+    },
+    {
+     "VulnerabilityID": "CVE-2026-127231",
+     "PkgName": "libgnutls30",
+     "InstalledVersion": "3.7.9-2+deb12u1",
+     "Status": "fix_deferred",
+     "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-127231",
+     "Title": "A double free in the X.509 name constraints enforcement of GnuTLS 3.8. ...",
+     "Severity": "MEDIUM"
+    },
+    {
+     "VulnerabilityID": "CVE-2026-42011",
+     "PkgName": "libgnutls30",
+     "InstalledVersion": "3.7.9-2+deb12u1",
+     "FixedVersion": "3.7.9-2+deb12u7",
+     "Status": "fixed",
+     "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-42011",
+     "Title": "gnutls: gnutls: Security bypass due to incorrect name constraint handling",
+     "Severity": "MEDIUM",
+     "CVSS": {
+      "redhat": {
+       "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:N",
+       "V3Score": 7.4
+      }
+     }
+    },
+    {
+     "VulnerabilityID": "CVE-2026-42012",
+     "PkgName": "libgnutls30",
+     "InstalledVersion": "3.7.9-2+deb12u1",
+     "FixedVersion": "3.7.9-2+deb12u7",
+     "Status": "fixed",
+     "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-42012",
+     "Title": "gnutls: gnutls: Certificate validation bypass due to improper handling of URI and SRV SANs",
+     "Severity": "MEDIUM",
+     "CVSS": {
+      "redhat": {
+       "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:L/I:H/A:N",
+       "V3Score": 7.1
+      }
+     }
+    },
+    {
+     "VulnerabilityID": "CVE-2026-42013",
+     "PkgName": "libgnutls30",
+     "InstalledVersion": "3.7.9-2+deb12u1",
+     "FixedVersion": "3.7.9-2+deb12u7",
+     "Status": "fixed",
+     "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-42013",
+     "Title": "gnutls: gnutls: Certificate validation bypass due to oversized Subject Alternative Name",
+     "Severity": "MEDIUM",
+     "CVSS": {
+      "redhat": {
+       "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:H/A:N",
+       "V3Score": 8.2
+      }
+     }
+    },
+    {
+     "VulnerabilityID": "CVE-2026-42014",
+     "PkgName": "libgnutls30",
+     "InstalledVersion": "3.7.9-2+deb12u1",
+     "FixedVersion": "3.7.9-2+deb12u7",
+     "Status": "fixed",
+     "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-42014",
+     "Title": "gnutls: gnutls: Use-after-free in gnutls_pkcs11_token_set_pin",
+     "Severity": "MEDIUM",
+     "CVSS": {
+      "redhat": {
+       "V3Vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:L/I:L/A:H",
+       "V3Score": 6.6
+      }
+     }
+    },
+    {
+     "VulnerabilityID": "CVE-2026-42015",
+     "PkgName": "libgnutls30",
+     "InstalledVersion": "3.7.9-2+deb12u1",
+     "FixedVersion": "3.7.9-2+deb12u7",
+     "Status": "fixed",
+     "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-42015",
+     "Title": "gnutls: gnutls: Memory corruption due to off-by-one error in PKCS#12 bag handling",
+     "Severity": "MEDIUM",
+     "CVSS": {
+      "redhat": {
+       "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L",
+       "V3Score": 5.3
+      }
+     }
+    },
+    {
+     "VulnerabilityID": "CVE-2026-5260",
+     "PkgName": "libgnutls30",
+     "InstalledVersion": "3.7.9-2+deb12u1",
+     "FixedVersion": "3.7.9-2+deb12u7",
+     "Status": "fixed",
+     "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-5260",
+     "Title": "gnutls: gnutls: Information disclosure via heap overread in RSA key exchange",
+     "Severity": "MEDIUM",
+     "CVSS": {
+      "redhat": {
+       "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:H",
+       "V3Score": 8.2
+      }
+     }
+    },
+    {
+     "VulnerabilityID": "CVE-2011-3389",
+     "PkgName": "libgnutls30",
+     "InstalledVersion": "3.7.9-2+deb12u1",
+     "Status": "affected",
+     "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2011-3389",
+     "Title": "HTTPS: block-wise chosen-plaintext attack against SSL/TLS (BEAST)",
+     "Severity": "LOW",
+     "CVSS": {
+      "nvd": {
+       "V2Vector": "AV:N/AC:M/Au:N/C:P/I:N/A:N",
+       "V2Score": 4.3
+      },
+      "redhat": {
+       "V2Vector": "AV:N/AC:M/Au:N/C:P/I:N/A:N",
+       "V2Score": 4.3
+      }
+     }
+    },
+    {
+     "VulnerabilityID": "CVE-2025-9820",
+     "PkgName": "libgnutls30",
+     "InstalledVersion": "3.7.9-2+deb12u1",
+     "FixedVersion": "3.7.9-2+deb12u6",
+     "Status": "fixed",
+     "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2025-9820",
+     "Title": "gnutls: Stack-based Buffer Overflow in gnutls_pkcs11_token_init() Function",
+     "Severity": "LOW",
+     "CVSS": {
+      "redhat": {
+       "V3Vector": "CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L",
+       "V3Score": 4
+      }
+     }
+    },
+    {
+     "VulnerabilityID": "CVE-2026-5419",
+     "PkgName": "libgnutls30",
+     "InstalledVersion": "3.7.9-2+deb12u1",
+     "FixedVersion": "3.7.9-2+deb12u7",
+     "Status": "fixed",
+     "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-5419",
+     "Title": "gnutls: gnutls: Information disclosure via timing side-channel in PKCS#7 padding removal",
+     "Severity": "LOW",
+     "CVSS": {
+      "redhat": {
+       "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:N/A:N",
+       "V3Score": 3.7
+      }
+     }
+    },
+    {
+     "VulnerabilityID": "CVE-2026-67693",
+     "PkgName": "libgnutls30",
+     "InstalledVersion": "3.7.9-2+deb12u1",
+     "Status": "affected",
+     "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-67693",
+     "Title": "gnutls: gnutls: Information disclosure via contradictory Key Usage and Extended Key Usage extensions",
+     "Severity": "LOW"
+    },
+    {
+     "VulnerabilityID": "CVE-2026-88647",
+     "PkgName": "libgnutls30",
+     "InstalledVersion": "3.7.9-2+deb12u1",
+     "Status": "affected",
+     "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-88647",
+     "Title": "gnutls: gnutls: Information disclosure via hostname verification bypass",
+     "Severity": "LOW"
+    },
+    {
+     "VulnerabilityID": "CVE-2026-88648",
+     "PkgName": "libgnutls30",
+     "InstalledVersion": "3.7.9-2+deb12u1",
+     "Status": "affected",
+     "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-88648",
+     "Title": "gnutls: gnutls: Cross-domain certificate restriction bypass via incomplete X.509 validation",
+     "Severity": "LOW"
+    },
+    {
+     "VulnerabilityID": "CVE-2026-95184",
+     "PkgName": "libgnutls30",
+     "InstalledVersion": "3.7.9-2+deb12u1",
+     "Status": "affected",
+     "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-95184",
+     "Title": "gnutls: gnutls: legitimate user certificates incorrectly rejected causing denial of service",
+     "Severity": "LOW",
+     "CVSS": {
+      "redhat": {
+       "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L",
+       "V3Score": 5.3
+      }
+     }
+    },
+    {
+     "VulnerabilityID": "CVE-2026-95210",
+     "PkgName": "libgnutls30",
+     "InstalledVersion": "3.7.9-2+deb12u1",
+     "Status": "affected",
+     "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-95210",
+     "Title": "gnutls: gnutls: certificates with invalid extensions incorrectly accepted",
+     "Severity": "LOW"
+    },
+    {
+     "VulnerabilityID": "CVE-2023-4641",
+     "PkgName": "login",
+     "InstalledVersion": "1:4.13+dfsg1-1+b1",
+     "FixedVersion": "1:4.13+dfsg1-1+deb12u1",
+     "Status": "fixed",
+     "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2023-4641",
+     "Title": "shadow-utils: possible password leak during passwd(1) change",
+     "Severity": "MEDIUM",
+     "CVSS": {
+      "nvd": {
+       "V3Vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:N",
+       "V3Score": 5.5
+      },
+      "redhat": {
+       "V3Vector": "CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:N/A:N",
+       "V3Score": 4.7
+      }
+     }
+    },
+    {
+     "VulnerabilityID": "CVE-2007-5686",
+     "PkgName": "login",
+     "InstalledVersion": "1:4.13+dfsg1-1+b1",
+     "Status": "affected",
+     "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2007-5686",
+     "Title": "initscripts in rPath Linux 1 sets insecure permissions for the /var/lo ...",
+     "Severity": "LOW",
+     "CVSS": {
+      "nvd": {
+       "V2Vector": "AV:L/AC:L/Au:N/C:C/I:N/A:N",
+       "V2Score": 4.9
+      }
+     }
+    },
+    {
+     "VulnerabilityID": "CVE-2023-29383",
+     "PkgName": "login",
+     "InstalledVersion": "1:4.13+dfsg1-1+b1",
+     "FixedVersion": "1:4.13+dfsg1-1+deb12u1",
+     "Status": "fixed",
+     "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2023-29383",
+     "Title": "shadow: Improper input validation in shadow-utils package utility chfn",
+     "Severity": "LOW",
+     "CVSS": {
+      "nvd": {
+       "V3Vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:L/A:N",
+       "V3Score": 3.3
+      },
+      "redhat": {
+       "V3Vector": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:N/I:N/A:H",
+       "V3Score": 5.5
+      }
+     }
+    },
+    {
+     "VulnerabilityID": "CVE-2024-56433",
+     "PkgName": "login",
+     "InstalledVersion": "1:4.13+dfsg1-1+b1",
+     "Status": "affected",
+     "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2024-56433",
+     "Title": "shadow-utils: Default subordinate ID configuration in /etc/login.defs could lead to compromise",
+     "Severity": "LOW",
+     "CVSS": {
+      "redhat": {
+       "V3Vector": "CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:L/I:L/A:N",
+       "V3Score": 3.6
+      }
+     }
+    },
+    {
+     "VulnerabilityID": "CVE-2026-135901",
+     "PkgName": "login",
+     "InstalledVersion": "1:4.13+dfsg1-1+b1",
+     "Status": "affected",
+     "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-135901",
+     "Title": "shadow-utils: shadow-utils: newgidmap and newuidmap improperly validate file descriptor location, allowing local file corruption via bind mount",
+     "Severity": "LOW",
+     "CVSS": {
+      "redhat": {
+       "V3Vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:L/A:L",
+       "V3Score": 4.4
+      }
+     }
+    },
+    {
+     "VulnerabilityID": "TEMP-0628843-DBAD28",
+     "PkgName": "login",
+     "InstalledVersion": "1:4.13+dfsg1-1+b1",
+     "Status": "affected",
+     "PrimaryURL": "https://security-tracker.debian.org/tracker/TEMP-0628843-DBAD28",
+     "Title": "[more related to CVE-2005-4890]",
+     "Severity": "LOW"
+    },
+    {
+     "VulnerabilityID": "CVE-2023-4641",
+     "PkgName": "passwd",
+     "InstalledVersion": "1:4.13+dfsg1-1+b1",
+     "FixedVersion": "1:4.13+dfsg1-1+deb12u1",
+     "Status": "fixed",
+     "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2023-4641",
+     "Title": "shadow-utils: possible password leak during passwd(1) change",
+     "Severity": "MEDIUM",
+     "CVSS": {
+      "nvd": {
+       "V3Vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:N",
+       "V3Score": 5.5
+      },
+      "redhat": {
+       "V3Vector": "CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:N/A:N",
+       "V3Score": 4.7
+      }
+     }
+    },
+    {
+     "VulnerabilityID": "CVE-2007-5686",
+     "PkgName": "passwd",
+     "InstalledVersion": "1:4.13+dfsg1-1+b1",
+     "Status": "affected",
+     "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2007-5686",
+     "Title": "initscripts in rPath Linux 1 sets insecure permissions for the /var/lo ...",
+     "Severity": "LOW",
+     "CVSS": {
+      "nvd": {
+       "V2Vector": "AV:L/AC:L/Au:N/C:C/I:N/A:N",
+       "V2Score": 4.9
+      }
+     }
+    },
+    {
+     "VulnerabilityID": "CVE-2023-29383",
+     "PkgName": "passwd",
+     "InstalledVersion": "1:4.13+dfsg1-1+b1",
+     "FixedVersion": "1:4.13+dfsg1-1+deb12u1",
+     "Status": "fixed",
+     "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2023-29383",
+     "Title": "shadow: Improper input validation in shadow-utils package utility chfn",
+     "Severity": "LOW",
+     "CVSS": {
+      "nvd": {
+       "V3Vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:L/A:N",
+       "V3Score": 3.3
+      },
+      "redhat": {
+       "V3Vector": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:N/I:N/A:H",
+       "V3Score": 5.5
+      }
+     }
+    },
+    {
+     "VulnerabilityID": "CVE-2024-56433",
+     "PkgName": "passwd",
+     "InstalledVersion": "1:4.13+dfsg1-1+b1",
+     "Status": "affected",
+     "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2024-56433",
+     "Title": "shadow-utils: Default subordinate ID configuration in /etc/login.defs could lead to compromise",
+     "Severity": "LOW",
+     "CVSS": {
+      "redhat": {
+       "V3Vector": "CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:L/I:L/A:N",
+       "V3Score": 3.6
+      }
+     }
+    },
+    {
+     "VulnerabilityID": "CVE-2026-135901",
+     "PkgName": "passwd",
+     "InstalledVersion": "1:4.13+dfsg1-1+b1",
+     "Status": "affected",
+     "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-135901",
+     "Title": "shadow-utils: shadow-utils: newgidmap and newuidmap improperly validate file descriptor location, allowing local file corruption via bind mount",
+     "Severity": "LOW",
+     "CVSS": {
+      "redhat": {
+       "V3Vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:L/A:L",
+       "V3Score": 4.4
+      }
+     }
+    },
+    {
+     "VulnerabilityID": "TEMP-0628843-DBAD28",
+     "PkgName": "passwd",
+     "InstalledVersion": "1:4.13+dfsg1-1+b1",
+     "Status": "affected",
+     "PrimaryURL": "https://security-tracker.debian.org/tracker/TEMP-0628843-DBAD28",
+     "Title": "[more related to CVE-2005-4890]",
+     "Severity": "LOW"
+    },
+    {
+     "VulnerabilityID": "CVE-2026-13221",
+     "PkgName": "perl-base",
+     "InstalledVersion": "5.36.0-7+deb12u1",
+     "FixedVersion": "5.36.0-7+deb12u4",
+     "Status": "fixed",
+     "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-13221",
+     "Title": "perl: Perl: Incorrect regular expression processing via large regular expressions",
+     "Severity": "CRITICAL",
+     "CVSS": {
+      "julia": {
+       "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:H",
+       "V3Score": 9.1
+      },
+      "nvd": {
+       "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:H",
+       "V3Score": 9.1
+      },
+      "redhat": {
+       "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:L/I:H/A:N",
+       "V3Score": 5.9
+      }
+     }
+    },
+    {
+     "VulnerabilityID": "CVE-2026-42496",
+     "PkgName": "perl-base",
+     "InstalledVersion": "5.36.0-7+deb12u1",
+     "FixedVersion": "5.36.0-7+deb12u4",
+     "Status": "fixed",
+     "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-42496",
+     "Title": "perl-archive-tar: perl-archive-tar: Path traversal via crafted symlinks allows arbitrary file access",
+     "Severity": "CRITICAL",
+     "CVSS": {
+      "nvd": {
+       "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N",
+       "V3Score": 9.1
+      },
+      "redhat": {
+       "V3Vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:R/S:C/C:H/I:H/A:H",
+       "V3Score": 8.2
+      }
+     }
+    },
+    {
+     "VulnerabilityID": "CVE-2026-8376",
+     "PkgName": "perl-base",
+     "InstalledVersion": "5.36.0-7+deb12u1",
+     "FixedVersion": "5.36.0-7+deb12u4",
+     "Status": "fixed",
+     "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-8376",
+     "Title": "perl: Perl: Heap buffer overflow when compiling regular expressions on 32-bit builds",
+     "Severity": "CRITICAL",
+     "CVSS": {
+      "julia": {
+       "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+       "V3Score": 9.8
+      },
+      "nvd": {
+       "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+       "V3Score": 9.8
+      },
+      "redhat": {
+       "V3Vector": "CVSS:3.1/AV:L/AC:H/PR:N/UI:N/S:U/C:N/I:L/A:H",
+       "V3Score": 5.7
+      }
+     }
+    },
+    {
+     "VulnerabilityID": "CVE-2023-31484",
+     "PkgName": "perl-base",
+     "InstalledVersion": "5.36.0-7+deb12u1",
+     "FixedVersion": "5.36.0-7+deb12u3",
+     "Status": "fixed",
+     "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2023-31484",
+     "Title": "perl: CPAN.pm does not verify TLS certificates when downloading distributions over HTTPS",
+     "Severity": "HIGH",
+     "CVSS": {
+      "julia": {
+       "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H",
+       "V3Score": 8.1
+      },
+      "nvd": {
+       "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H",
+       "V3Score": 8.1
+      },
+      "redhat": {
+       "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:N",
+       "V3Score": 7.4
+      }
+     }
+    },
+    {
+     "VulnerabilityID": "CVE-2024-56406",
+     "PkgName": "perl-base",
+     "InstalledVersion": "5.36.0-7+deb12u1",
+     "FixedVersion": "5.36.0-7+deb12u2",
+     "Status": "fixed",
+     "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2024-56406",
+     "Title": "perl: Perl 5.34, 5.36, 5.38 and 5.40 are vulnerable to a heap buffer overflow when transliterating non-ASCII bytes",
+     "Severity": "HIGH",
+     "CVSS": {
+      "julia": {
+       "V3Vector": "CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+       "V3Score": 8.4
+      },
+      "redhat": {
+       "V3Vector": "CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:H",
+       "V3Score": 7.3
+      }
+     }
+    },
+    {
+     "VulnerabilityID": "CVE-2026-42497",
+     "PkgName": "perl-base",
+     "InstalledVersion": "5.36.0-7+deb12u1",
+     "FixedVersion": "5.36.0-7+deb12u4",
+     "Status": "fixed",
+     "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-42497",
+     "Title": "perl-Archive-Tar: perl-Archive-Tar: Arbitrary file modification via crafted hardlinks during archive extraction",
+     "Severity": "HIGH",
+     "CVSS": {
+      "nvd": {
+       "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:N",
+       "V3Score": 7.5
+      },
+      "redhat": {
+       "V3Vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:R/S:U/C:L/I:H/A:H",
+       "V3Score": 6.8
+      }
+     }
+    },
+    {
+     "VulnerabilityID": "CVE-2026-48962",
+     "PkgName": "perl-base",
+     "InstalledVersion": "5.36.0-7+deb12u1",
+     "FixedVersion": "5.36.0-7+deb12u4",
+     "Status": "fixed",
+     "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-48962",
+     "Title": "perl-IO-Compress: perl-IO-Compress: Arbitrary code execution via attacker-controlled output glob",
+     "Severity": "HIGH",
+     "CVSS": {
+      "redhat": {
+       "V3Vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+       "V3Score": 7.8
+      }
+     }
+    },
+    {
+     "VulnerabilityID": "CVE-2026-57432",
+     "PkgName": "perl-base",
+     "InstalledVersion": "5.36.0-7+deb12u1",
+     "FixedVersion": "5.36.0-7+deb12u4",
+     "Status": "fixed",
+     "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-57432",
+     "Title": "perl: Perl: Information disclosure via integer overflow in pack/unpack operations",
+     "Severity": "HIGH",
+     "CVSS": {
+      "julia": {
+       "V3Vector": "CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+       "V3Score": 8.4
+      },
+      "nvd": {
+       "V3Vector": "CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+       "V3Score": 8.4
+      },
+      "redhat": {
+       "V3Vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:R/S:U/C:H/I:N/A:N",
+       "V3Score": 5
+      }
+     }
+    },
+    {
+     "VulnerabilityID": "CVE-2026-57433",
+     "PkgName": "perl-base",
+     "InstalledVersion": "5.36.0-7+deb12u1",
+     "FixedVersion": "5.36.0-7+deb12u4",
+     "Status": "fixed",
+     "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-57433",
+     "Title": "Storable: Storable: Denial of Service via signed integer overflow in deserialization",
+     "Severity": "HIGH",
+     "CVSS": {
+      "redhat": {
+       "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+       "V3Score": 7.5
+      }
+     }
+    },
+    {
+     "VulnerabilityID": "CVE-2026-9538",
+     "PkgName": "perl-base",
+     "InstalledVersion": "5.36.0-7+deb12u1",
+     "Status": "fix_deferred",
+     "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-9538",
+     "Title": "perl-Archive-Tar: perl-Archive-Tar: Denial of Service via crafted tar header with large entry size",
+     "Severity": "HIGH",
+     "CVSS": {
+      "nvd": {
+       "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+       "V3Score": 7.5
+      },
+      "redhat": {
+       "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+       "V3Score": 7.5
+      }
+     }
+    },
+    {
+     "VulnerabilityID": "CVE-2025-15649",
+     "PkgName": "perl-base",
+     "InstalledVersion": "5.36.0-7+deb12u1",
+     "FixedVersion": "5.36.0-7+deb12u4",
+     "Status": "fixed",
+     "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2025-15649",
+     "Title": "perl-IO-Compress: perl-IO-Compress: Denial of Service via malformed DOS date in zip header",
+     "Severity": "MEDIUM",
+     "CVSS": {
+      "redhat": {
+       "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:N/I:N/A:H",
+       "V3Score": 6.5
+      }
+     }
+    },
+    {
+     "VulnerabilityID": "CVE-2025-40909",
+     "PkgName": "perl-base",
+     "InstalledVersion": "5.36.0-7+deb12u1",
+     "FixedVersion": "5.36.0-7+deb12u3",
+     "Status": "fixed",
+     "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2025-40909",
+     "Title": "perl: Perl threads have a working directory race condition where file operations may target unintended paths",
+     "Severity": "MEDIUM",
+     "CVSS": {
+      "julia": {
+       "V3Vector": "CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:L",
+       "V3Score": 5.9
+      },
+      "redhat": {
+       "V3Vector": "CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:L",
+       "V3Score": 5.9
+      }
+     }
+    },
+    {
+     "VulnerabilityID": "CVE-2026-12087",
+     "PkgName": "perl-base",
+     "InstalledVersion": "5.36.0-7+deb12u1",
+     "FixedVersion": "5.36.0-7+deb12u4",
+     "Status": "fixed",
+     "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-12087",
+     "Title": "perl-Socket: perl-Socket: Information Disclosure due to Out-of-Bounds Read",
+     "Severity": "MEDIUM",
+     "CVSS": {
+      "redhat": {
+       "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
+       "V3Score": 5.3
+      }
+     }
+    },
+    {
+     "VulnerabilityID": "CVE-2026-15534",
+     "PkgName": "perl-base",
+     "InstalledVersion": "5.36.0-7+deb12u1",
+     "Status": "fix_deferred",
+     "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-15534",
+     "Title": "perl: Perl: Arbitrary code execution via out-of-bounds memory access in regular expression engine.",
+     "Severity": "MEDIUM",
+     "CVSS": {
+      "redhat": {
+       "V3Vector": "CVSS:3.1/AV:L/AC:H/PR:N/UI:N/S:U/C:N/I:L/A:H",
+       "V3Score": 5.7
+      }
+     }
+    },
+    {
+     "VulnerabilityID": "CVE-2026-19487",
+     "PkgName": "perl-base",
+     "InstalledVersion": "5.36.0-7+deb12u1",
+     "FixedVersion": "5.36.0-7+deb12u4",
+     "Status": "fixed",
+     "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-19487",
+     "Title": "perl: Perl: Incorrect regular expression matching can lead to wrong access or filtering decisions.",
+     "Severity": "MEDIUM",
+     "CVSS": {
+      "redhat": {
+       "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:N",
+       "V3Score": 6.5
+      }
+     }
+    },
+    {
+     "VulnerabilityID": "CVE-2026-48959",
+     "PkgName": "perl-base",
+     "InstalledVersion": "5.36.0-7+deb12u1",
+     "FixedVersion": "5.36.0-7+deb12u4",
+     "Status": "fixed",
+     "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-48959",
+     "Title": "perl-IO-Compress: perl-IO-Compress: CPU exhaustion via per-byte read loop in fastForward",
+     "Severity": "MEDIUM",
+     "CVSS": {
+      "redhat": {
+       "V3Vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:R/S:U/C:N/I:N/A:H",
+       "V3Score": 5
+      }
+     }
+    },
+    {
+     "VulnerabilityID": "CVE-2026-7010",
+     "PkgName": "perl-base",
+     "InstalledVersion": "5.36.0-7+deb12u1",
+     "FixedVersion": "5.36.0-7+deb12u4",
+     "Status": "fixed",
+     "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-7010",
+     "Title": "HTTP::Tiny versions before 0.093 for Perl do not validate CRLF in HTTP ...",
+     "Severity": "MEDIUM"
+    },
+    {
+     "VulnerabilityID": "CVE-2026-7017",
+     "PkgName": "perl-base",
+     "InstalledVersion": "5.36.0-7+deb12u1",
+     "FixedVersion": "5.36.0-7+deb12u4",
+     "Status": "fixed",
+     "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-7017",
+     "Title": "perl-HTTP-Tiny: HTTP::Tiny: Information disclosure via cross-origin redirect of credential headers",
+     "Severity": "MEDIUM",
+     "CVSS": {
+      "redhat": {
+       "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:N/A:N",
+       "V3Score": 6.5
+      }
+     }
+    },
+    {
+     "VulnerabilityID": "CVE-2026-82560",
+     "PkgName": "perl-base",
+     "InstalledVersion": "5.36.0-7+deb12u1",
+     "Status": "fix_deferred",
+     "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-82560",
+     "Title": "Pod::Text versions before 6.1.1 for Perl allow CPU and memory exhausti ...",
+     "Severity": "MEDIUM"
+    },
+    {
+     "VulnerabilityID": "CVE-2011-4116",
+     "PkgName": "perl-base",
+     "InstalledVersion": "5.36.0-7+deb12u1",
+     "Status": "affected",
+     "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2011-4116",
+     "Title": "perl: File:: Temp insecure temporary file handling",
+     "Severity": "LOW",
+     "CVSS": {
+      "nvd": {
+       "V2Vector": "AV:L/AC:M/Au:S/C:N/I:P/A:N",
+       "V3Vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:L/A:N",
+       "V2Score": 1.5,
+       "V3Score": 3.3
+      },
+      "redhat": {
+       "V2Vector": "AV:L/AC:M/Au:N/C:N/I:P/A:N",
+       "V2Score": 1.9
+      }
+     }
+    },
+    {
+     "VulnerabilityID": "CVE-2023-31486",
+     "PkgName": "perl-base",
+     "InstalledVersion": "5.36.0-7+deb12u1",
+     "Status": "affected",
+     "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2023-31486",
+     "Title": "http-tiny: perl: insecure TLS cert default",
+     "Severity": "LOW",
+     "CVSS": {
+      "julia": {
+       "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H",
+       "V3Score": 8.1
+      },
+      "nvd": {
+       "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H",
+       "V3Score": 8.1
+      },
+      "redhat": {
+       "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H",
+       "V3Score": 8.1
+      }
+     }
+    },
+    {
+     "VulnerabilityID": "CVE-2026-40558",
+     "PkgName": "perl-base",
+     "InstalledVersion": "5.36.0-7+deb12u1",
+     "Status": "affected",
+     "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-40558",
+     "Title": "Net::FTP versions before 3.17 for Perl connect the passive data channe ...",
+     "Severity": "UNKNOWN"
+    },
+    {
+     "VulnerabilityID": "CVE-2026-18477",
+     "PkgName": "tar",
+     "InstalledVersion": "1.34+dfsg-1.2",
+     "Status": "fix_deferred",
+     "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-18477",
+     "Title": "tar: tar: TOCTOU in incremental dumpdir 'X' rename handling allows restore path escape",
+     "Severity": "MEDIUM",
+     "CVSS": {
+      "julia": {
+       "V3Vector": "CVSS:3.1/AV:L/AC:H/PR:L/UI:R/S:U/C:N/I:H/A:N",
+       "V3Score": 4.4
+      },
+      "redhat": {
+       "V3Vector": "CVSS:3.1/AV:L/AC:H/PR:L/UI:R/S:U/C:N/I:H/A:N",
+       "V3Score": 4.4
+      }
+     }
+    },
+    {
+     "VulnerabilityID": "CVE-2026-18508",
+     "PkgName": "tar",
+     "InstalledVersion": "1.34+dfsg-1.2",
+     "Status": "fix_deferred",
+     "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-18508",
+     "Title": "tar: tar: --one-top-level hardlink targets not confined to top-level directory enabling arbitrary file overwrite",
+     "Severity": "MEDIUM",
+     "CVSS": {
+      "julia": {
+       "V3Vector": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:L/I:L/A:N",
+       "V3Score": 4.4
+      },
+      "redhat": {
+       "V3Vector": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:L/I:L/A:N",
+       "V3Score": 4.4
+      }
+     }
+    },
+    {
+     "VulnerabilityID": "CVE-2026-5704",
+     "PkgName": "tar",
+     "InstalledVersion": "1.34+dfsg-1.2",
+     "Status": "affected",
+     "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-5704",
+     "Title": "tar: tar: Hidden file injection via crafted archives",
+     "Severity": "MEDIUM",
+     "CVSS": {
+      "nvd": {
+       "V3Vector": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:N/I:H/A:N",
+       "V3Score": 5.5
+      },
+      "redhat": {
+       "V3Vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:R/S:U/C:N/I:H/A:N",
+       "V3Score": 5
+      }
+     }
+    },
+    {
+     "VulnerabilityID": "CVE-2005-2541",
+     "PkgName": "tar",
+     "InstalledVersion": "1.34+dfsg-1.2",
+     "Status": "affected",
+     "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2005-2541",
+     "Title": "tar: does not properly warn the user when extracting setuid or setgid files",
+     "Severity": "LOW",
+     "CVSS": {
+      "nvd": {
+       "V2Vector": "AV:N/AC:L/Au:N/C:C/I:C/A:C",
+       "V2Score": 10
+      },
+      "redhat": {
+       "V3Vector": "CVSS:3.1/AV:L/AC:H/PR:N/UI:R/S:U/C:H/I:H/A:H",
+       "V3Score": 7
+      }
+     }
+    },
+    {
+     "VulnerabilityID": "CVE-2022-48303",
+     "PkgName": "tar",
+     "InstalledVersion": "1.34+dfsg-1.2",
+     "FixedVersion": "1.34+dfsg-1.2+deb12u1",
+     "Status": "fixed",
+     "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2022-48303",
+     "Title": "tar: heap buffer overflow at from_header() in list.c via specially crafted checksum",
+     "Severity": "LOW",
+     "CVSS": {
+      "julia": {
+       "V3Vector": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:N/I:N/A:H",
+       "V3Score": 5.5
+      },
+      "nvd": {
+       "V3Vector": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:N/I:N/A:H",
+       "V3Score": 5.5
+      },
+      "redhat": {
+       "V3Vector": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:N/I:N/A:H",
+       "V3Score": 5.5
+      }
+     }
+    },
+    {
+     "VulnerabilityID": "CVE-2023-39804",
+     "PkgName": "tar",
+     "InstalledVersion": "1.34+dfsg-1.2",
+     "FixedVersion": "1.34+dfsg-1.2+deb12u1",
+     "Status": "fixed",
+     "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2023-39804",
+     "Title": "tar: Incorrectly handled extension attributes in PAX archives can lead to a crash",
+     "Severity": "LOW",
+     "CVSS": {
+      "julia": {
+       "V3Vector": "CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+       "V3Score": 6.2
+      },
+      "redhat": {
+       "V3Vector": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:N/I:N/A:L",
+       "V3Score": 3.3
+      }
+     }
+    },
+    {
+     "VulnerabilityID": "TEMP-0290435-0B57B5",
+     "PkgName": "tar",
+     "InstalledVersion": "1.34+dfsg-1.2",
+     "Status": "affected",
+     "PrimaryURL": "https://security-tracker.debian.org/tracker/TEMP-0290435-0B57B5",
+     "Title": "[tar's rmt command may have undesired side effects]",
+     "Severity": "LOW"
+    },
+    {
+     "VulnerabilityID": "CVE-2023-45853",
+     "PkgName": "zlib1g",
+     "InstalledVersion": "1:1.2.13.dfsg-1",
+     "Status": "will_not_fix",
+     "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2023-45853",
+     "Title": "zlib: integer overflow and resultant heap-based buffer overflow in zipOpenNewFileInZip4_6",
+     "Severity": "CRITICAL",
+     "CVSS": {
+      "ghsa": {
+       "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+       "V3Score": 9.8
+      },
+      "nvd": {
+       "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+       "V3Score": 9.8
+      },
+      "redhat": {
+       "V3Vector": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:L/I:L/A:L",
+       "V3Score": 5.3
+      }
+     }
+    },
+    {
+     "VulnerabilityID": "CVE-2026-85091",
+     "PkgName": "zlib1g",
+     "InstalledVersion": "1:1.2.13.dfsg-1",
+     "FixedVersion": "1:1.2.13.dfsg-1+deb12u1",
+     "Status": "fixed",
+     "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-85091",
+     "Title": "zlib: zlib: Heap buffer overflow in gz_vacate() allows arbitrary code execution",
+     "Severity": "HIGH",
+     "CVSS": {
+      "julia": {
+       "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:H/A:H",
+       "V40Vector": "CVSS:4.0/AV:N/AC:H/AT:N/PR:N/UI:N/VC:N/VI:H/VA:H/SC:N/SI:N/SA:N",
+       "V3Score": 7.4,
+       "V40Score": 8.3
+      },
+      "redhat": {
+       "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H",
+       "V3Score": 8.1
+      }
+     }
+    },
+    {
+     "VulnerabilityID": "CVE-2026-27171",
+     "PkgName": "zlib1g",
+     "InstalledVersion": "1:1.2.13.dfsg-1",
+     "FixedVersion": "1:1.2.13.dfsg-1+deb12u1",
+     "Status": "fixed",
+     "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-27171",
+     "Title": "zlib: zlib: Denial of Service via infinite loop in CRC32 combine functions",
+     "Severity": "MEDIUM",
+     "CVSS": {
+      "julia": {
+       "V3Vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H",
+       "V3Score": 5.5
+      },
+      "nvd": {
+       "V3Vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H",
+       "V3Score": 5.5
+      },
+      "redhat": {
+       "V3Vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:L",
+       "V3Score": 3.3
+      }
+     }
+    }
+   ]
+  }
+ ]
+}

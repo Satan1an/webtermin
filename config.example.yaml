@@ -1,0 +1,63 @@
+# webtermin configuration. Copy to config.yaml and edit.
+
+server:
+  # bind address. Use 127.0.0.1 if you put a reverse proxy in front.
+  listen: "0.0.0.0:8443"
+  # paths to TLS cert/key. If empty, a self-signed cert is generated on first run
+  # and stored under data_dir.
+  tls_cert: ""
+  tls_key: ""
+  # trust hosts (for HSTS / cookie domain). Optional.
+  external_host: ""
+
+# directory for SQLite db, generated certs, sessions.
+data_dir: "./data"
+
+security:
+  # session lifetime in minutes
+  session_ttl_min: 240
+  # idle terminal session timeout in minutes
+  pty_idle_timeout_min: 30
+  # require TOTP 2FA for all users
+  require_2fa: false
+  # max failed login attempts before lockout (per IP)
+  max_login_attempts: 5
+  # lockout duration in minutes
+  lockout_min: 15
+
+# allowed shell for the web terminal (per-user fallback). Leave empty to use the
+# Linux user's default shell from /etc/passwd.
+terminal:
+  default_shell: ""
+
+logging:
+  level: "info" # debug | info | warn | error
+
+# Optional: OIDC single sign-on. Set issuer + client_id + client_secret to
+# turn on the "Sign in with SSO" button on the login page. Local password
+# login keeps working in parallel — disable it by deleting all non-OIDC
+# panel users if you want OIDC-only.
+oidc:
+  issuer: ""              # e.g. https://auth.example.com/realms/main
+  client_id: ""
+  client_secret: ""
+  redirect_url: ""        # e.g. https://webtermin.example.com/api/auth/oidc/callback
+  default_role: "viewer"  # role assigned to first-time OIDC sign-ins
+
+# Telegram alerts. Create a bot with @BotFather, send it a message, then get
+# your chat id from https://api.telegram.org/bot<TOKEN>/getUpdates. Keep this
+# file mode 0640 root — the token lets anyone post as the bot.
+notify:
+  telegram:
+    bot_token: ""
+    chat_id: ""
+  # Empty = all: login (new IP), lockout, denied, reboot, setup,
+  # service_failed, disk, updates, cve.
+  events: []
+  disk_pct: 90
+
+# CVE scan (Security page). interval_hours: how often the offline scanner
+# re-downloads its database (~90 MB, ~2 GB on disk). 0 = weekly, negative =
+# no scheduled scans at all.
+vulnscan:
+  interval_hours: 0
