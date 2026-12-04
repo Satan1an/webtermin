@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.15.0] — 2026-12-04
+
 ### Added
 - Security page: **EPSS**. Each CVE shows FIRST.org's estimate of how likely it is to be exploited in the next 30 days, and a fixable CVE at 10% or more is now **urgent** whatever its severity. The daily score file is downloaded whole (about 3 MB), so nothing about the host is sent; without it the scan works as before and says the scores were unavailable.
 - Security page: an acknowledgement can have a **term** — 30 days, 90 days (the default in the dialog), 6 months, 1 year or until withdrawn. When it lapses the finding counts and alerts again. `POST /api/security/ack` takes `days`; existing acknowledgements keep no term.
@@ -583,6 +585,7 @@ without leaving the page.
 - `.deb` packaging for `linux/amd64` and `linux/arm64` via GoReleaser + nfpm.
 - GitHub Actions: CI on PR/push (build + cross-build + go vet) and Release on tag (full GoReleaser flow).
 
-[Unreleased]: https://github.com/Satan1an/webtermin/compare/v0.14.0...HEAD
+[Unreleased]: https://github.com/Satan1an/webtermin/compare/v0.15.0...HEAD
+[0.15.0]: https://github.com/Satan1an/webtermin/releases/tag/v0.15.0
 [0.14.0]: https://github.com/Satan1an/webtermin/releases/tag/v0.14.0
 [0.13.2]: https://github.com/Satan1an/webtermin/releases/tag/v0.13.2
