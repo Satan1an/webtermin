@@ -90,11 +90,12 @@ func Start(username, defaultShell string, rows, cols uint16) (*Session, error) {
 		if err != nil {
 			return nil, err
 		}
-		if uid64, err := strconv.Atoi(u.Uid); err == nil {
-			uid = uid64
+		// 32 bits: what the kernel takes, so the conversion below cannot wrap.
+		if n, err := strconv.ParseUint(u.Uid, 10, 32); err == nil {
+			uid = int(n)
 		}
-		if gid64, err := strconv.Atoi(u.Gid); err == nil {
-			gid = gid64
+		if n, err := strconv.ParseUint(u.Gid, 10, 32); err == nil {
+			gid = int(n)
 		}
 		home = u.HomeDir
 		// Supplementary groups: without them the shell silently loses the

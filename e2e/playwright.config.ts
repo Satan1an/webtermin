@@ -13,7 +13,8 @@ export default defineConfig({
   retries: 0,
   timeout: 60_000,
   expect: { timeout: 15_000 },
-  reporter: [["list"], ["html", { open: "never", outputFolder: "playwright-report" }]],
+  // In CI a failure also becomes an annotation on the job, readable without the log.
+  reporter: [["list"], ["html", { open: "never", outputFolder: "playwright-report" }], ...(process.env.CI ? [["github"] as ["github"]] : [])],
   use: {
     baseURL: BASE_URL,
     ignoreHTTPSErrors: true, // self-signed cert generated on first start

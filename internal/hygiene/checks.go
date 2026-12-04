@@ -98,14 +98,17 @@ func (realHost) glob(pattern string) []string {
 }
 
 func (realHost) tlsCert(ctx context.Context, addr string) (*x509.Certificate, error) {
-	d := &tls.Dialer{
-		NetDialer: &net.Dialer{Timeout: 2 * time.Second},
-		// Only the certificate's dates are read; nothing is sent over the connection.
-		Config: &tls.Config{InsecureSkipVerify: true}, // #nosec G402
-	}
+	d := &tls.Dialer{NetDialer: &net.Dialer{Timeout: 2 * time.Second}, Config: &tls.Config{MinVersion: tls.VersionTLS12}}
 	ctx, cancel := context.WithTimeout(ctx, 3*time.Second)
 	defer cancel()
 	conn, err := d.DialContext(ctx, "tcp", addr)
+	// A local listener's certificate rarely verifies for 127.0.0.1, and it does
+	// not have to: only its dates are wanted. The failed handshake hands the
+	// certificate over, and no connection is made on an unverified one.
+	var bad *tls.CertificateVerificationError
+	if errors.As(err, &bad) && len(bad.UnverifiedCertificates) > 0 {
+		return bad.UnverifiedCertificates[0], nil
+	}
 	if err != nil {
 		return nil, err
 	}
