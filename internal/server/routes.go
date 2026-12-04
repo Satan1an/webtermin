@@ -184,6 +184,14 @@ func (s *Server) routes() http.Handler {
 	authed.HandleFunc("POST /api/security/ack", s.protected(auth.RoleAdmin, s.handleSecurityAck))
 	authed.HandleFunc("POST /api/security/unack", s.protected(auth.RoleAdmin, s.handleSecurityUnack))
 
+	// Host hygiene checks. The report names accounts and open ports, so it is
+	// operator+ (viewers get the counters through /api/system/status);
+	// accepting a finding is admin.
+	authed.HandleFunc("GET /api/hygiene", s.protected(auth.RoleOperator, s.handleHygieneReport))
+	authed.HandleFunc("POST /api/hygiene/check", s.protected(auth.RoleOperator, s.handleHygieneCheck))
+	authed.HandleFunc("POST /api/hygiene/ack", s.protected(auth.RoleAdmin, s.handleHygieneAck))
+	authed.HandleFunc("POST /api/hygiene/unack", s.protected(auth.RoleAdmin, s.handleHygieneUnack))
+
 	// Backups — list is operator+; download/create/delete is admin (the
 	// archive itself contains the panel's whole state).
 	authed.HandleFunc("GET /api/backups", s.protected(auth.RoleOperator, s.handleBackupsList))

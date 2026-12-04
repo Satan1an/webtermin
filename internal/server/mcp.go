@@ -13,6 +13,7 @@ import (
 	"github.com/Satan1an/webtermin/internal/audit"
 	"github.com/Satan1an/webtermin/internal/auth"
 	"github.com/Satan1an/webtermin/internal/docker"
+	"github.com/Satan1an/webtermin/internal/hygiene"
 	"github.com/Satan1an/webtermin/internal/network"
 	"github.com/Satan1an/webtermin/internal/packages"
 	"github.com/Satan1an/webtermin/internal/store"
@@ -184,6 +185,17 @@ func (s *Server) newMCPServer(r *http.Request) *mcp.Server {
 		Description: "Last N log lines (default 100, max 500) of a Docker container, by name or id."},
 		func(in containerLogsIn) string { return in.Container }, func(ctx context.Context, in containerLogsIn) (textOut, error) {
 			return mcpContainerLogs(ctx, in)
+		})
+
+	mcpAdd(srv, c, auth.RoleOperator, &mcp.Tool{Name: "host_hygiene",
+		Description: "How well the host is looked after: checks on SSH sign-in, accounts, updates, OS support, firewall, " +
+			"services open to the network, TLS certificates, clock, backups and container image age. Each has a status " +
+			"(ok, warn, fail, skip), a summary and what to do about it; findings an admin accepted carry ack. From the last run (at most 30 minutes old)."},
+		noTarget[struct{}], func(ctx context.Context, _ struct{}) (*hygiene.Report, error) {
+			if rep := s.Hygiene.Report(); rep != nil {
+				return rep, nil
+			}
+			return s.Hygiene.Refresh(ctx), nil
 		})
 
 	// --- admin: same as REST ---

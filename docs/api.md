@@ -187,6 +187,21 @@ kill dpkg half way.
 
 `409` while another scan or install is running.
 
+## Hygiene (host checks)
+
+Read-only checks on how the host is set up. They run 20 seconds after start and every 30 minutes.
+
+| Method | Path              | Role     | Notes |
+|--------|-------------------|----------|-------|
+| GET    | `/hygiene`        | operator | Last report: `checked_at`, counters `fail` / `warn` / `ok` / `acked`, and `checks`, each with `id`, `group`, `title`, `status` (`ok` / `warn` / `fail` / `skip`), `summary`, `details`, `fix`, `ack`. `skip` means the check does not apply or could not be determined (for example, the panel does not run as root). |
+| POST   | `/hygiene/check`  | operator | Runs the checks now and returns the report. |
+| POST   | `/hygiene/ack`    | admin    | `{id, note, days}`: accept the current finding of a check. `note` (why) is required; `days` (0–730, 0 = until withdrawn) is when to look again. The acknowledgement lapses by itself if what is found changes (another account, another port) or the check passes. |
+| POST   | `/hygiene/unack`  | admin    | `{id}`: withdraw it. |
+
+Check ids: `ssh_password`, `ssh_root`, `accounts_empty_password`, `accounts_uid0`, `panel_2fa`, `updates_security`,
+`updates_auto`, `reboot`, `os_support`, `cve_urgent`, `firewall`, `exposed_services`, `certificates`, `time_sync`,
+`backups`, `container_images`. The counters are also in `GET /system/status` as `hygiene`, for any role.
+
 ## Approvals (agent requests)
 
 Changes AI agents ask for over [MCP](mcp.md#changes-the-approval-queue). Requests are filed only

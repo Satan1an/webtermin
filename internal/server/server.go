@@ -16,6 +16,7 @@ import (
 	"github.com/Satan1an/webtermin/internal/audit"
 	"github.com/Satan1an/webtermin/internal/auth"
 	"github.com/Satan1an/webtermin/internal/config"
+	"github.com/Satan1an/webtermin/internal/hygiene"
 	"github.com/Satan1an/webtermin/internal/notify"
 	"github.com/Satan1an/webtermin/internal/store"
 	"github.com/Satan1an/webtermin/internal/vulnscan"
@@ -41,6 +42,8 @@ type Server struct {
 
 	Vulns *vulnscan.Scanner
 
+	Hygiene *hygiene.Service
+
 	// approvalExec runs an approved agent request; a field so tests can
 	// stand in for systemd, Docker and apt.
 	approvalExec func(ctx context.Context, a *store.Approval) (action, target, result string, err error)
@@ -64,6 +67,9 @@ func New(cfg *config.Config, st *store.Store, lg *slog.Logger, webFS fs.FS) *Ser
 	s.Audit.OnWrite = s.alertOnAudit
 	s.Vulns = vulnscan.New(cfg.DataDir, cfg.VulnScan.IntervalHours, lg)
 	s.Vulns.OnReport = s.alertOnVulnReport
+	s.Hygiene = hygiene.New(cfg.DataDir, lg)
+	s.Hygiene.Inputs = s.hygieneInputs
+	s.Hygiene.OnReport = s.alertOnHygiene
 	s.approvalExec = s.execApproval
 	if err := st.FailRunningApprovals("the panel restarted before this action finished; check the host"); err != nil {
 		lg.Warn("approvals: closing interrupted requests failed", "err", err)
@@ -106,6 +112,7 @@ func (s *Server) Run(ctx context.Context) error {
 	}
 
 	go s.Vulns.Run(ctx)
+	go s.Hygiene.Run(ctx)
 
 	mux := s.routes()
 	s.HTTPSrv = &http.Server{

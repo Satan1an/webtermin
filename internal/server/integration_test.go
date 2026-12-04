@@ -23,6 +23,7 @@ func newTestServer(t *testing.T) (*Server, http.Handler) {
 	cfg.Security.MaxLoginAttempts = 3
 	cfg.Security.LockoutMin = 1
 	cfg.Security.SessionTTLMin = 60
+	cfg.DataDir = t.TempDir() // nothing a test writes may land in the source tree
 	st := storetest.New(t)
 	lg := slog.New(slog.NewTextHandler(io.Discard, nil))
 	srv := New(cfg, st, lg, nil)

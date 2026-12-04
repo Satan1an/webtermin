@@ -10,6 +10,7 @@ UI captures used by the project README and Release notes.
 | `packages.png`   | `/network` → Install       | Dry-run plan dialog with the NetworkManager-over-networkd warning. |
 | `security.png`   | `/security`                | Urgent tab after an online scan, the flagged package expanded. |
 | `security-ack.png` | `/security` → Acknowledge | Acknowledge dialog with a reason typed in. |
+| `hygiene.png`    | `/hygiene`                 | Top of the page on a fresh stand: counters and the Access and Updates groups. |
 | `approvals.png`  | `/approvals`               | Two agent requests waiting (a service reload and a package install with its plan), one in the history. |
 | `firewall.png`   | `/firewall`                | ufw active with rules. |
 | `stacks.png`     | `/stacks`                  | Compose stacks list. |

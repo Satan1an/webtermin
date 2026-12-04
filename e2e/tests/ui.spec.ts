@@ -148,3 +148,34 @@ test("an agent's request runs only after a person approves it in the panel", asy
   expect(audit.find((e) => e.action === "docker.start" && e.detail.includes(`request #${id} `))?.username).toBe(ADMIN.username);
   await agent.dispose();
 });
+
+test("hygiene page checks the host and a finding can be acknowledged with a reason", async ({ page }) => {
+  await page.goto("/hygiene");
+  await expect(page.getByRole("heading", { name: "Hygiene" })).toBeVisible();
+
+  // The stand is a fresh install: no backup of the panel yet, and its admin has no second factor.
+  const backups = page.getByTestId("check-backups");
+  await expect(backups).toHaveAttribute("data-status", "warn", { timeout: 20_000 });
+  await expect(page.getByTestId("check-panel_2fa")).toHaveAttribute("data-status", "warn");
+  // Checks that need root and real system files produce a verdict, not a skip.
+  for (const id of ["accounts_empty_password", "accounts_uid0", "exposed_services", "os_support"]) {
+    await expect(page.getByTestId(`check-${id}`)).not.toHaveAttribute("data-status", "skip");
+  }
+
+  await backups.getByText("Backup of the panel's state").click();
+  await expect(backups).toContainText("What to do");
+
+  const worth = Number(await page.getByTestId("hygiene-Worth fixing").textContent());
+  await backups.getByRole("button", { name: "Acknowledge" }).click();
+  await page.getByPlaceholder(/Why is this acceptable here/).fill("the stand is thrown away after the run");
+  await page.getByRole("dialog").getByRole("button", { name: "Acknowledge" }).click();
+  await expect(backups).toHaveAttribute("data-status", "acked");
+  await expect(backups).toContainText("the stand is thrown away after the run");
+  await expect(page.getByTestId("hygiene-Worth fixing")).toHaveText(String(worth - 1));
+
+  await backups.getByRole("button", { name: "Undo" }).click();
+  await expect(backups).toHaveAttribute("data-status", "warn");
+
+  await page.getByRole("button", { name: "Check now" }).click();
+  await expect(page.getByText(/Last checked/)).toBeVisible();
+});

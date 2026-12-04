@@ -27,8 +27,9 @@
 | 🤖 **ИИ-агенты — безопасно** | MCP-эндпоинт: Claude Code, Cursor и другие получают типизированные инструменты в рамках роли токена вместо root-шелла, каждый вызов в аудите. Читает сам, а изменения ждут в очереди подтверждений, пока их не одобрит человек, — сам агент этого сделать не может. [docs/mcp.md](docs/mcp.md) |
 | 📦 **Не убьёт систему** | Установка пакетов — сначала пробный прогон, проверки и подтверждение. Ключевые пакеты, работающее ядро, загрузчик и активный сетевой стек не удаляются никогда — [как это устроено](#безопасность-пакетов). |
 | 📜 **Аудит-лог** | Каждое изменяющее действие записывается в SQLite — кто, что, когда, цель, результат, IP. Доступен в UI на странице `/audit`. |
+| 🧹 **Следит за порядком** | Страница Hygiene проверяет, как настроен сервер: вход по SSH паролем и под root, пустые пароли, автообновления, поддержка ОС, firewall, открытые в сеть сервисы, истекающие сертификаты, бэкапы — и простыми словами говорит, что сделать. Только чтение. |
 | 🛡️ **Знает свои CVE** | Страница Security показывает известные уязвимости установленных пакетов и ранжирует их: эксплуатируется в реальных атаках, высокая вероятность эксплуатации (EPSS), слушает сеть, есть исправление. На Debian/Ubuntu работает сразу через osv.dev; офлайн-сканер Trivy ставится одной кнопкой. |
-| 🧩 **14 модулей** | См. [docs/modules.md](docs/modules.md). Systemd · Docker (Portainer-grade) · Compose stacks · cron · Linux-пользователи + SSH-ключи · файлы (Monaco) · PTY-терминал · пакеты (apt/dnf, пробный прогон) · безопасность (скан CVE) · firewall (ufw) · сеть (nmcli) · WireGuard · бэкапы · юзеры и токены панели. |
+| 🧩 **15 модулей** | См. [docs/modules.md](docs/modules.md). Systemd · Docker (Portainer-grade) · Compose stacks · cron · Linux-пользователи + SSH-ключи · файлы (Monaco) · PTY-терминал · пакеты (apt/dnf, пробный прогон) · безопасность (скан CVE) · гигиена (проверки хоста) · firewall (ufw) · сеть (nmcli) · WireGuard · бэкапы · юзеры и токены панели. |
 | 🎨 **Современный UI** | React + Tailwind + shadcn/Radix · recharts · Framer Motion · тёмная тема по умолчанию · адаптивный. |
 | 🏗️ **ARM-ready** | Кросс-компиляция под `linux/amd64` и `linux/arm64` (OrangePi, Raspberry Pi 4/5, ARM cloud VMs). |
 | 📚 **Документировано** | Per-module reference, полный API, OIDC + non-root walkthrough'и, гайд для контрибьюторов — всё в [`docs/`](docs/). |
@@ -54,7 +55,7 @@
 </tr>
 <tr>
 <td><img src="docs/images/approvals.png" alt="Страница Approvals: ИИ-агент просит установить пакет и перечитать конфигурацию сервиса" /><br><sub><b>Approvals</b> — что ИИ-агент попросил изменить; ждёт решения человека</sub></td>
-<td></td>
+<td><img src="docs/images/hygiene.png" alt="Страница Hygiene: проверки SSH, учётных записей, обновлений и firewall с вердиктами" /><br><sub><b>Hygiene</b> — в порядке ли хост: что не так, почему это важно и что сделать</sub></td>
 </tr>
 <tr>
 <td><img src="docs/images/stacks.png" alt="Docker Compose стеки" /><br><sub><b>Стеки</b> — деплой через Compose</sub></td>
@@ -153,7 +154,7 @@ notify:
   telegram:
     bot_token: "123456:ABC…"
     chat_id: "123456789"
-  events: []      # пусто = все: login, lockout, denied, reboot, setup, service_failed, disk, updates, cve, approval
+  events: []      # пусто = все: login, lockout, denied, reboot, setup, service_failed, disk, updates, cve, approval, hygiene
   disk_pct: 90
 ```
 

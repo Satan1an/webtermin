@@ -25,6 +25,7 @@ const StacksPage = lazy(() => import("@/pages/StacksPage").then((m) => ({ defaul
 const BackupPage = lazy(() => import("@/pages/BackupPage").then((m) => ({ default: m.BackupPage })));
 const PackagesPage = lazy(() => import("@/pages/PackagesPage").then((m) => ({ default: m.PackagesPage })));
 const ApprovalsPage = lazy(() => import("@/pages/ApprovalsPage").then((m) => ({ default: m.ApprovalsPage })));
+const HygienePage = lazy(() => import("@/pages/HygienePage").then((m) => ({ default: m.HygienePage })));
 const SecurityPage = lazy(() => import("@/pages/SecurityPage").then((m) => ({ default: m.SecurityPage })));
 const WireGuardPage = lazy(() => import("@/pages/WireGuardPage").then((m) => ({ default: m.WireGuardPage })));
 const NetworkPage = lazy(() => import("@/pages/NetworkPage").then((m) => ({ default: m.NetworkPage })));
@@ -81,6 +82,7 @@ export default function App() {
             <Route path="/backup" element={<BackupPage />} />
             <Route path="/packages" element={<PackagesPage />} />
             <Route path="/security" element={<SecurityPage />} />
+            <Route path="/hygiene" element={<HygienePage />} />
             <Route path="/approvals" element={<ApprovalsPage />} />
             <Route path="/wireguard" element={<WireGuardPage />} />
             <Route path="/network" element={<NetworkPage />} />

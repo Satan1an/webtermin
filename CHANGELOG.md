@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- **Hygiene page**: is this host looked after? Sixteen read-only checks on how the server is set up, each with a verdict, why it matters and what to do:
+  - *Access*: SSH sign-in by password, SSH sign-in as root, accounts with an empty password, extra accounts with user id 0, panel admins without two-factor sign-in.
+  - *Updates*: pending security updates, automatic security updates (unattended-upgrades / dnf-automatic), pending reboot, end of the OS release's security support, urgent CVEs.
+  - *Network*: host firewall (ufw, firewalld or nftables), services that belong on a private network listening on all interfaces (databases, Redis, the Docker API…), TLS certificates that expired or expire within 14 days, clock synchronisation.
+  - *Recovery*: age of the newest panel backup, running containers on images older than six months.
+- A finding can be **acknowledged** with a reason and a term, like a CVE; the acknowledgement lapses by itself when what is found changes. A check that cannot be determined (no root, tool not installed) says so instead of passing or failing.
+- The dashboard shows a card when a check fails; Telegram alert `hygiene` when one starts failing; MCP tool `host_hygiene`; `GET /api/hygiene`, `POST /api/hygiene/{check,ack,unack}`.
+
 ## [0.15.0] — 2026-12-04
 
 ### Added

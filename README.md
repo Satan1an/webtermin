@@ -27,8 +27,9 @@
 | 🤖 **AI agents, safely** | MCP endpoint: Claude Code, Cursor & co. get typed, role-scoped tools instead of a root shell — every call audited. Reading is direct; changes wait in an approval queue for a person's yes, which the agent can't give itself. [docs/mcp.md](docs/mcp.md) |
 | 📦 **Can't brick the box** | Package installs are dry-run, checked and confirmed. Core packages, the running kernel, the bootloader and the live network stack are never removed — see [how](#package-safety). |
 | 📜 **Audit log** | Every mutating action recorded in SQLite — who, what, when, target, outcome, IP. Surfaced in-UI under `/audit`. |
+| 🧹 **Keeps the host tidy** | The Hygiene page checks how the server is set up — SSH passwords and root sign-in, empty passwords, automatic updates, OS support, firewall, services open to the network, expiring certificates, backups — and says in plain words what to do. Read-only. |
 | 🛡️ **Knows its CVEs** | The Security page lists known vulnerabilities in installed packages and ranks them: exploited in the wild, likely to be exploited (EPSS), network-facing, fix available. Works out of the box on Debian/Ubuntu via osv.dev; an offline Trivy is one click away. |
-| 🧩 **14 modules** | See [docs/modules.md](docs/modules.md). Systemd · Docker (Portainer-grade) · Compose stacks · cron · Linux users + SSH keys · files (Monaco) · PTY terminal · packages (apt/dnf, dry-run plans) · security (CVE scan) · firewall (ufw) · network (nmcli) · WireGuard · backups · panel users + tokens. |
+| 🧩 **15 modules** | See [docs/modules.md](docs/modules.md). Systemd · Docker (Portainer-grade) · Compose stacks · cron · Linux users + SSH keys · files (Monaco) · PTY terminal · packages (apt/dnf, dry-run plans) · security (CVE scan) · hygiene (host checks) · firewall (ufw) · network (nmcli) · WireGuard · backups · panel users + tokens. |
 | 🎨 **Modern UI** | React + Tailwind + shadcn/Radix · recharts · Framer Motion · dark by default · responsive. |
 | 🏗️ **ARM-ready** | Cross-compiled for `linux/amd64` and `linux/arm64` (OrangePi, Raspberry Pi 4/5, ARM cloud VMs). |
 | 📚 **Documented** | Per-module reference, complete API, OIDC + non-root setup walkthroughs, contributor guide — all under [`docs/`](docs/). |
@@ -54,7 +55,7 @@
 </tr>
 <tr>
 <td><img src="docs/images/approvals.png" alt="Approvals page: an AI agent asks to install a package and reload a service" /><br><sub><b>Approvals</b> — what an AI agent asked to change, waiting for a person's yes</sub></td>
-<td></td>
+<td><img src="docs/images/hygiene.png" alt="Hygiene page: checks on SSH, accounts, updates and the firewall with their verdicts" /><br><sub><b>Hygiene</b> — is this host looked after? What is wrong, why it matters, what to do</sub></td>
 </tr>
 <tr>
 <td><img src="docs/images/stacks.png" alt="Docker Compose stacks" /><br><sub><b>Stacks</b> — Compose deployments</sub></td>
@@ -153,7 +154,7 @@ notify:
   telegram:
     bot_token: "123456:ABC…"
     chat_id: "123456789"
-  events: []      # empty = all: login, lockout, denied, reboot, setup, service_failed, disk, updates, cve, approval
+  events: []      # empty = all: login, lockout, denied, reboot, setup, service_failed, disk, updates, cve, approval, hygiene
   disk_pct: 90
 ```
 

@@ -34,7 +34,7 @@ notify:
     bot_token: ""
     chat_id: ""
   # Empty = all: login (new IP), lockout, denied, reboot, setup,
-  # service_failed, disk, updates, cve, approval.
+  # service_failed, disk, updates, cve, approval, hygiene.
   events: []
   disk_pct: 90
 

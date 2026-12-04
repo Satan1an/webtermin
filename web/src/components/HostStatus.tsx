@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router";
-import { CheckCircle2, Download, Loader2, Power, RefreshCw, ShieldAlert } from "lucide-react";
+import { CheckCircle2, Download, ListChecks, Loader2, Power, RefreshCw, ShieldAlert } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -14,7 +14,7 @@ import {
 } from "@/components/ui/dialog";
 import { api, ApiError } from "@/lib/api";
 import { toast } from "@/components/ui/toast";
-import { useIsAdmin } from "@/store/auth";
+import { useCanWrite, useIsAdmin } from "@/store/auth";
 import { usePackageOp } from "@/components/PackageOpDialog";
 
 interface Status {
@@ -28,12 +28,14 @@ interface Status {
     error?: string;
   };
   vulns?: { urgent: number; planned: number; scanned_at: string };
+  hygiene?: { fail: number; warn: number; checked_at: string };
 }
 
 // HostStatus is the dashboard's "needs attention" row: a pending reboot and
 // pending updates, with the admin actions to resolve them.
 export function HostStatus() {
   const isAdmin = useIsAdmin();
+  const canOpen = useCanWrite(); // the Hygiene page is operator+
   const [st, setSt] = useState<Status | null>(null);
   const [confirmReboot, setConfirmReboot] = useState(false);
   const [rebooting, setRebooting] = useState(false);
@@ -74,10 +76,11 @@ export function HostStatus() {
   if (!st) return null;
   const { reboot: rb, updates: up } = st;
   const urgent = st.vulns?.urgent ?? 0;
+  const failing = st.hygiene?.fail ?? 0;
   const pkgs = up.packages ?? [];
   const sorted = [...pkgs].sort((a, b) => Number(b.security) - Number(a.security) || a.name.localeCompare(b.name));
 
-  if (!rb.required && up.total === 0 && !up.checking && urgent === 0) {
+  if (!rb.required && up.total === 0 && !up.checking && urgent === 0 && failing === 0) {
     return (
       <div className="flex items-center gap-2 text-sm text-muted-foreground">
         <CheckCircle2 className="h-4 w-4 text-success" />
@@ -143,6 +146,28 @@ export function HostStatus() {
               </div>
             )}
             {up.error && <p className="text-xs text-destructive">{up.error}</p>}
+          </CardContent>
+        </Card>
+      )}
+
+      {failing > 0 && (
+        <Card className="border-destructive/40">
+          <CardContent className="p-5 space-y-3">
+            <div className="flex items-start justify-between gap-3">
+              <div className="flex items-center gap-2 font-medium">
+                <ListChecks className="h-4 w-4 text-destructive" />
+                {failing} host check{failing === 1 ? " fails" : "s fail"}
+              </div>
+              {canOpen && (
+                <Button size="sm" variant="outline" asChild>
+                  <Link to="/hygiene">Open Hygiene</Link>
+                </Button>
+              )}
+            </div>
+            <p className="text-sm text-muted-foreground">
+              Something in how this host is set up leaves it open or unrecoverable
+              {st.hygiene!.warn > 0 ? `; ${st.hygiene!.warn} more ${st.hygiene!.warn === 1 ? "is" : "are"} worth fixing` : ""}.
+            </p>
           </CardContent>
         </Card>
       )}

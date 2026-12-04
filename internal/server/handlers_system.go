@@ -9,6 +9,7 @@ import (
 
 	"github.com/Satan1an/webtermin/internal/audit"
 	"github.com/Satan1an/webtermin/internal/auth"
+	"github.com/Satan1an/webtermin/internal/hygiene"
 	"github.com/Satan1an/webtermin/internal/packages"
 	"github.com/Satan1an/webtermin/internal/system"
 	"github.com/Satan1an/webtermin/internal/vulnscan"
@@ -106,17 +107,22 @@ func originMatchesHost(origin, host string) bool {
 type systemStatus struct {
 	Reboot  system.RebootStatus `json:"reboot"`
 	Updates packages.Updates    `json:"updates"`
-	Vulns   *vulnscan.Summary   `json:"vulns,omitempty"` // last CVE scan, if any
+	Vulns   *vulnscan.Summary   `json:"vulns,omitempty"`   // last CVE scan, if any
+	Hygiene *hygiene.Summary    `json:"hygiene,omitempty"` // last run of the host checks, if any
 }
 
 // handleSystemStatus feeds the dashboard's "needs attention" cards. Package
 // names and versions are not sensitive, so any signed-in role may read them.
 func (s *Server) handleSystemStatus(w http.ResponseWriter, r *http.Request) {
-	writeJSON(w, 200, systemStatus{
+	st := systemStatus{
 		Reboot:  system.GetRebootStatus(r.Context()),
 		Updates: packages.GetUpdates(),
 		Vulns:   s.Vulns.Status().Summary,
-	})
+	}
+	if rep := s.Hygiene.Report(); rep != nil {
+		st.Hygiene = &rep.Summary
+	}
+	writeJSON(w, 200, st)
 }
 
 // handleSystemReboot reboots the host. The body must say {"confirm":"reboot"}

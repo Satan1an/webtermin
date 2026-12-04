@@ -29,10 +29,11 @@ const (
 	EventUpdates       = "updates"        // new security updates became available
 	EventCVE           = "cve"            // the CVE scan found a new urgent package
 	EventApproval      = "approval"       // an AI agent filed a change request that waits for an answer
+	EventHygiene       = "hygiene"        // a host hygiene check started failing
 )
 
 var AllEvents = []string{EventLogin, EventLockout, EventDenied, EventReboot, EventSetup,
-	EventServiceFailed, EventDisk, EventUpdates, EventCVE, EventApproval}
+	EventServiceFailed, EventDisk, EventUpdates, EventCVE, EventApproval, EventHygiene}
 
 type Config struct {
 	BotToken string
