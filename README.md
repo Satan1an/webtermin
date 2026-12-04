@@ -154,7 +154,7 @@ notify:
   telegram:
     bot_token: "123456:ABC…"
     chat_id: "123456789"
-  events: []      # empty = all: login, lockout, denied, reboot, setup, service_failed, disk, updates, cve, approval, hygiene
+  events: []      # empty = all: login, lockout, denied, reboot, setup, service_failed, disk, updates, cve, approval, hygiene, digest
   disk_pct: 90
 ```
 

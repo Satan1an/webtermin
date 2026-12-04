@@ -83,6 +83,7 @@ func (s *Server) monitorTick(ctx context.Context, st *monitorState) {
 	if up := packages.GetUpdates(); !up.CheckedAt.IsZero() {
 		s.checkSecurityUpdates(st, up)
 	}
+	s.maybeSendDigest(ctx, time.Now())
 	st.primed = true
 }
 

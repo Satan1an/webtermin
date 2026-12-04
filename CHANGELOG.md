@@ -14,6 +14,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - *Network*: host firewall (ufw, firewalld or nftables), services that belong on a private network listening on all interfaces (databases, Redis, the Docker API…), TLS certificates that expired or expire within 14 days, clock synchronisation.
   - *Recovery*: age of the newest panel backup, running containers on images older than six months.
 - A finding can be **acknowledged** with a reason and a term, like a CVE; the acknowledgement lapses by itself when what is found changes. A check that cannot be determined (no root, tool not installed) says so instead of passing or failing.
+- **Weekly digest** in Telegram (event `digest`, Monday 09:00 host time): host checks, vulnerabilities, pending updates and reboot, agent requests waiting, and acknowledgements that end within 14 days — or one line saying all is in order.
 - The dashboard shows a card when a check fails; Telegram alert `hygiene` when one starts failing; MCP tool `host_hygiene`; `GET /api/hygiene`, `POST /api/hygiene/{check,ack,unack}`.
 
 ## [0.15.0] — 2026-12-04
