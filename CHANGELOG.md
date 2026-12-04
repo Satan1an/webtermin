@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.14.0] — 2026-12-04
+
 ### Added
 - **Approval queue for AI agents.** MCP gains `request_service_action`, `request_container_action`, `request_package_change` and `request_status`: an agent can now ask for a change, and nothing runs until a person signed in to the panel approves it on the new **Approvals** page. API tokens cannot answer a request, the role of the action is required both to ask and to answer, package requests carry their dry-run plan and fail instead of running if the plan grew removals, requests expire after 30 minutes. Telegram alert `approval`; `GET /api/approvals`, `POST /api/approvals/{id}/approve`, `POST /api/approvals/{id}/deny`. See [docs/mcp.md](docs/mcp.md#changes-the-approval-queue).
 
@@ -577,5 +579,6 @@ without leaving the page.
 - `.deb` packaging for `linux/amd64` and `linux/arm64` via GoReleaser + nfpm.
 - GitHub Actions: CI on PR/push (build + cross-build + go vet) and Release on tag (full GoReleaser flow).
 
-[Unreleased]: https://github.com/Satan1an/webtermin/compare/v0.13.2...HEAD
+[Unreleased]: https://github.com/Satan1an/webtermin/compare/v0.14.0...HEAD
+[0.14.0]: https://github.com/Satan1an/webtermin/releases/tag/v0.14.0
 [0.13.2]: https://github.com/Satan1an/webtermin/releases/tag/v0.13.2
