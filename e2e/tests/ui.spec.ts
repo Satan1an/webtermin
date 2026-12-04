@@ -77,11 +77,22 @@ test("a finding can be acknowledged with a reason and the acknowledgement withdr
   const noNote = await request.post("/api/security/ack", { headers, data: { package: pkg.name, cves: [cve], note: " " } });
   expect(noNote.status()).toBe(400);
 
-  const res = await request.post("/api/security/ack", { headers, data: { package: pkg.name, cves: [cve], note: "not reachable in the stand" } });
+  // The scan fetched EPSS scores, and at least one finding carries one.
+  expect(report.epss).toBe(true);
+  expect(report.packages.some((p: { cves: { epss?: number }[] }) => p.cves.some((c) => (c.epss ?? 0) > 0))).toBe(true);
+
+  const tooLong = await request.post("/api/security/ack", { headers, data: { package: pkg.name, cves: [cve], note: "x", days: 5000 } });
+  expect(tooLong.status()).toBe(400);
+
+  const res = await request.post("/api/security/ack", { headers, data: { package: pkg.name, cves: [cve], note: "not reachable in the stand", days: 30 } });
   expect(res.status(), await res.text()).toBe(200);
   const acked = (await res.json()).packages.find((p: { name: string }) => p.name === pkg.name);
   expect(acked.acked).toBe(pkg.acked + 1);
-  expect(acked.cves.find((c: { id: string }) => c.id === cve).ack).toMatchObject({ by: ADMIN.username, note: "not reachable in the stand" });
+  const ack = acked.cves.find((c: { id: string }) => c.id === cve).ack;
+  expect(ack).toMatchObject({ by: ADMIN.username, note: "not reachable in the stand" });
+  // 30 days from now, give or take the clock.
+  const term = (new Date(ack.expires_at).getTime() - new Date(ack.at).getTime()) / 86_400_000;
+  expect(Math.round(term)).toBe(30);
 
   // Who accepted what, and why, is in the audit log.
   const audit: { action: string; outcome: string; target: string; detail: string }[] =

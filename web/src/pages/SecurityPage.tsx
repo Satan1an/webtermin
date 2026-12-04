@@ -39,8 +39,10 @@ interface CVE {
   status?: string;
   url?: string;
   kev: boolean;
+  epss?: number;
+  epss_percentile?: number;
   level: Level;
-  ack?: { note: string; by: string; at: string };
+  ack?: { note: string; by: string; at: string; expires_at?: string };
 }
 
 interface Pkg {
@@ -50,6 +52,7 @@ interface Pkg {
   fixed?: string;
   severity: string;
   kev: boolean;
+  epss?: number;
   exposed: boolean;
   level: Level;
   acked: number;
@@ -65,13 +68,14 @@ interface Report {
   engine: "trivy" | "osv";
   eol: boolean;
   kev: boolean;
+  epss?: boolean;
   db_updated_at: string;
   severity: Record<string, number>;
   packages: Pkg[] | null;
 }
 
 const LEVELS: { id: Level; label: string; hint: string }[] = [
-  { id: "urgent", label: "Urgent", hint: "Exploited in the wild, a fixable critical, or a fixable high in a package that listens on the network" },
+  { id: "urgent", label: "Urgent", hint: "Exploited in the wild, or fixable and critical, likely to be exploited soon, or high in a package that listens on the network" },
   { id: "planned", label: "Planned", hint: "A fix is available: goes away with the next upgrade" },
   { id: "watch", label: "Watch", hint: "No fix from the distribution yet" },
 ];
@@ -89,6 +93,24 @@ function sevVariant(sev: string) {
   return "muted" as const;
 }
 
+// A fixable CVE at or above this EPSS probability is urgent (mirrors epssUrgent on the server).
+const EPSS_LIKELY = 0.1;
+
+const EPSS_HINT = "EPSS (FIRST.org): estimated chance this CVE is exploited somewhere in the next 30 days";
+
+function pct(p: number) {
+  return p >= 0.1 ? `${Math.round(p * 100)}%` : `${(p * 100).toFixed(p >= 0.01 ? 1 : 2)}%`;
+}
+
+// How long an acknowledgement holds before the finding has to be looked at again.
+const ACK_TERMS = [
+  { days: 30, label: "30 days" },
+  { days: 90, label: "90 days" },
+  { days: 180, label: "6 months" },
+  { days: 365, label: "1 year" },
+  { days: 0, label: "Until withdrawn" },
+];
+
 function when(iso: string) {
   return iso && !iso.startsWith("0001") ? new Date(iso).toLocaleString() : "never";
 }
@@ -102,6 +124,7 @@ export function SecurityPage() {
   const pkgOp = usePackageOp();
   const [acking, setAcking] = useState<Pkg | null>(null);
   const [note, setNote] = useState("");
+  const [days, setDays] = useState(90);
 
   // What "Acknowledge" on a package covers: the CVEs that make it urgent.
   const urgentOf = (p: Pkg) => p.cves.filter((c) => c.level === "urgent" && !c.ack);
@@ -109,7 +132,7 @@ export function SecurityPage() {
   const ack = async () => {
     if (!acking) return;
     try {
-      setReport(await api.post<Report>("/api/security/ack", { package: acking.name, cves: urgentOf(acking).map((c) => c.id), note }));
+      setReport(await api.post<Report>("/api/security/ack", { package: acking.name, cves: urgentOf(acking).map((c) => c.id), note, days }));
       toast.success("Acknowledged", acking.name);
       setAcking(null);
       setNote("");
@@ -272,6 +295,7 @@ export function SecurityPage() {
                   {report.os} · scanned {when(report.scanned_at)} ·{" "}
                   {report.engine === "osv" ? "online check (osv.dev)" : `Trivy, database of ${when(report.db_updated_at)}`}
                   {!report.kev && " · exploited-in-the-wild list unavailable"}
+                  {report.epss === false && " · EPSS scores unavailable"}
                   {!st.auto && " · scheduled scans off"}
                 </span>
               </CardTitle>
@@ -298,6 +322,9 @@ export function SecurityPage() {
                           <Badge variant="destructive" title="Listed in CISA's Known Exploited Vulnerabilities catalogue">
                             <Flame className="mr-1 h-3 w-3" /> exploited
                           </Badge>
+                        )}
+                        {(p.epss ?? 0) >= EPSS_LIKELY && (
+                          <Badge variant="warning" title={EPSS_HINT}>EPSS {pct(p.epss!)}</Badge>
                         )}
                         {p.exposed && (
                           <Badge variant="warning" title="A process from this package listens on a non-loopback address">
@@ -351,6 +378,15 @@ export function SecurityPage() {
                               {c.severity.toLowerCase()}{c.score ? ` ${c.score.toFixed(1)}` : ""}
                             </Badge>
                             {c.kev && <Badge variant="destructive" className="shrink-0">exploited</Badge>}
+                            {c.epss !== undefined && (
+                              <Badge
+                                variant={c.epss >= EPSS_LIKELY ? "warning" : "muted"}
+                                className="shrink-0"
+                                title={`${EPSS_HINT}. Higher than ${Math.floor((c.epss_percentile ?? 0) * 100)}% of all CVEs.`}
+                              >
+                                EPSS {pct(c.epss)}
+                              </Badge>
+                            )}
                             <span className="min-w-0 flex-1 truncate text-muted-foreground" title={c.title}>{c.title || "—"}</span>
                             <span className="shrink-0 text-xs font-mono text-muted-foreground">
                               {c.fixed ? `fixed in ${c.fixed}` : (NO_FIX[c.status ?? ""] ?? "no fix yet")}
@@ -360,7 +396,8 @@ export function SecurityPage() {
                             <div className="mb-1 ml-1 flex items-baseline gap-2 border-l-2 border-border pl-3 text-xs text-muted-foreground">
                               <Check className="h-3 w-3 shrink-0 self-center text-success" />
                               <span className="min-w-0 flex-1">
-                                Acknowledged by <strong>{c.ack.by}</strong> on {new Date(c.ack.at).toLocaleDateString()}: {c.ack.note}
+                                Acknowledged by <strong>{c.ack.by}</strong> on {new Date(c.ack.at).toLocaleDateString()}
+                                {c.ack.expires_at ? `, until ${new Date(c.ack.expires_at).toLocaleDateString()}` : ""}: {c.ack.note}
                               </span>
                               {isAdmin && (
                                 <button type="button" className="shrink-0 text-primary hover:underline" onClick={() => void unack(p, c)}>
@@ -415,6 +452,22 @@ export function SecurityPage() {
             placeholder="Why is this acceptable here? e.g. password sign-in is disabled in sshd, keys only"
             className="h-24 w-full rounded-md border bg-background p-2 text-sm"
           />
+          <label className="flex items-center gap-2 text-sm">
+            <span className="text-muted-foreground">Look at it again in</span>
+            <select
+              value={days}
+              onChange={(e) => setDays(Number(e.target.value))}
+              className="rounded-md border bg-background px-2 py-1 text-sm"
+              aria-label="How long the acknowledgement holds"
+            >
+              {ACK_TERMS.map((t) => (
+                <option key={t.days} value={t.days}>{t.label}</option>
+              ))}
+            </select>
+            <span className="text-xs text-muted-foreground">
+              {days > 0 ? "then it counts and alerts again" : "it never comes back by itself"}
+            </span>
+          </label>
           <DialogFooter>
             <Button variant="ghost" onClick={() => setAcking(null)}>Cancel</Button>
             <Button disabled={!note.trim()} onClick={() => void ack()}>

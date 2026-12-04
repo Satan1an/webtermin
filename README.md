@@ -27,7 +27,7 @@
 | 🤖 **AI agents, safely** | MCP endpoint: Claude Code, Cursor & co. get typed, role-scoped tools instead of a root shell — every call audited. Reading is direct; changes wait in an approval queue for a person's yes, which the agent can't give itself. [docs/mcp.md](docs/mcp.md) |
 | 📦 **Can't brick the box** | Package installs are dry-run, checked and confirmed. Core packages, the running kernel, the bootloader and the live network stack are never removed — see [how](#package-safety). |
 | 📜 **Audit log** | Every mutating action recorded in SQLite — who, what, when, target, outcome, IP. Surfaced in-UI under `/audit`. |
-| 🛡️ **Knows its CVEs** | The Security page lists known vulnerabilities in installed packages and ranks them: exploited in the wild, network-facing, fix available. Works out of the box on Debian/Ubuntu via osv.dev; an offline Trivy is one click away. |
+| 🛡️ **Knows its CVEs** | The Security page lists known vulnerabilities in installed packages and ranks them: exploited in the wild, likely to be exploited (EPSS), network-facing, fix available. Works out of the box on Debian/Ubuntu via osv.dev; an offline Trivy is one click away. |
 | 🧩 **14 modules** | See [docs/modules.md](docs/modules.md). Systemd · Docker (Portainer-grade) · Compose stacks · cron · Linux users + SSH keys · files (Monaco) · PTY terminal · packages (apt/dnf, dry-run plans) · security (CVE scan) · firewall (ufw) · network (nmcli) · WireGuard · backups · panel users + tokens. |
 | 🎨 **Modern UI** | React + Tailwind + shadcn/Radix · recharts · Framer Motion · dark by default · responsive. |
 | 🏗️ **ARM-ready** | Cross-compiled for `linux/amd64` and `linux/arm64` (OrangePi, Raspberry Pi 4/5, ARM cloud VMs). |

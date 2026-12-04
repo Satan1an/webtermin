@@ -56,7 +56,7 @@ Or point `server.tls_cert` / `tls_key` at a CA-issued certificate.
 | `list_services` | viewer | systemd services; `state` = failed / active / inactive / all, optional `query` |
 | `list_containers` | viewer | Docker containers with image, state and compose stack |
 | `list_updates` | viewer | Pending package updates, security fixes flagged |
-| `list_vulnerabilities` | viewer | CVEs in installed packages from the last scan, ranked urgent / planned / watch; `level` filters. Findings an admin acknowledged carry `ack` and rank as watch |
+| `list_vulnerabilities` | viewer | CVEs in installed packages from the last scan, ranked urgent / planned / watch, with `kev` and `epss`; `level` filters. Findings an admin acknowledged carry `ack` and rank as watch |
 | `service_logs` | operator | Last N journal lines of a unit |
 | `container_logs` | operator | Last N log lines of a container (name or id) |
 | `network_interfaces` | admin | Interfaces, addresses, gateway, DNS, managing stack |

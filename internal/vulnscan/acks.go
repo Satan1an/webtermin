@@ -21,9 +21,17 @@ type Ack struct {
 	Note    string    `json:"note"`
 	By      string    `json:"by"`
 	At      time.Time `json:"at"`
+	// ExpiresAt, when set, is when the finding has to be looked at again:
+	// from then on the acknowledgement no longer applies.
+	ExpiresAt time.Time `json:"expires_at,omitzero"`
 }
 
-const maxAckNote = 500
+const (
+	maxAckNote = 500
+	maxAckDays = 730
+)
+
+func (a Ack) expired(now time.Time) bool { return !a.ExpiresAt.IsZero() && !now.Before(a.ExpiresAt) }
 
 func ackKey(pkg, cve string) string { return pkg + "\x00" + cve }
 
@@ -62,13 +70,14 @@ func withAcks(raw *Report, acks map[string]Ack) *Report {
 	if raw == nil {
 		return nil
 	}
+	now := time.Now()
 	rep := *raw
 	rep.Packages = make([]Package, len(raw.Packages))
 	for i, p := range raw.Packages {
 		p.CVEs = append([]CVE(nil), p.CVEs...)
 		for j := range p.CVEs {
 			p.CVEs[j].Ack = nil
-			if a, ok := acks[ackKey(p.Name, p.CVEs[j].ID)]; ok {
+			if a, ok := acks[ackKey(p.Name, p.CVEs[j].ID)]; ok && !a.expired(now) {
 				p.CVEs[j].Ack = &a
 			}
 		}
@@ -108,8 +117,12 @@ func (s *Scanner) findCVEs(pkg string, cves []string) error {
 }
 
 // Acknowledge marks CVEs of a package as accepted by an admin. The note says
-// why and is required: it is what the next person reads.
-func (s *Scanner) Acknowledge(pkg string, cves []string, note, by string) error {
+// why and is required: it is what the next person reads. days > 0 makes the
+// acknowledgement lapse after that many days; 0 keeps it until withdrawn.
+func (s *Scanner) Acknowledge(pkg string, cves []string, note, by string, days int) error {
+	if days < 0 || days > maxAckDays {
+		return fmt.Errorf("days must be between 0 (no expiry) and %d", maxAckDays)
+	}
 	note = strings.TrimSpace(note)
 	if note == "" {
 		return errors.New("a note saying why is required")
@@ -123,8 +136,13 @@ func (s *Scanner) Acknowledge(pkg string, cves []string, note, by string) error 
 		return err
 	}
 	now := time.Now().UTC()
+	ack := Ack{Package: pkg, Note: note, By: by, At: now}
+	if days > 0 {
+		ack.ExpiresAt = now.AddDate(0, 0, days)
+	}
 	for _, id := range cves {
-		s.acks[ackKey(pkg, id)] = Ack{Package: pkg, CVE: id, Note: note, By: by, At: now}
+		ack.CVE = id
+		s.acks[ackKey(pkg, id)] = ack
 	}
 	s.refreshViewLocked()
 	return s.saveAcksLocked()
@@ -142,6 +160,31 @@ func (s *Scanner) Unacknowledge(pkg string, cves []string) error {
 	}
 	s.refreshViewLocked()
 	return s.saveAcksLocked()
+}
+
+// expireAcks drops acknowledgements whose time is up and, if that changed the
+// report, tells OnReport: a finding that is urgent again alerts again.
+func (s *Scanner) expireAcks(now time.Time) {
+	s.mu.Lock()
+	changed := false
+	for k, a := range s.acks {
+		if a.expired(now) {
+			delete(s.acks, k)
+			changed = true
+		}
+	}
+	if !changed {
+		s.mu.Unlock()
+		return
+	}
+	_ = s.saveAcksLocked()
+	prev := s.view
+	s.refreshViewLocked()
+	cur := s.view
+	s.mu.Unlock()
+	if s.OnReport != nil && cur != nil {
+		s.OnReport(prev, cur)
+	}
 }
 
 // pruneAcksLocked drops acknowledgements whose CVE is gone from the report

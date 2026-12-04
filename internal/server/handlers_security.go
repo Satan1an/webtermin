@@ -4,6 +4,7 @@ import (
 	"encoding/json"
 	"errors"
 	"net/http"
+	"strconv"
 	"strings"
 
 	"github.com/Satan1an/webtermin/internal/audit"
@@ -63,6 +64,7 @@ type ackReq struct {
 	Package string   `json:"package"`
 	CVEs    []string `json:"cves"`
 	Note    string   `json:"note"`
+	Days    int      `json:"days"` // 0 = until withdrawn
 }
 
 // handleSecurityAck records that an admin accepts some findings (with the
@@ -88,7 +90,10 @@ func (s *Server) securityAck(w http.ResponseWriter, r *http.Request, ack bool) {
 	var err error
 	if ack {
 		ev.Action, ev.Detail = "security.ack", strings.TrimSpace(req.Note)
-		err = s.Vulns.Acknowledge(req.Package, req.CVEs, req.Note, u.Username)
+		if req.Days > 0 {
+			ev.Detail += " (for " + strconv.Itoa(req.Days) + " days)"
+		}
+		err = s.Vulns.Acknowledge(req.Package, req.CVEs, req.Note, u.Username, req.Days)
 	} else {
 		err = s.Vulns.Unacknowledge(req.Package, req.CVEs)
 	}

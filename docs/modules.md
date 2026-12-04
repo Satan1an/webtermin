@@ -16,7 +16,7 @@ by that role.
 | Terminal      | `/terminal`       | operator  | operator   | In-browser PTY for the panel process owner (xterm.js + creack/pty). |
 | API tokens    | `/api-tokens`     | viewer    | viewer     | Programmatic-access tokens scoped at issue time (`wt_<43-base64url>`). |
 | Packages      | `/packages`       | viewer    | admin      | apt/dnf auto-detect. Search, install, remove, upgrade. |
-| Security      | `/security`       | viewer    | admin      | CVEs in installed packages, ranked by urgency (KEV, network-facing, fix available). Online check via osv.dev (Debian/Ubuntu) or an optional offline Trivy. |
+| Security      | `/security`       | viewer    | admin      | CVEs in installed packages, ranked by urgency (KEV, EPSS, network-facing, fix available); findings can be acknowledged with a reason and a review date. Online check via osv.dev (Debian/Ubuntu) or an optional offline Trivy. |
 | Firewall      | `/firewall`       | admin     | admin      | ufw rules (allow/deny by spec). Status + numbered rules + toggle. |
 | Network       | `/network`        | admin     | admin      | NetworkManager interfaces. Static / DHCP / DNS / hostname. |
 | WireGuard     | `/wireguard`      | admin     | admin      | Peers list, add (with in-process keypair gen), remove. Persists to `/etc/wireguard/<iface>.conf`. |

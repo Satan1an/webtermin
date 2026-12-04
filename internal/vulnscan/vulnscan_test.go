@@ -173,7 +173,7 @@ func testScanner(t *testing.T) *Scanner {
 	s.listen = func(context.Context) map[string]bool { return nil }
 	// Nothing in a test may depend on, or talk about, the machine it runs on.
 	s.osRelease, s.dpkgStatus = filepath.Join(s.dir, "no-os-release"), filepath.Join(s.dir, "no-status")
-	s.osvBase, s.kevURL = "http://127.0.0.1:1", "http://127.0.0.1:1"
+	s.osvBase, s.kevURL, s.epssURL = "http://127.0.0.1:1", "http://127.0.0.1:1", "http://127.0.0.1:1"
 	return s
 }
 
@@ -354,13 +354,13 @@ func TestAcknowledge(t *testing.T) {
 		t.Fatalf("fixture changed: perl = %s with %d urgent CVEs", perl.Level, len(urgent))
 	}
 
-	if err := s.Acknowledge("perl", urgent, "  ", "admin"); err == nil {
+	if err := s.Acknowledge("perl", urgent, "  ", "admin", 0); err == nil {
 		t.Error("an empty note must be refused")
 	}
-	if err := s.Acknowledge("perl", []string{"CVE-0000-0000"}, "why", "admin"); err == nil {
+	if err := s.Acknowledge("perl", []string{"CVE-0000-0000"}, "why", "admin", 0); err == nil {
 		t.Error("a CVE that is not a finding must be refused")
 	}
-	if err := s.Acknowledge("perl", urgent, " only used by apt, no untrusted input ", "admin"); err != nil {
+	if err := s.Acknowledge("perl", urgent, " only used by apt, no untrusted input ", "admin", 0); err != nil {
 		t.Fatal(err)
 	}
 
@@ -405,7 +405,7 @@ func TestAcknowledge(t *testing.T) {
 	s.mu.Lock()
 	s.acks[ackKey("perl", "CVE-1999-0001")] = Ack{Package: "perl", CVE: "CVE-1999-0001", Note: "x"}
 	s.mu.Unlock()
-	_ = s.Acknowledge("perl", urgent[:1], "keep", "admin")
+	_ = s.Acknowledge("perl", urgent[:1], "keep", "admin", 0)
 	if err := s.scan(context.Background(), false); err != nil {
 		t.Fatal(err)
 	}

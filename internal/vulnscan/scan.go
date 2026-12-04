@@ -81,6 +81,7 @@ func (s *Scanner) scan(ctx context.Context, refreshDB bool) error {
 	if err != nil {
 		return err
 	}
+	s.addEPSS(ctx, rep)
 	b, _ := json.Marshal(rep)
 	tmp := s.reportPath() + ".tmp"
 	if err := os.WriteFile(tmp, b, 0o600); err != nil {

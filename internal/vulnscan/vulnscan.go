@@ -100,6 +100,7 @@ type Scanner struct {
 	pkgDBs  []string
 	listen  func(context.Context) map[string]bool
 	kevURL  string
+	epssURL string
 	relBase string
 	osvBase string
 
@@ -117,6 +118,7 @@ func New(dataDir string, intervalHours int, log *slog.Logger) *Scanner {
 		pkgDBs:   []string{"/var/lib/dpkg/status", "/var/lib/rpm/rpmdb.sqlite", "/usr/lib/sysimage/rpm/rpmdb.sqlite", "/lib/apk/db/installed"},
 		listen:   exposedPackages,
 		kevURL:   kevURL,
+		epssURL:  epssURL,
 		relBase:  "https://github.com/aquasecurity/trivy/releases/download",
 		osvBase:  osvAPI, osRelease: "/etc/os-release", dpkgStatus: "/var/lib/dpkg/status",
 	}
@@ -309,6 +311,7 @@ func (s *Scanner) Run(ctx context.Context) {
 }
 
 func (s *Scanner) tick(now time.Time) {
+	s.expireAcks(now)
 	eng := s.engine()
 	if eng == "" || (eng == EngineOSV && !s.onlineAllowed()) {
 		return

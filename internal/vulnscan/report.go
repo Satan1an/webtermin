@@ -12,7 +12,7 @@ import (
 
 // Levels, most pressing first.
 const (
-	LevelUrgent  = "urgent"  // exploited in the wild, or a fixable critical, or a fixable high in a network-facing package
+	LevelUrgent  = "urgent"  // exploited in the wild, or fixable and critical / likely to be exploited / high in a network-facing package
 	LevelPlanned = "planned" // a fix exists: goes away with the next upgrade
 	LevelWatch   = "watch"   // no fix from the distribution yet
 )
@@ -26,8 +26,12 @@ type CVE struct {
 	Status   string  `json:"status,omitempty"`
 	URL      string  `json:"url,omitempty"`
 	KEV      bool    `json:"kev"`
-	Level    string  `json:"level"`
-	Ack      *Ack    `json:"ack,omitempty"` // an admin accepted this finding
+	// EPSS is the probability (0..1) of exploitation in the next 30 days;
+	// Percentile is its rank among all CVEs. Zero when unknown.
+	EPSS       float64 `json:"epss,omitempty"`
+	Percentile float64 `json:"epss_percentile,omitempty"`
+	Level      string  `json:"level"`
+	Ack        *Ack    `json:"ack,omitempty"` // an admin accepted this finding
 }
 
 // Package is one source package with everything found in it. A CVE in glibc
@@ -39,7 +43,8 @@ type Package struct {
 	Fixed     string   `json:"fixed,omitempty"` // version that clears every fixable CVE
 	Severity  string   `json:"severity"`        // worst
 	KEV       bool     `json:"kev"`
-	Exposed   bool     `json:"exposed"` // owns a process listening on a non-loopback address
+	EPSS      float64  `json:"epss,omitempty"` // highest among its CVEs that are not acknowledged
+	Exposed   bool     `json:"exposed"`        // owns a process listening on a non-loopback address
 	Level     string   `json:"level"`
 	Acked     int      `json:"acked"` // how many of the CVEs are acknowledged
 	CVEs      []CVE    `json:"cves"`
@@ -50,6 +55,7 @@ type Report struct {
 	Engine      string         `json:"engine"`
 	EOL         bool           `json:"eol"`           // the OS release no longer gets security fixes
 	KEV         bool           `json:"kev"`           // the CISA KEV catalogue was available for this scan
+	EPSS        bool           `json:"epss"`          // EPSS scores were available for this scan
 	DBUpdatedAt time.Time      `json:"db_updated_at"` // Trivy only
 	Severity    map[string]int `json:"severity"`
 	Packages    []Package      `json:"packages"`
@@ -96,7 +102,8 @@ func rank(m map[string]int, k string) int {
 func level(c CVE, exposed bool) string {
 	fixable := c.Fixed != ""
 	switch {
-	case c.KEV, fixable && c.Severity == "CRITICAL", fixable && exposed && c.Severity == "HIGH":
+	case c.KEV, fixable && c.Severity == "CRITICAL", fixable && exposed && c.Severity == "HIGH",
+		fixable && c.EPSS >= epssUrgent:
 		return LevelUrgent
 	case fixable:
 		return LevelPlanned
@@ -206,13 +213,15 @@ func finalize(rep *Report) {
 	rep.Urgent, rep.Planned, rep.Watch = 0, 0, 0
 	for i := range rep.Packages {
 		p := &rep.Packages[i]
-		p.Severity, p.Level, p.KEV, p.Fixed, p.Acked = "UNKNOWN", LevelWatch, false, "", 0
+		p.Severity, p.Level, p.KEV, p.Fixed, p.Acked, p.EPSS = "UNKNOWN", LevelWatch, false, "", 0, 0
 		for j := range p.CVEs {
 			c := &p.CVEs[j]
 			c.Level = level(*c, p.Exposed)
 			if c.Ack != nil {
 				c.Level = LevelWatch
 				p.Acked++
+			} else {
+				p.EPSS = max(p.EPSS, c.EPSS)
 			}
 			rep.Severity[c.Severity]++
 			p.KEV = p.KEV || c.KEV
@@ -235,6 +244,9 @@ func finalize(rep *Report) {
 			}
 			if d := rank(sevRank, a.Severity) - rank(sevRank, b.Severity); d != 0 {
 				return d
+			}
+			if a.EPSS != b.EPSS {
+				return boolLess(a.EPSS > b.EPSS, false)
 			}
 			return strings.Compare(b.ID, a.ID) // newest first
 		})
@@ -262,6 +274,9 @@ func finalize(rep *Report) {
 		}
 		if d := rank(sevRank, a.Severity) - rank(sevRank, b.Severity); d != 0 {
 			return d
+		}
+		if a.EPSS != b.EPSS {
+			return boolLess(a.EPSS > b.EPSS, false)
 		}
 		return strings.Compare(a.Name, b.Name)
 	})

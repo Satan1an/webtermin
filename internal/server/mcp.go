@@ -165,7 +165,7 @@ func (s *Server) newMCPServer(r *http.Request) *mcp.Server {
 
 	mcpAdd(srv, c, auth.RoleViewer, &mcp.Tool{Name: "list_vulnerabilities",
 		Description: "Known CVEs in installed OS packages from the last scan, grouped by source package and ranked: " +
-			"urgent (exploited in the wild per CISA KEV, a fixable critical, or a fixable high in a network-facing package), " +
+			"urgent (exploited in the wild per CISA KEV, or fixable and critical, likely to be exploited per EPSS, or high in a network-facing package), " +
 			"planned (a fix exists) and watch (no fix yet). Default level is urgent+planned; pass level=all, urgent, planned or watch. " +
 			"scanned=false means the scanner is not installed or has not run yet."},
 		func(in listVulnsIn) string { return in.Level }, func(_ context.Context, in listVulnsIn) (listVulnsOut, error) {
