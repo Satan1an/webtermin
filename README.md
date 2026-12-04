@@ -24,7 +24,7 @@
 |---|---|
 | ⚡ **One binary** | Static Go executable (~14 MB) with the React SPA embedded via `go:embed`. No runtime, no separate static server. Same binary in `.deb` / `.rpm` / `.apk`. |
 | 🔐 **Security-first** | TLS by default · Argon2id · HttpOnly/Secure/Strict cookies · CSRF tokens · strict CSP · rate-limit + lockout · optional TOTP 2FA · RBAC (viewer / operator / admin) · API tokens with role scoping · OIDC SSO. |
-| 🤖 **AI agents, safely** | MCP endpoint: Claude Code, Cursor & co. get typed, role-scoped tools instead of a root shell — every call audited. Read-only for now; changes will need an approval the agent can't give itself. [docs/mcp.md](docs/mcp.md) |
+| 🤖 **AI agents, safely** | MCP endpoint: Claude Code, Cursor & co. get typed, role-scoped tools instead of a root shell — every call audited. Reading is direct; changes wait in an approval queue for a person's yes, which the agent can't give itself. [docs/mcp.md](docs/mcp.md) |
 | 📦 **Can't brick the box** | Package installs are dry-run, checked and confirmed. Core packages, the running kernel, the bootloader and the live network stack are never removed — see [how](#package-safety). |
 | 📜 **Audit log** | Every mutating action recorded in SQLite — who, what, when, target, outcome, IP. Surfaced in-UI under `/audit`. |
 | 🛡️ **Knows its CVEs** | The Security page lists known vulnerabilities in installed packages and ranks them: exploited in the wild, network-facing, fix available. Works out of the box on Debian/Ubuntu via osv.dev; an offline Trivy is one click away. |
@@ -51,6 +51,10 @@
 <tr>
 <td><img src="docs/images/security.png" alt="Security page: openssh flagged as exploited in the wild and network-facing" /><br><sub><b>Security</b> — CVEs in installed packages, ranked by what needs attention first</sub></td>
 <td><img src="docs/images/security-ack.png" alt="Acknowledging a finding with a reason" /><br><sub><b>Acknowledge</b> — accept a finding that does not apply here, with a reason, on the record</sub></td>
+</tr>
+<tr>
+<td><img src="docs/images/approvals.png" alt="Approvals page: an AI agent asks to install a package and reload a service" /><br><sub><b>Approvals</b> — what an AI agent asked to change, waiting for a person's yes</sub></td>
+<td></td>
 </tr>
 <tr>
 <td><img src="docs/images/stacks.png" alt="Docker Compose stacks" /><br><sub><b>Stacks</b> — Compose deployments</sub></td>
@@ -149,7 +153,7 @@ notify:
   telegram:
     bot_token: "123456:ABC…"
     chat_id: "123456789"
-  events: []      # empty = all: login, lockout, denied, reboot, setup, service_failed, disk, updates, cve
+  events: []      # empty = all: login, lockout, denied, reboot, setup, service_failed, disk, updates, cve, approval
   disk_pct: 90
 ```
 
@@ -160,7 +164,7 @@ Restart webtermin and press **Send test** on the Audit page.
 | | |
 |---|---|
 | **Modules reference** — [`docs/modules.md`](docs/modules.md) | Every module, what it does, which role can read / write, audit-log namespaces. |
-| **AI agents (MCP)** — [`docs/mcp.md`](docs/mcp.md) | Connecting Claude Code / Cursor, tools per role, security model. |
+| **AI agents (MCP)** — [`docs/mcp.md`](docs/mcp.md) | Connecting Claude Code / Cursor, tools per role, the approval queue, security model. |
 | **HTTP API** — [`docs/api.md`](docs/api.md) | Complete endpoint list grouped by module. The reference for anyone scripting webtermin via API tokens. |
 | **OIDC SSO setup** — [`docs/oidc-setup.md`](docs/oidc-setup.md) | Concrete walkthrough using Authentik as the worked example. |
 | **Non-root deployment** — [`docs/non-root-setup.md`](docs/non-root-setup.md) | sudoers + docker-group recipe for least-privilege deployments. |

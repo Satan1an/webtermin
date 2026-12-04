@@ -94,3 +94,46 @@ test("a finding can be acknowledged with a reason and the acknowledgement withdr
   expect(undo.status()).toBe(200);
   expect((await undo.json()).packages.find((p: { name: string }) => p.name === pkg.name).acked).toBe(pkg.acked);
 });
+
+test("an agent's request runs only after a person approves it in the panel", async ({ page, request, playwright }) => {
+  const headers = await apiLogin(request, ADMIN);
+  const created = await request.post("/api/panel/tokens", { headers, data: { name: `agent-${Date.now()}`, role: "operator" } });
+  expect(created.status(), await created.text()).toBe(200);
+  const bearer = { Authorization: `Bearer ${(await created.json()).plaintext}` };
+
+  // The agent: no browser session, only its token.
+  const agent = await playwright.request.newContext({ baseURL: new URL(page.url()).origin, ignoreHTTPSErrors: true });
+  const call = async (name: string, args: unknown) => {
+    const res = await agent.post("/api/mcp", {
+      headers: { ...bearer, Accept: "application/json, text/event-stream" },
+      data: { jsonrpc: "2.0", id: 1, method: "tools/call", params: { name, arguments: args } },
+    });
+    expect(res.status(), await res.text()).toBe(200);
+    return (await res.json()).result;
+  };
+  const filed = await call("request_container_action", { container: DOCKER_FIXTURE, action: "start", reason: "e2e: start the fixture again" });
+  expect(filed.isError, JSON.stringify(filed)).toBeFalsy();
+  const id: number = filed.structuredContent.request_id;
+  expect(filed.structuredContent.status).toBe("pending");
+
+  // Its token cannot answer the request it filed.
+  expect((await agent.post(`/api/approvals/${id}/approve`, { headers: bearer, data: {} })).status()).toBe(403);
+
+  await page.goto("/approvals");
+  await expect(page.getByRole("heading", { name: "Approvals" })).toBeVisible();
+  const card = page.getByTestId("approval-pending").filter({ hasText: `Request #${id} ` });
+  await expect(card).toContainText(`start container ${DOCKER_FIXTURE}`);
+  await expect(card).toContainText("e2e: start the fixture again");
+  await expect(page.getByTestId("approvals-waiting")).toBeVisible();
+  await card.getByRole("button", { name: "Approve" }).click();
+
+  const row = page.getByTestId("approval-history").filter({ hasText: `#${id} ` });
+  await expect(row).toContainText("done", { timeout: 20_000 });
+  await expect(row).toContainText(`approved by ${ADMIN.username}`);
+  expect((await call("request_status", { request_id: id })).structuredContent).toMatchObject({ status: "done", decided_by: ADMIN.username });
+
+  // The start itself is in the audit log under the person who approved it.
+  const audit: { action: string; username: string; detail: string }[] = await (await request.get("/api/auth/audit")).json();
+  expect(audit.find((e) => e.action === "docker.start" && e.detail.includes(`request #${id} `))?.username).toBe(ADMIN.username);
+  await agent.dispose();
+});

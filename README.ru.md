@@ -24,7 +24,7 @@
 |---|---|
 | ⚡ **Один бинарник** | Статический Go-исполняемый файл (~14 МБ) с встроенной React-SPA через `go:embed`. Без runtime, без отдельного веб-сервера для статики. Один и тот же бинарник в `.deb` / `.rpm` / `.apk`. |
 | 🔐 **Безопасность в основе** | TLS по умолчанию · Argon2id · HttpOnly/Secure/Strict cookies · CSRF-токены · строгий CSP · rate-limit + lockout · опциональная TOTP 2FA · RBAC (viewer / operator / admin) · API-токены со scope'ами · OIDC SSO. |
-| 🤖 **ИИ-агенты — безопасно** | MCP-эндпоинт: Claude Code, Cursor и другие получают типизированные инструменты в рамках роли токена вместо root-шелла, каждый вызов в аудите. Пока только чтение; изменения будут требовать одобрения, которое агент не может дать сам. [docs/mcp.md](docs/mcp.md) |
+| 🤖 **ИИ-агенты — безопасно** | MCP-эндпоинт: Claude Code, Cursor и другие получают типизированные инструменты в рамках роли токена вместо root-шелла, каждый вызов в аудите. Читает сам, а изменения ждут в очереди подтверждений, пока их не одобрит человек, — сам агент этого сделать не может. [docs/mcp.md](docs/mcp.md) |
 | 📦 **Не убьёт систему** | Установка пакетов — сначала пробный прогон, проверки и подтверждение. Ключевые пакеты, работающее ядро, загрузчик и активный сетевой стек не удаляются никогда — [как это устроено](#безопасность-пакетов). |
 | 📜 **Аудит-лог** | Каждое изменяющее действие записывается в SQLite — кто, что, когда, цель, результат, IP. Доступен в UI на странице `/audit`. |
 | 🛡️ **Знает свои CVE** | Страница Security показывает известные уязвимости установленных пакетов и ранжирует их: эксплуатируется в реальных атаках, слушает сеть, есть исправление. На Debian/Ubuntu работает сразу через osv.dev; офлайн-сканер Trivy ставится одной кнопкой. |
@@ -51,6 +51,10 @@
 <tr>
 <td><img src="docs/images/security.png" alt="Страница Security: openssh помечен как эксплуатируемый и слушающий сеть" /><br><sub><b>Security</b> — CVE установленных пакетов, отсортированные по срочности</sub></td>
 <td><img src="docs/images/security-ack.png" alt="Подтверждение находки с указанием причины" /><br><sub><b>Acknowledge</b> — принять находку, которая к хосту не относится, с причиной и записью в аудит</sub></td>
+</tr>
+<tr>
+<td><img src="docs/images/approvals.png" alt="Страница Approvals: ИИ-агент просит установить пакет и перечитать конфигурацию сервиса" /><br><sub><b>Approvals</b> — что ИИ-агент попросил изменить; ждёт решения человека</sub></td>
+<td></td>
 </tr>
 <tr>
 <td><img src="docs/images/stacks.png" alt="Docker Compose стеки" /><br><sub><b>Стеки</b> — деплой через Compose</sub></td>
@@ -149,7 +153,7 @@ notify:
   telegram:
     bot_token: "123456:ABC…"
     chat_id: "123456789"
-  events: []      # пусто = все: login, lockout, denied, reboot, setup, service_failed, disk, updates, cve
+  events: []      # пусто = все: login, lockout, denied, reboot, setup, service_failed, disk, updates, cve, approval
   disk_pct: 90
 ```
 
@@ -160,7 +164,7 @@ notify:
 | | |
 |---|---|
 | **Справочник модулей** — [`docs/modules.md`](docs/modules.md) | Все модули: что делают, кто что может, namespace'ы в audit-логе. |
-| **ИИ-агенты (MCP)** — [`docs/mcp.md`](docs/mcp.md) | Подключение Claude Code / Cursor, инструменты по ролям, модель безопасности. |
+| **ИИ-агенты (MCP)** — [`docs/mcp.md`](docs/mcp.md) | Подключение Claude Code / Cursor, инструменты по ролям, очередь подтверждений, модель безопасности. |
 | **HTTP API** — [`docs/api.md`](docs/api.md) | Полный список endpoint'ов по модулям. Незаменимо если автоматизируешь через API-токены. |
 | **Настройка OIDC SSO** — [`docs/oidc-setup.md`](docs/oidc-setup.md) | Конкретный walkthrough на примере Authentik. |
 | **Запуск без root** — [`docs/non-root-setup.md`](docs/non-root-setup.md) | Рецепт через sudoers + docker-группу для least-privilege деплоя. |

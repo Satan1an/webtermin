@@ -112,6 +112,25 @@ CREATE TABLE IF NOT EXISTS backups (
     created_by   INTEGER REFERENCES users(id) ON DELETE SET NULL
 );
 CREATE INDEX IF NOT EXISTS idx_backups_created ON backups(created_at);
+
+CREATE TABLE IF NOT EXISTS approvals (
+    id          INTEGER PRIMARY KEY AUTOINCREMENT,
+    created_at  INTEGER NOT NULL,
+    expires_at  INTEGER NOT NULL,
+    token_id    INTEGER NOT NULL,
+    token_name  TEXT NOT NULL,
+    requester   TEXT NOT NULL,
+    kind        TEXT NOT NULL,
+    summary     TEXT NOT NULL,
+    reason      TEXT NOT NULL DEFAULT '',
+    params      TEXT NOT NULL,
+    plan        TEXT NOT NULL DEFAULT '',
+    status      TEXT NOT NULL,
+    decided_by  TEXT NOT NULL DEFAULT '',
+    decided_at  INTEGER NOT NULL DEFAULT 0,
+    result      TEXT NOT NULL DEFAULT ''
+);
+CREATE INDEX IF NOT EXISTS idx_approvals_status ON approvals(status);
 `
 
 func (s *Store) migrate() error {

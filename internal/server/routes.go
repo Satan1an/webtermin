@@ -191,6 +191,12 @@ func (s *Server) routes() http.Handler {
 	authed.HandleFunc("GET /api/backups/{id}/download", s.protected(auth.RoleAdmin, s.handleBackupDownload))
 	authed.HandleFunc("DELETE /api/backups/{id}", s.protected(auth.RoleAdmin, s.handleBackupDelete))
 
+	// Requests filed by AI agents over MCP. Answering is session-only and
+	// needs the role of the action itself (checked in the handler).
+	authed.HandleFunc("GET /api/approvals", s.protected(auth.RoleOperator, s.handleApprovalsList))
+	authed.HandleFunc("POST /api/approvals/{id}/approve", s.protected(auth.RoleOperator, s.handleApprovalApprove))
+	authed.HandleFunc("POST /api/approvals/{id}/deny", s.protected(auth.RoleOperator, s.handleApprovalDeny))
+
 	// MCP for AI agents: API tokens only, tools filtered by the token's role.
 	authed.Handle("/api/mcp", s.mcpHandler())
 

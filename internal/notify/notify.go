@@ -28,10 +28,11 @@ const (
 	EventDisk          = "disk"           // a filesystem crossed the usage threshold
 	EventUpdates       = "updates"        // new security updates became available
 	EventCVE           = "cve"            // the CVE scan found a new urgent package
+	EventApproval      = "approval"       // an AI agent filed a change request that waits for an answer
 )
 
 var AllEvents = []string{EventLogin, EventLockout, EventDenied, EventReboot, EventSetup,
-	EventServiceFailed, EventDisk, EventUpdates, EventCVE}
+	EventServiceFailed, EventDisk, EventUpdates, EventCVE, EventApproval}
 
 type Config struct {
 	BotToken string

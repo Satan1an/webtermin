@@ -1,9 +1,10 @@
-import { Suspense } from "react";
+import { Suspense, useEffect, useState } from "react";
 import { NavLink, Outlet, useLocation, useNavigate } from "react-router";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   Activity,
   Archive,
+  Bot,
   Boxes,
   CircuitBoard,
   Clock,
@@ -53,6 +54,7 @@ const navItems = [
   { to: "/firewall", label: "Firewall", icon: ShieldCheck, minRole: "admin" as Role },
   { to: "/packages", label: "Packages", icon: Package, minRole: "viewer" as Role },
   { to: "/security", label: "Security", icon: ShieldAlert, minRole: "viewer" as Role },
+  { to: "/approvals", label: "Approvals", icon: Bot, minRole: "operator" as Role },
   { to: "/network", label: "Network", icon: NetworkIcon, minRole: "admin" as Role },
   { to: "/wireguard", label: "WireGuard", icon: Radio, minRole: "admin" as Role },
   { to: "/backup", label: "Backup", icon: Archive, minRole: "admin" as Role },
@@ -66,6 +68,18 @@ export function AppLayout() {
   const loc = useLocation();
 
   const visibleNav = navItems.filter((it) => atLeast(auth.role, it.minRole));
+
+  // Agent requests wait for an answer and expire, so the count is on every page.
+  const canAnswer = atLeast(auth.role, "operator");
+  const [waiting, setWaiting] = useState(0);
+  useEffect(() => {
+    if (!canAnswer) return;
+    const poll = () =>
+      api.get<{ pending: number }>("/api/approvals").then((r) => setWaiting(r.pending)).catch(() => {});
+    void poll();
+    const t = setInterval(() => void poll(), 15000);
+    return () => clearInterval(t);
+  }, [canAnswer, loc.pathname]);
 
   const logout = async () => {
     try {
@@ -102,6 +116,9 @@ export function AppLayout() {
             >
               <it.icon className="h-4 w-4" />
               <span>{it.label}</span>
+              {it.to === "/approvals" && waiting > 0 && (
+                <Badge variant="warning" className="ml-auto" data-testid="approvals-waiting">{waiting}</Badge>
+              )}
             </NavLink>
           ))}
         </nav>

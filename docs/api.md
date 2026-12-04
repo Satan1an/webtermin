@@ -187,6 +187,20 @@ kill dpkg half way.
 
 `409` while another scan or install is running.
 
+## Approvals (agent requests)
+
+Changes AI agents ask for over [MCP](mcp.md#changes-the-approval-queue). Requests are filed only
+through MCP tools; these routes list and answer them.
+
+| Method | Path                       | Role     | Notes |
+|--------|----------------------------|----------|-------|
+| GET    | `/approvals`               | operator | `{pending, items: [...]}`, newest first (last 100). Each item: `id`, `kind` (`service` / `container` / `package`), `summary`, `reason`, `token`, `requester`, `params`, `plan` (packages), `status`, `min_role`, `expires_at`, `decided_by`, `result`. |
+| POST   | `/approvals/{id}/approve`  | operator | Runs the request in the background and returns it with `status: running`. Package requests need `admin`. |
+| POST   | `/approvals/{id}/deny`     | operator | Optional `{note}`. |
+
+Answering needs a **browser session**: any API token gets `403`, as does a role below the
+request's `min_role`. `409` if the request was already answered or has expired.
+
 ## Firewall (ufw)
 
 | Method | Path                          | Role  | Notes |

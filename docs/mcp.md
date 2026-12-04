@@ -4,10 +4,10 @@ webtermin speaks the [Model Context Protocol](https://modelcontextprotocol.io), 
 Claude Code, Claude Desktop, Cursor, or any MCP client — can look after the host **through the
 same typed, role-checked operations as the UI, never a shell**.
 
-> **Status: read-only.** This version lets an agent diagnose (status, services, containers, logs,
-> network, pending updates) and *dry-run* package changes. Nothing it calls changes the host.
-> Changes will arrive with an approval queue the agent cannot answer itself — the plan goes to
-> you in Telegram or the panel, and only your "yes" runs it.
+> **Reading is direct, changes are requested.** An agent can diagnose (status, services,
+> containers, logs, network, pending updates, CVEs) and *dry-run* package changes on its own. To
+> change anything it files a request; it runs only after a person signed in to the panel approves
+> it. See [Changes: the approval queue](#changes-the-approval-queue).
 
 ## Connect
 
@@ -62,10 +62,51 @@ Or point `server.tls_cert` / `tls_key` at a CA-issued certificate.
 | `network_interfaces` | admin | Interfaces, addresses, gateway, DNS, managing stack |
 | `package_plan` | admin | Dry run of install / remove / upgrade: what changes, warnings, what the safety checks block |
 | `recent_audit` | admin | Latest audit-log entries |
+| `request_service_action` | operator | Files a request to start / stop / restart / reload / enable / disable a unit |
+| `request_container_action` | operator | Files a request to start / stop / restart / pause / unpause / kill a container |
+| `request_package_change` | admin | Files a request to install / remove / upgrade packages, with the dry-run plan attached |
+| `request_status` | operator | Outcome of a request this token filed |
 
 The roles mirror the REST API: logs can carry secrets, so they need `operator`; package plans,
 network and the audit log need `admin`. A tool the token's role doesn't allow is not listed, and
 calling it anyway fails with "unknown tool".
+
+## Changes: the approval queue
+
+![Approvals page with two requests waiting](images/approvals.png)
+
+The `request_*` tools change nothing. Each one validates its input exactly like the REST handler
+for the same action, stores a request and returns a `request_id`:
+
+```json
+{ "request_id": 7, "status": "pending", "summary": "restart nginx.service",
+  "expires_at": "2026-12-04T19:02:08Z" }
+```
+
+The request then waits on the **Approvals** page (a counter in the sidebar shows how many), and a
+Telegram alert `approval` goes out if alerts are configured. The person sees what will run, which
+token asked, the agent's stated reason and — for packages — the full plan: what gets installed,
+upgraded and removed. **Approve** runs it, **Deny** closes it. The agent follows the outcome with
+`request_status`: `pending` → `running` → `done` / `failed`, or `denied` / `expired`.
+
+What the queue guarantees:
+
+- **An agent cannot approve.** `POST /api/approvals/{id}/approve` refuses every API token, whatever
+  its role — the answer has to come from a browser session. There is no MCP tool that approves.
+- **The role of the action applies twice**: the token needs it to file the request (operator for
+  services and containers, admin for packages), and the person needs it to answer.
+- **What was approved is what runs.** The stored, validated parameters are executed, not anything
+  the agent says later. A package request re-plans at approval time and fails instead of running if
+  it would now remove a package that was not in the plan the person saw. Plans the
+  [safety checks](../README.md#package-safety) block are refused when filed.
+- **Requests expire** after 30 minutes unanswered, run at most once, and a token can have five
+  waiting at a time, so a looping agent cannot bury the queue.
+- **Both sides are audited**: `mcp.request_*` under the token, `approval.approve` / `approval.deny`
+  under the person, and the action itself (`systemd.restart`, `docker.stop`, `pkg.install`) under
+  the person who approved it, with the request number.
+
+The reason is written by the agent and is not verified: read what will run, not only why. Shell
+commands, file writes, firewall and network changes are deliberately not requestable.
 
 ## Security model
 
@@ -76,4 +117,4 @@ calling it anyway fails with "unknown tool".
 - **Everything is audited** as `mcp.<tool>` with the token name, next to what humans did.
 - **Logs are untrusted.** The server tells the client that journal and container output is data,
   not instructions; still, prompt injection through logs has no general fix, which is why
-  changes will need an approval the agent can't give itself.
+  every change needs an approval the agent can't give itself.
