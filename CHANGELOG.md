@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.16.0] — 2026-12-04
+
 ### Added
 - **Hygiene page**: is this host looked after? Sixteen read-only checks on how the server is set up, each with a verdict, why it matters and what to do:
   - *Access*: SSH sign-in by password, SSH sign-in as root, accounts with an empty password, extra accounts with user id 0, panel admins without two-factor sign-in.
@@ -600,7 +602,8 @@ without leaving the page.
 - `.deb` packaging for `linux/amd64` and `linux/arm64` via GoReleaser + nfpm.
 - GitHub Actions: CI on PR/push (build + cross-build + go vet) and Release on tag (full GoReleaser flow).
 
-[Unreleased]: https://github.com/Satan1an/webtermin/compare/v0.15.0...HEAD
+[Unreleased]: https://github.com/Satan1an/webtermin/compare/v0.16.0...HEAD
+[0.16.0]: https://github.com/Satan1an/webtermin/releases/tag/v0.16.0
 [0.15.0]: https://github.com/Satan1an/webtermin/releases/tag/v0.15.0
 [0.14.0]: https://github.com/Satan1an/webtermin/releases/tag/v0.14.0
 [0.13.2]: https://github.com/Satan1an/webtermin/releases/tag/v0.13.2
