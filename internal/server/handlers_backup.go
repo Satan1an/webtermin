@@ -21,12 +21,15 @@ type backupOut struct {
 	SizeBytes int64     `json:"size_bytes"`
 	Paths     []string  `json:"paths"`
 	CreatedAt time.Time `json:"created_at"`
+	Auto      bool      `json:"auto"`     // made by the schedule
+	Verified  bool      `json:"verified"` // read back to the end after writing
 }
 
 func toBackupOut(b *store.Backup) backupOut {
 	return backupOut{
 		ID: b.ID, Name: b.Name, Path: b.Path,
 		SizeBytes: b.SizeBytes, Paths: b.Paths, CreatedAt: b.CreatedAt,
+		Auto: b.Auto, Verified: b.Verified,
 	}
 }
 
@@ -62,15 +65,16 @@ func (s *Server) handleBackupCreate(w http.ResponseWriter, r *http.Request) {
 	if len(paths) == 0 {
 		paths = backup.DefaultPaths
 	}
-	outDir := filepath.Join(s.Cfg.DataDir, "backups")
-	full, size, err := backup.Create(outDir, req.Name, paths)
+	s.backupRun.Lock()
+	defer s.backupRun.Unlock()
+	full, size, err := s.writeBackup(req.Name, paths)
 	if err != nil {
 		s.auditBackup(r, "backup.create", req.Name, audit.OutcomeError, err.Error())
 		writeJSONError(w, 400, err.Error())
 		return
 	}
 	u := UserFrom(r)
-	rec, err := s.Store.CreateBackup(req.Name, full, size, paths, u.ID)
+	rec, err := s.Store.CreateBackup(req.Name, full, size, paths, &u.ID, false, true)
 	if err != nil {
 		writeJSONError(w, 500, err.Error())
 		return

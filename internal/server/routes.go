@@ -196,6 +196,9 @@ func (s *Server) routes() http.Handler {
 	// archive itself contains the panel's whole state).
 	authed.HandleFunc("GET /api/backups", s.protected(auth.RoleOperator, s.handleBackupsList))
 	authed.HandleFunc("POST /api/backups", s.protected(auth.RoleAdmin, s.handleBackupCreate))
+	authed.HandleFunc("GET /api/backups/schedule", s.protected(auth.RoleOperator, s.handleBackupScheduleGet))
+	authed.HandleFunc("PUT /api/backups/schedule", s.protected(auth.RoleAdmin, s.handleBackupSchedulePut))
+	authed.HandleFunc("POST /api/backups/schedule/run", s.protected(auth.RoleAdmin, s.handleBackupScheduleRun))
 	authed.HandleFunc("GET /api/backups/{id}/download", s.protected(auth.RoleAdmin, s.handleBackupDownload))
 	authed.HandleFunc("DELETE /api/backups/{id}", s.protected(auth.RoleAdmin, s.handleBackupDelete))
 

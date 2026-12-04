@@ -21,7 +21,7 @@ by that role.
 | Firewall      | `/firewall`       | admin     | admin      | ufw rules (allow/deny by spec). Status + numbered rules + toggle. |
 | Network       | `/network`        | admin     | admin      | NetworkManager interfaces. Static / DHCP / DNS / hostname. |
 | WireGuard     | `/wireguard`      | admin     | admin      | Peers list, add (with in-process keypair gen), remove. Persists to `/etc/wireguard/<iface>.conf`. |
-| Backup        | `/backup`         | operator  | admin      | Tar.gz snapshots of `/etc/webtermin` + `/var/lib/webtermin` + extra paths. |
+| Backup        | `/backup`         | operator  | admin      | Tar.gz snapshots of `/etc/webtermin` + `/var/lib/webtermin` + extra paths, by hand or on a schedule (daily / weekly). Scheduled ones are kept by count (daily, weekly, monthly) and by two disk limits; each archive is read back after writing. |
 | Panel users   | `/panel-users`    | admin     | admin      | Manage panel accounts: create, change role, reset password, remove. Last-admin guard. |
 | Audit log     | `/audit`          | admin     | —          | Every mutating action, with user / IP / target / outcome. SQLite-backed. |
 
@@ -63,4 +63,4 @@ prefixes when searching or aggregating:
 | `security.*`     | CVE scanner: scan / install / uninstall / ack / unack. |
 | `docker.*`       | container create / remove / action / exec.open+close, image.build+remove, network/volume CRUD, prune. |
 | `stacks.*`       | deploy / update / start / stop / delete. |
-| `backup.*`       | create / download / delete. |
+| `backup.*`       | create / download / delete; `backup.schedule` (settings changed), `backup.scheduled` (a scheduled run, user `schedule`), `backup.prune` (an old backup deleted, with the reason). |

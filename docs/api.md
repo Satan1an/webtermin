@@ -252,6 +252,14 @@ request's `min_role`. `409` if the request was already answered or has expired.
 | POST   | `/backups`                                | admin    | `{name, paths?: []}`. Default paths: `/etc/webtermin` + `/var/lib/webtermin`. |
 | GET    | `/backups/{id}/download`                  | admin    | Streams the tar.gz (contains the panel database). |
 | DELETE | `/backups/{id}`                           | admin    | Deletes the file too. |
+| GET    | `/backups/schedule`                       | operator | `{schedule, next_run?, last?, disk}`. `last` is the last scheduled run: `{at, outcome: ok\|failed\|skipped, message, removed}`. `disk`: `total`, `free`, `used` (by scheduled backups), `budget`, `min_free`, `count`. |
+| PUT    | `/backups/schedule`                       | admin    | `{enabled, every: daily\|weekly, hour: 0–23, weekday: 0–6 (0 = Sunday), paths, keep_daily, keep_weekly, keep_monthly, max_percent: 1–90, min_free_percent: 0–50}`. Host time. |
+| POST   | `/backups/schedule/run`                   | admin    | Makes a scheduled backup now with the saved settings, retention included. `409` with the reason if it failed or did not fit. |
+
+Items in the list carry `auto` (made by the schedule) and `verified` (read back to the end after writing).
+Retention touches only `auto` backups: the newest of each of the last `keep_daily` days, `keep_weekly` ISO weeks
+and `keep_monthly` months stay; then the oldest go while scheduled backups take more than `max_percent` of the
+filesystem or less than `min_free_percent` of it is free. The newest one is never deleted.
 
 ## Error shape
 

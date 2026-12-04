@@ -54,7 +54,7 @@ func TestCreate_RoundTrip(t *testing.T) {
 	}
 
 	out := t.TempDir()
-	full, size, err := Create(out, "test-snapshot", []string{src})
+	full, size, err := Create(out, "test-snapshot", []string{src}, nil)
 	if err != nil {
 		t.Fatalf("Create: %v", err)
 	}
@@ -93,13 +93,13 @@ func TestCreate_RoundTrip(t *testing.T) {
 }
 
 func TestCreate_RejectsBadName(t *testing.T) {
-	if _, _, err := Create(t.TempDir(), "../bad", []string{"/etc"}); err == nil {
+	if _, _, err := Create(t.TempDir(), "../bad", []string{"/etc"}, nil); err == nil {
 		t.Fatal("expected name rejection")
 	}
 }
 
 func TestCreate_RejectsBadPath(t *testing.T) {
-	if _, _, err := Create(t.TempDir(), "ok", []string{"/etc/../shadow"}); err == nil {
+	if _, _, err := Create(t.TempDir(), "ok", []string{"/etc/../shadow"}, nil); err == nil {
 		t.Fatal("expected path rejection")
 	}
 }
@@ -108,7 +108,7 @@ func TestCreate_TolerantOfMissingRoot(t *testing.T) {
 	// /var/lib/webtermin may not exist on test machines — Create should
 	// silently skip rather than fail the whole backup.
 	out := t.TempDir()
-	if _, _, err := Create(out, "ok", []string{"/this/does/not/exist/anywhere"}); err != nil {
+	if _, _, err := Create(out, "ok", []string{"/this/does/not/exist/anywhere"}, nil); err != nil {
 		t.Fatalf("missing root should not fail: %v", err)
 	}
 }

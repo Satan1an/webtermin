@@ -15,7 +15,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - *Recovery*: age of the newest panel backup, running containers on images older than six months.
 - A finding can be **acknowledged** with a reason and a term, like a CVE; the acknowledgement lapses by itself when what is found changes. A check that cannot be determined (no root, tool not installed) says so instead of passing or failing.
 - **Weekly digest** in Telegram (event `digest`, Monday 09:00 host time): host checks, vulnerabilities, pending updates and reboot, agent requests waiting, and acknowledgements that end within 14 days — or one line saying all is in order.
+- **Scheduled backups** with retention that follows the disk. On the Backup page: every day or every week at a chosen hour (a host that was off catches up once), keep the newest backup of each of the last N days, weeks and months, and two disk limits — the share of the filesystem scheduled backups may take, and the free space that must stay. When a limit is crossed the oldest go first; the newest always stays; a backup that would not fit is skipped and reported instead of filling the disk. Backups made by hand are never deleted by the schedule. Telegram alert `backup` when a run fails or is skipped; `GET`/`PUT /api/backups/schedule`, `POST /api/backups/schedule/run`.
+- Every backup is **read back** to the end after writing and marked verified.
 - The dashboard shows a card when a check fails; Telegram alert `hygiene` when one starts failing; MCP tool `host_hygiene`; `GET /api/hygiene`, `POST /api/hygiene/{check,ack,unack}`.
+
+### Fixed
+- A backup of `/var/lib/webtermin` no longer contains the earlier backups (each archive used to hold all the previous ones) or the scanners' downloaded databases, and no longer fails when a file changes size while it is being read.
 
 ## [0.15.0] — 2026-12-04
 

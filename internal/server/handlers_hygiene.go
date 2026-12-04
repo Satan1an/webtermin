@@ -34,7 +34,8 @@ func (s *Server) hygieneInputs(ctx context.Context) hygiene.Inputs {
 	if rep := s.Vulns.Report(); rep != nil {
 		in.CVEScanned, in.CVEUrgent, in.OSEndOfLife = true, rep.Urgent, rep.EOL
 	}
-	if users, err := s.Store.ListUsers(); err == nil {
+	// Before first-run setup there is nobody to judge: no verdict, not "ok".
+	if users, err := s.Store.ListUsers(); err == nil && len(users) > 0 {
 		in.PanelUsersKnown = true
 		for _, u := range users {
 			if u.Role == string(auth.RoleAdmin) && u.TOTPSecret == "" {

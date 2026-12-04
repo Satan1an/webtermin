@@ -154,7 +154,7 @@ notify:
   telegram:
     bot_token: "123456:ABC…"
     chat_id: "123456789"
-  events: []      # empty = all: login, lockout, denied, reboot, setup, service_failed, disk, updates, cve, approval, hygiene, digest
+  events: []      # empty = all: login, lockout, denied, reboot, setup, service_failed, disk, updates, cve, approval, hygiene, digest, backup
   disk_pct: 90
 ```
 
@@ -220,7 +220,7 @@ Initial v0.1 → v0.9 roadmap is **complete**. Highlights of what shipped:
 - ✅ OIDC SSO (Authentik / Authelia / Keycloak / Auth0 / …)
 - ✅ Cron, firewall (ufw), network (nmcli), WireGuard, packages (apt/dnf)
 - ✅ Portainer-grade Docker module + Compose stacks
-- ✅ Backups (tar.gz of `/etc/webtermin` + `/var/lib/webtermin` + custom paths)
+- ✅ Backups (tar.gz of `/etc/webtermin` + `/var/lib/webtermin` + custom paths), by hand or on a schedule with retention that follows the disk
 - ✅ Non-root mode (sudoers + docker group)
 - ✅ `.deb` / `.rpm` / `.apk` packages
 - ✅ Russian-language README + SECURITY
@@ -228,7 +228,6 @@ Initial v0.1 → v0.9 roadmap is **complete**. Highlights of what shipped:
 
 Post-1.0 ideas (gather user feedback first):
 
-- [ ] Backup scheduling via systemd timers
 - [ ] Wi-Fi management (`nmcli dev wifi …`)
 - [ ] 24h Dashboard history (rrdtool-style)
 - [ ] Email / webhook alerts on selected audit events

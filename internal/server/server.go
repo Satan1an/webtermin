@@ -15,6 +15,7 @@ import (
 
 	"github.com/Satan1an/webtermin/internal/audit"
 	"github.com/Satan1an/webtermin/internal/auth"
+	"github.com/Satan1an/webtermin/internal/backup"
 	"github.com/Satan1an/webtermin/internal/config"
 	"github.com/Satan1an/webtermin/internal/hygiene"
 	"github.com/Satan1an/webtermin/internal/notify"
@@ -44,6 +45,10 @@ type Server struct {
 
 	Hygiene *hygiene.Service
 
+	backupRun  sync.Mutex // one archive is written at a time
+	backupMu   sync.Mutex // guards the schedule and its state files
+	backupDisk func(dir string) backup.Disk
+
 	// approvalExec runs an approved agent request; a field so tests can
 	// stand in for systemd, Docker and apt.
 	approvalExec func(ctx context.Context, a *store.Approval) (action, target, result string, err error)
@@ -71,6 +76,7 @@ func New(cfg *config.Config, st *store.Store, lg *slog.Logger, webFS fs.FS) *Ser
 	s.Hygiene.Inputs = s.hygieneInputs
 	s.Hygiene.OnReport = s.alertOnHygiene
 	s.approvalExec = s.execApproval
+	s.backupDisk = diskOf
 	if err := st.FailRunningApprovals("the panel restarted before this action finished; check the host"); err != nil {
 		lg.Warn("approvals: closing interrupted requests failed", "err", err)
 	}
@@ -113,6 +119,7 @@ func (s *Server) Run(ctx context.Context) error {
 
 	go s.Vulns.Run(ctx)
 	go s.Hygiene.Run(ctx)
+	go s.backupLoop(ctx)
 
 	mux := s.routes()
 	s.HTTPSrv = &http.Server{

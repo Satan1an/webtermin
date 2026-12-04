@@ -306,7 +306,7 @@ func extraRootAccounts(passwd string) []string {
 func checkPanel2FA(in Inputs) Check {
 	c := Check{ID: "panel_2fa", Group: GroupAccess, Title: "Two-factor sign-in for panel admins"}
 	if !in.PanelUsersKnown {
-		return skip(c, "Could not list the panel's users.")
+		return skip(c, "The panel has no users yet, or they could not be listed.")
 	}
 	if len(in.AdminsWithout2FA) == 0 {
 		c.Status, c.Summary = StatusOK, "Every panel admin signs in with a second factor."
@@ -790,7 +790,7 @@ func checkBackups(in Inputs, now time.Time) Check {
 	if !in.BackupsKnown {
 		return skip(c, "Could not list backups.")
 	}
-	const fix = "Create one on the Backup page and copy it off this host: a backup that lives only here is lost with the disk."
+	const fix = "Turn on the schedule on the Backup page (or create one by hand) and copy backups off this host: one that lives only here is lost with the disk."
 	switch {
 	case in.Backups == 0:
 		c.Status, c.key, c.Fix = StatusWarn, "none", fix

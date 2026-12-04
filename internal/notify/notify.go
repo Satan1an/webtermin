@@ -31,10 +31,11 @@ const (
 	EventApproval      = "approval"       // an AI agent filed a change request that waits for an answer
 	EventHygiene       = "hygiene"        // a host hygiene check started failing
 	EventDigest        = "digest"         // weekly summary of the host's state, Monday morning
+	EventBackup        = "backup"         // a scheduled backup failed or was skipped
 )
 
 var AllEvents = []string{EventLogin, EventLockout, EventDenied, EventReboot, EventSetup,
-	EventServiceFailed, EventDisk, EventUpdates, EventCVE, EventApproval, EventHygiene, EventDigest}
+	EventServiceFailed, EventDisk, EventUpdates, EventCVE, EventApproval, EventHygiene, EventDigest, EventBackup}
 
 type Config struct {
 	BotToken string

@@ -43,8 +43,10 @@ func ValidPath(p string) bool {
 }
 
 // Create writes paths to a .tar.gz under outDir/<name>-<ts>.tar.gz and returns
-// (final path, size in bytes). Failures clean up any partial file.
-func Create(outDir, name string, paths []string) (string, int64, error) {
+// (final path, size in bytes). Failures clean up any partial file. Anything
+// at or below an exclude path is left out; outDir always is, or every archive
+// would contain all the earlier ones.
+func Create(outDir, name string, paths, exclude []string) (string, int64, error) {
 	if !ValidName(name) {
 		return "", 0, fmt.Errorf("invalid backup name")
 	}
@@ -71,8 +73,12 @@ func Create(outDir, name string, paths []string) (string, int64, error) {
 	gz := gzip.NewWriter(f)
 	tw := tar.NewWriter(gz)
 
+	skip := map[string]bool{filepath.Clean(outDir): true}
+	for _, e := range exclude {
+		skip[filepath.Clean(e)] = true
+	}
 	for _, p := range paths {
-		if err := tarTree(tw, p); err != nil {
+		if err := tarTree(tw, p, skip); err != nil {
 			tw.Close()
 			gz.Close()
 			os.Remove(full)
@@ -99,7 +105,10 @@ func Create(outDir, name string, paths []string) (string, int64, error) {
 // tarTree walks `root` and writes every regular file, directory, and symlink
 // it encounters into tw with paths relative to `/`. Sockets, devices, fifos
 // are skipped — they're meaningless on restore anyway.
-func tarTree(tw *tar.Writer, root string) error {
+func tarTree(tw *tar.Writer, root string, skip map[string]bool) error {
+	if skip[filepath.Clean(root)] {
+		return nil
+	}
 	info, err := os.Lstat(root)
 	if err != nil {
 		if os.IsNotExist(err) {
@@ -114,10 +123,63 @@ func tarTree(tw *tar.Writer, root string) error {
 	}
 	return filepath.Walk(root, func(path string, info os.FileInfo, err error) error {
 		if err != nil {
+			// A file that vanished while walking (a temp file, a rotated log)
+			// is not a reason to lose the whole backup.
+			if os.IsNotExist(err) {
+				return nil
+			}
 			return err
+		}
+		if skip[path] {
+			if info.IsDir() {
+				return filepath.SkipDir
+			}
+			return nil
 		}
 		return addEntry(tw, path, info)
 	})
+}
+
+type zeros struct{}
+
+func (zeros) Read(p []byte) (int, error) {
+	clear(p)
+	return len(p), nil
+}
+
+// Verify reads an archive to the end and returns how many entries it holds.
+// It proves the file is a complete, readable .tar.gz, not that the content
+// is what was wanted.
+func Verify(path string) (entries int, err error) {
+	f, err := os.Open(path) // #nosec G304 -- a path this package produced
+	if err != nil {
+		return 0, err
+	}
+	defer f.Close()
+	gz, err := gzip.NewReader(f)
+	if err != nil {
+		return 0, err
+	}
+	tr := tar.NewReader(gz)
+	for {
+		if _, err := tr.Next(); err == io.EOF {
+			break
+		} else if err != nil {
+			return entries, err
+		}
+		if _, err := io.Copy(io.Discard, tr); err != nil { // #nosec G110 -- discarded, bounded by the file we wrote
+			return entries, err
+		}
+		entries++
+	}
+	// Read to the end so the gzip checksum is checked too.
+	if _, err := io.Copy(io.Discard, gz); err != nil { // #nosec G110
+		return entries, err
+	}
+	if entries == 0 {
+		return 0, fmt.Errorf("the archive is empty")
+	}
+	return entries, gz.Close()
 }
 
 func addEntry(tw *tar.Writer, path string, info os.FileInfo) error {
@@ -145,12 +207,19 @@ func addEntry(tw *tar.Writer, path string, info os.FileInfo) error {
 		return err
 	}
 	if mode.IsRegular() {
-		f, err := os.Open(path)
+		f, err := os.Open(path) // #nosec G304 -- paths come from the admin's backup settings
 		if err != nil {
 			return err
 		}
 		defer f.Close()
-		if _, err := io.Copy(tw, f); err != nil {
+		// Exactly the size in the header: a file that grows meanwhile (a log,
+		// the database's journal) must not break the archive, and one that
+		// shrank is padded.
+		n, err := io.CopyN(tw, f, hdr.Size)
+		if err == io.EOF {
+			_, err = io.CopyN(tw, zeros{}, hdr.Size-n)
+		}
+		if err != nil {
 			return err
 		}
 	}

@@ -35,7 +35,8 @@ notify:
     chat_id: ""
   # Empty = all: login (new IP), lockout, denied, reboot, setup,
   # service_failed, disk, updates, cve, approval, hygiene,
-  # digest (one summary every Monday at 09:00 host time).
+  # digest (one summary every Monday at 09:00 host time),
+  # backup (a scheduled backup failed or did not fit on the disk).
   events: []
   disk_pct: 90
 

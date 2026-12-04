@@ -139,7 +139,22 @@ func (s *Store) migrate() error {
 	}
 	// Upgrade-path: pre-RBAC databases need the column added explicitly.
 	// `ADD COLUMN` is safe under SQLite — it's a metadata-only operation.
-	return s.ensureColumn("users", "role", "TEXT NOT NULL DEFAULT 'admin'")
+	if err := s.ensureColumn("users", "role", "TEXT NOT NULL DEFAULT 'admin'"); err != nil {
+		return err
+	}
+	// Scheduled backups (0.16): which ones the schedule made, and which were
+	// read back after writing.
+	if err := s.ensureColumn("backups", "auto", "INTEGER NOT NULL DEFAULT 0"); err != nil {
+		return err
+	}
+	return s.ensureColumn("backups", "verified", "INTEGER NOT NULL DEFAULT 0")
+}
+
+// Checkpoint moves the write-ahead log into the database file, so a copy of
+// the file taken right after holds everything committed so far.
+func (s *Store) Checkpoint() error {
+	_, err := s.DB.Exec(`PRAGMA wal_checkpoint(TRUNCATE)`)
+	return err
 }
 
 // ensureColumn adds `column` to `table` only if it doesn't already exist.

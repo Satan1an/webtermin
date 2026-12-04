@@ -17,14 +17,17 @@ type Backup struct {
 	Paths     []string // paths included in this archive
 	CreatedAt time.Time
 	CreatedBy *int64
+	Auto      bool // made by the schedule; only these are subject to retention
+	Verified  bool // read back to the end after writing
 }
 
-func (s *Store) CreateBackup(name, path string, size int64, paths []string, createdBy int64) (*Backup, error) {
+// CreateBackup records an archive. createdBy is nil for a scheduled one.
+func (s *Store) CreateBackup(name, path string, size int64, paths []string, createdBy *int64, auto, verified bool) (*Backup, error) {
 	now := nowUnix()
 	res, err := s.DB.Exec(
-		`INSERT INTO backups(name, path, size_bytes, paths, created_at, created_by)
-		 VALUES(?, ?, ?, ?, ?, ?)`,
-		name, path, size, strings.Join(paths, "\n"), now, createdBy,
+		`INSERT INTO backups(name, path, size_bytes, paths, created_at, created_by, auto, verified)
+		 VALUES(?, ?, ?, ?, ?, ?, ?, ?)`,
+		name, path, size, strings.Join(paths, "\n"), now, createdBy, auto, verified,
 	)
 	if err != nil {
 		return nil, err
@@ -35,14 +38,14 @@ func (s *Store) CreateBackup(name, path string, size int64, paths []string, crea
 
 func (s *Store) GetBackup(id int64) (*Backup, error) {
 	row := s.DB.QueryRow(
-		`SELECT id, name, path, size_bytes, paths, created_at, created_by
+		`SELECT id, name, path, size_bytes, paths, created_at, created_by, auto, verified
 		 FROM backups WHERE id = ?`, id)
 	return scanBackup(row)
 }
 
 func (s *Store) ListBackups() ([]*Backup, error) {
 	rows, err := s.DB.Query(
-		`SELECT id, name, path, size_bytes, paths, created_at, created_by
+		`SELECT id, name, path, size_bytes, paths, created_at, created_by, auto, verified
 		 FROM backups ORDER BY id DESC`)
 	if err != nil {
 		return nil, err
@@ -81,7 +84,7 @@ func scanBackupRow(s backupScanner) (*Backup, error) {
 	var paths string
 	var created int64
 	var createdBy sql.NullInt64
-	if err := s.Scan(&b.ID, &b.Name, &b.Path, &b.SizeBytes, &paths, &created, &createdBy); err != nil {
+	if err := s.Scan(&b.ID, &b.Name, &b.Path, &b.SizeBytes, &paths, &created, &createdBy, &b.Auto, &b.Verified); err != nil {
 		return nil, err
 	}
 	b.CreatedAt = time.Unix(created, 0)

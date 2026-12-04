@@ -153,6 +153,10 @@ test("hygiene page checks the host and a finding can be acknowledged with a reas
   await page.goto("/hygiene");
   await expect(page.getByRole("heading", { name: "Hygiene" })).toBeVisible();
 
+  // The first run may predate the setup spec's admin; look at the stand as it is now.
+  await page.getByRole("button", { name: "Check now" }).click();
+  await expect(page.getByText(/Last checked/)).toBeVisible();
+
   // The stand is a fresh install: no backup of the panel yet, and its admin has no second factor.
   const backups = page.getByTestId("check-backups");
   await expect(backups).toHaveAttribute("data-status", "warn", { timeout: 20_000 });
@@ -178,4 +182,37 @@ test("hygiene page checks the host and a finding can be acknowledged with a reas
 
   await page.getByRole("button", { name: "Check now" }).click();
   await expect(page.getByText(/Last checked/)).toBeVisible();
+});
+
+test("backups run on a schedule's settings, are verified and leave earlier archives out", async ({ page }) => {
+  await page.goto("/backup");
+  const card = page.getByTestId("backup-schedule");
+  await expect(card).toContainText("off");
+
+  // Keep one daily backup only, then make two: retention removes the first.
+  await card.getByLabel("Daily backups to keep").fill("1");
+  await card.getByLabel("Weekly backups to keep").fill("0");
+  await card.getByLabel("Monthly backups to keep").fill("0");
+  await card.getByRole("checkbox").check();
+  await card.getByRole("button", { name: "Save schedule" }).click();
+  await expect(card).toContainText("next:");
+
+  await card.getByRole("button", { name: "Run now" }).click();
+  await expect(page.getByTestId("backup-last")).toContainText("last run: ok", { timeout: 30_000 });
+  const rows = page.getByTestId("backup-row").filter({ hasText: "scheduled" });
+  await expect(rows).toHaveCount(1);
+  await expect(rows.first()).toContainText("verified");
+  const first = await page.getByTestId("backup-last").textContent();
+
+  await page.waitForTimeout(1100); // archive names carry the second they were made in
+  await card.getByRole("button", { name: "Run now" }).click();
+  await expect(page.getByTestId("backup-last")).not.toHaveText(first ?? "", { timeout: 30_000 });
+  await expect(page.getByTestId("backup-last")).toContainText("1 old removed");
+  await expect(rows).toHaveCount(1);
+  await expect(page.getByTestId("backup-disk")).toContainText("1 scheduled backup takes");
+
+  // Leave the stand as it was: the schedule off.
+  await card.getByRole("checkbox").uncheck();
+  await card.getByRole("button", { name: "Save schedule" }).click();
+  await expect(card.getByText("off", { exact: true })).toBeVisible();
 });
