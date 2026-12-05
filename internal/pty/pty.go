@@ -81,7 +81,7 @@ func (s *Session) Resize(rows, cols uint16) error {
 // since webtermin needs root for system management).
 func Start(username, defaultShell string, rows, cols uint16) (*Session, error) {
 	shell := defaultShell
-	var uid, gid int = -1, -1
+	var cred *syscall.Credential // nil: run as the panel's own user
 	var groups []uint32
 	var home string
 
@@ -90,12 +90,11 @@ func Start(username, defaultShell string, rows, cols uint16) (*Session, error) {
 		if err != nil {
 			return nil, err
 		}
-		// 32 bits: what the kernel takes, so the conversion below cannot wrap.
-		if n, err := strconv.ParseUint(u.Uid, 10, 32); err == nil {
-			uid = int(n)
-		}
-		if n, err := strconv.ParseUint(u.Gid, 10, 32); err == nil {
-			gid = int(n)
+		// Parsed as 32 bits, which is what the kernel takes, and kept unsigned.
+		uid, uerr := strconv.ParseUint(u.Uid, 10, 32)
+		gid, gerr := strconv.ParseUint(u.Gid, 10, 32)
+		if uerr == nil && gerr == nil {
+			cred = &syscall.Credential{Uid: uint32(uid), Gid: uint32(gid)}
 		}
 		home = u.HomeDir
 		// Supplementary groups: without them the shell silently loses the
@@ -144,11 +143,9 @@ func Start(username, defaultShell string, rows, cols uint16) (*Session, error) {
 		// Don't let the panel's root environment claim to be root.
 		cmd.Env = append(cmd.Env, "USER="+username, "LOGNAME="+username)
 	}
-	if uid >= 0 {
-		cmd.SysProcAttr = &syscall.SysProcAttr{
-			Credential: &syscall.Credential{Uid: uint32(uid), Gid: uint32(gid), Groups: groups},
-			Setsid:     true,
-		}
+	if cred != nil {
+		cred.Groups = groups
+		cmd.SysProcAttr = &syscall.SysProcAttr{Credential: cred, Setsid: true}
 	}
 	tty, err := pty.StartWithSize(cmd, &pty.Winsize{Rows: rows, Cols: cols})
 	if err != nil {
