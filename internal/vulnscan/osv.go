@@ -40,6 +40,9 @@ type srcPackage struct {
 	BinVer   string // version of the first binary, shown to the admin
 }
 
+// debianNext numbers the Debian releases that are still in development.
+var debianNext = map[string]string{"forky": "14", "duke": "15"}
+
 // osvEcosystem maps os-release to an OSV ecosystem, e.g. "Debian:12". ok is
 // false when the light engine does not cover this OS.
 func osvEcosystem(osRelease string) (eco, pretty string, ok bool) {
@@ -52,9 +55,14 @@ func osvEcosystem(osRelease string) (eco, pretty string, ok bool) {
 	ver := kv["VERSION_ID"]
 	switch kv["ID"] {
 	case "debian":
-		// "12" or "12.4"; testing/unstable have no VERSION_ID.
+		// "12" or "12.4"
 		if major, _, _ := strings.Cut(ver, "."); major != "" {
 			return "Debian:" + major, "debian " + ver, true
+		}
+		// Testing and unstable have no VERSION_ID and share one codename: that
+		// of the next release, which OSV already tracks by number.
+		if num := debianNext[kv["VERSION_CODENAME"]]; num != "" {
+			return "Debian:" + num, "debian " + kv["VERSION_CODENAME"], true
 		}
 	case "ubuntu":
 		if ver != "" {
@@ -116,14 +124,21 @@ func parseDpkgStatus(r io.Reader) []srcPackage {
 	return out
 }
 
+// osvCacheRev is raised when reduceOSV starts to extract something new, so
+// that records cached by an older version are read again.
+const osvCacheRev = 1
+
 // osvVuln is the part of an OSV record the report needs, as cached on disk.
 type osvVuln struct {
+	Rev      int               `json:"rev"`
 	ID       string            `json:"id"`
 	Modified string            `json:"modified"`
 	Title    string            `json:"title"`
 	Severity string            `json:"severity"`
 	Score    float64           `json:"score,omitempty"`
 	Fixed    map[string]string `json:"fixed"` // source package -> fixed version ("" = no fix)
+	// Malicious: the package itself was tampered with (see isMalicious).
+	Malicious bool `json:"malicious,omitempty"`
 }
 
 type osvRecord struct {
@@ -152,7 +167,8 @@ type osvRecord struct {
 }
 
 func reduceOSV(rec osvRecord, eco string) osvVuln {
-	v := osvVuln{ID: rec.ID, Modified: rec.Modified, Fixed: map[string]string{}}
+	v := osvVuln{Rev: osvCacheRev, ID: rec.ID, Modified: rec.Modified, Fixed: map[string]string{}}
+	v.Malicious = isMalicious(rec.Summary) || isMalicious(rec.Details)
 	var v3, v4, vendor string
 	for _, s := range rec.Severity {
 		switch s.Type {
@@ -180,7 +196,7 @@ func reduceOSV(rec osvRecord, eco string) osvVuln {
 		v.Fixed[a.Package.Name] = fixed
 		// Debian's "unimportant": not a real security issue in its packaging.
 		if a.EcosystemSpecific.Urgency == "unimportant" {
-			v.Severity, v.Score = "LOW", 0
+			v.Severity, v.Score, v.Malicious = "LOW", 0, false
 		}
 	}
 	v.Title = rec.Summary
@@ -301,7 +317,7 @@ func (s *Scanner) osvDetails(ctx context.Context, eco string, ids map[string]str
 	for id, modified := range ids {
 		var v osvVuln
 		if b, err := os.ReadFile(filepath.Join(dir, filepath.Base(id)+".json")); err == nil && // #nosec G304
-			json.Unmarshal(b, &v) == nil && v.Modified == modified && v.ID == id {
+			json.Unmarshal(b, &v) == nil && v.Rev == osvCacheRev && v.Modified == modified && v.ID == id {
 			out[id] = v
 			continue
 		}
@@ -410,7 +426,7 @@ func (s *Scanner) scanOSV(ctx context.Context) (*Report, error) {
 				continue
 			}
 			c := CVE{ID: cve, Severity: v.Severity, Score: v.Score, Title: v.Title,
-				Fixed: v.Fixed[p.Name], URL: "https://osv.dev/vulnerability/" + id}
+				Malicious: v.Malicious, Fixed: v.Fixed[p.Name], URL: "https://osv.dev/vulnerability/" + id}
 			if c.Fixed == "" {
 				c.Status = "affected"
 			}

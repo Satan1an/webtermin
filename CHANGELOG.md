@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- Security page: **backdoored packages**. An advisory that says the package itself carries planted code (xz in 2024, anacron in 2026) is now always **urgent**, whatever its CVSS score and even without a fix, is marked `backdoor`, and raises the Telegram alert `cve` even if the package was urgent already. The mark is read from the wording of the advisory.
+- The online CVE check covers **Debian testing and unstable**.
+
 ## [0.16.0] — 2026-12-04
 
 ### Added

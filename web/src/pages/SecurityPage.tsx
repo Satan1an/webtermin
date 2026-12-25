@@ -39,6 +39,7 @@ interface CVE {
   status?: string;
   url?: string;
   kev: boolean;
+  malicious?: boolean;
   epss?: number;
   epss_percentile?: number;
   level: Level;
@@ -52,6 +53,7 @@ interface Pkg {
   fixed?: string;
   severity: string;
   kev: boolean;
+  malicious?: boolean;
   epss?: number;
   exposed: boolean;
   level: Level;
@@ -75,7 +77,7 @@ interface Report {
 }
 
 const LEVELS: { id: Level; label: string; hint: string }[] = [
-  { id: "urgent", label: "Urgent", hint: "Exploited in the wild, or fixable and critical, likely to be exploited soon, or high in a package that listens on the network" },
+  { id: "urgent", label: "Urgent", hint: "A backdoor in the package, exploited in the wild, or fixable and critical, likely to be exploited soon, or high in a package that listens on the network" },
   { id: "planned", label: "Planned", hint: "A fix is available: goes away with the next upgrade" },
   { id: "watch", label: "Watch", hint: "No fix from the distribution yet" },
 ];
@@ -318,6 +320,9 @@ export function SecurityPage() {
                       </div>
                       <div className="col-span-3 flex items-center gap-1 flex-wrap">
                         <Badge variant={sevVariant(p.severity)}>{p.severity.toLowerCase()}</Badge>
+                        {p.malicious && (
+                          <Badge variant="destructive" title="Malicious code was planted in this package. Upgrade or remove it, then check the host for signs of use">backdoor</Badge>
+                        )}
                         {p.kev && (
                           <Badge variant="destructive" title="Listed in CISA's Known Exploited Vulnerabilities catalogue">
                             <Flame className="mr-1 h-3 w-3" /> exploited
@@ -377,6 +382,7 @@ export function SecurityPage() {
                             <Badge variant={sevVariant(c.severity)} className="shrink-0">
                               {c.severity.toLowerCase()}{c.score ? ` ${c.score.toFixed(1)}` : ""}
                             </Badge>
+                            {c.malicious && <Badge variant="destructive" className="shrink-0">backdoor</Badge>}
                             {c.kev && <Badge variant="destructive" className="shrink-0">exploited</Badge>}
                             {c.epss !== undefined && (
                               <Badge

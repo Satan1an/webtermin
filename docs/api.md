@@ -178,7 +178,7 @@ kill dpkg half way.
 | Method | Path                    | Role  | Notes |
 |--------|-------------------------|-------|-------|
 | GET    | `/security/status`      | any   | `{tool, online, engine, state, stage, error, auto, summary}`. `engine` is what the next scan uses: `trivy`, `osv` or `""`. `tool.blockers` / `tool.warnings` say why the offline scanner cannot (or should not) be installed here. |
-| GET    | `/security/report`      | any   | Last report: packages with `level` (`urgent` / `planned` / `watch`), `kev`, `epss`, `exposed`, `fixed` and their CVEs (each with `epss` and `epss_percentile` when known; `epss: false` on the report means the scores were unavailable). `404` before the first scan. |
+| GET    | `/security/report`      | any   | Last report: packages with `level` (`urgent` / `planned` / `watch`), `malicious` (a backdoor planted in the package; absent otherwise), `kev`, `epss`, `exposed`, `fixed` and their CVEs (each with `epss` and `epss_percentile` when known; `epss: false` on the report means the scores were unavailable). `404` before the first scan. |
 | POST   | `/security/scan`        | admin | Starts a scan in the background (`202`); poll `/security/status`. `?refresh=0` skips the offline database update. With the online engine the first call is the consent to send the package list to osv.dev. |
 | POST   | `/security/install`     | admin | Downloads Trivy (pinned version, sha256-checked) and scans. `400` with the reason if the host cannot run it. |
 | POST   | `/security/uninstall`   | admin | Removes the managed Trivy and its database; the last report is kept. |

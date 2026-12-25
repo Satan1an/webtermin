@@ -12,7 +12,7 @@ import (
 
 // Levels, most pressing first.
 const (
-	LevelUrgent  = "urgent"  // exploited in the wild, or fixable and critical / likely to be exploited / high in a network-facing package
+	LevelUrgent  = "urgent"  // a backdoored package, exploited in the wild, or fixable and critical / likely to be exploited / high in a network-facing package
 	LevelPlanned = "planned" // a fix exists: goes away with the next upgrade
 	LevelWatch   = "watch"   // no fix from the distribution yet
 )
@@ -26,6 +26,9 @@ type CVE struct {
 	Status   string  `json:"status,omitempty"`
 	URL      string  `json:"url,omitempty"`
 	KEV      bool    `json:"kev"`
+	// Malicious marks a backdoor put into the package on purpose, as opposed
+	// to a mistake in its code.
+	Malicious bool `json:"malicious,omitempty"`
 	// EPSS is the probability (0..1) of exploitation in the next 30 days;
 	// Percentile is its rank among all CVEs. Zero when unknown.
 	EPSS       float64 `json:"epss,omitempty"`
@@ -43,8 +46,9 @@ type Package struct {
 	Fixed     string   `json:"fixed,omitempty"` // version that clears every fixable CVE
 	Severity  string   `json:"severity"`        // worst
 	KEV       bool     `json:"kev"`
-	EPSS      float64  `json:"epss,omitempty"` // highest among its CVEs that are not acknowledged
-	Exposed   bool     `json:"exposed"`        // owns a process listening on a non-loopback address
+	Malicious bool     `json:"malicious,omitempty"` // has a backdoor nobody acknowledged
+	EPSS      float64  `json:"epss,omitempty"`      // highest among its CVEs that are not acknowledged
+	Exposed   bool     `json:"exposed"`             // owns a process listening on a non-loopback address
 	Level     string   `json:"level"`
 	Acked     int      `json:"acked"` // how many of the CVEs are acknowledged
 	CVEs      []CVE    `json:"cves"`
@@ -83,6 +87,7 @@ type trivyReport struct {
 			Status           string
 			PrimaryURL       string
 			Title            string
+			Description      string
 			Severity         string
 			CVSS             map[string]struct{ V3Score float64 }
 		}
@@ -99,10 +104,24 @@ func rank(m map[string]int, k string) int {
 	return len(m)
 }
 
+// maliciousText recognises advisories about code planted in a package. No
+// database has a field for it: the CVSS score of a backdoor describes how hard
+// it is to use (xz got 10.0, anacron in 2026 only 7.0), and neither KEV nor
+// EPSS list it in the first days. The patterns want the package to *have* a
+// backdoor; "an attacker could install a backdoor" is an ordinary bug.
+var maliciousText = regexp.MustCompile(`(?i)\bbackdoored\b` +
+	`|\b(?:has|had|contains?|contained|includes?|included) an? (?:[\w-]+ ){0,5}backdoor\b` +
+	`|\bmalicious code (?:was|has been|had been) (?:discovered|found|inserted|injected|embedded|added|introduced|planted) in\b`)
+
+func isMalicious(text string) bool {
+	return maliciousText.MatchString(strings.Join(strings.Fields(text), " "))
+}
+
 func level(c CVE, exposed bool) string {
 	fixable := c.Fixed != ""
 	switch {
-	case c.KEV, fixable && c.Severity == "CRITICAL", fixable && exposed && c.Severity == "HIGH",
+	// A backdoor is urgent without a fix too: the package can be removed.
+	case c.Malicious, c.KEV, fixable && c.Severity == "CRITICAL", fixable && exposed && c.Severity == "HIGH",
 		fixable && c.EPSS >= epssUrgent:
 		return LevelUrgent
 	case fixable:
@@ -144,7 +163,8 @@ func parseTrivy(raw []byte) (osName string, eol bool, fs []finding, err error) {
 				name = v.PkgName
 			}
 			c := CVE{ID: v.VulnerabilityID, Severity: v.Severity, Title: strings.TrimSpace(v.Title),
-				Fixed: v.FixedVersion, Status: v.Status, URL: v.PrimaryURL}
+				Fixed: v.FixedVersion, Status: v.Status, URL: v.PrimaryURL,
+				Malicious: isMalicious(v.Title) || isMalicious(v.Description)}
 			for _, s := range v.CVSS {
 				c.Score = max(c.Score, s.V3Score)
 			}
@@ -214,6 +234,7 @@ func finalize(rep *Report) {
 	for i := range rep.Packages {
 		p := &rep.Packages[i]
 		p.Severity, p.Level, p.KEV, p.Fixed, p.Acked, p.EPSS = "UNKNOWN", LevelWatch, false, "", 0, 0
+		p.Malicious = false
 		for j := range p.CVEs {
 			c := &p.CVEs[j]
 			c.Level = level(*c, p.Exposed)
@@ -222,6 +243,7 @@ func finalize(rep *Report) {
 				p.Acked++
 			} else {
 				p.EPSS = max(p.EPSS, c.EPSS)
+				p.Malicious = p.Malicious || c.Malicious
 			}
 			rep.Severity[c.Severity]++
 			p.KEV = p.KEV || c.KEV
@@ -241,6 +263,9 @@ func finalize(rep *Report) {
 			}
 			if (a.Ack != nil) != (b.Ack != nil) { // acknowledged ones lead the quiet part
 				return boolLess(a.Ack != nil, b.Ack != nil)
+			}
+			if a.Malicious != b.Malicious {
+				return boolLess(a.Malicious, b.Malicious)
 			}
 			if d := rank(sevRank, a.Severity) - rank(sevRank, b.Severity); d != 0 {
 				return d
@@ -262,6 +287,9 @@ func finalize(rep *Report) {
 	slices.SortStableFunc(rep.Packages, func(a, b Package) int {
 		if d := rank(levelRank, a.Level) - rank(levelRank, b.Level); d != 0 {
 			return d
+		}
+		if a.Malicious != b.Malicious {
+			return boolLess(a.Malicious, b.Malicious)
 		}
 		if (a.Acked > 0) != (b.Acked > 0) {
 			return boolLess(a.Acked > 0, b.Acked > 0)
@@ -311,19 +339,22 @@ func versionLess(a, b string) bool {
 }
 
 // NewUrgent lists packages that are urgent in cur but were not in prev, for
-// alerting. With no previous report, every urgent package is new.
+// alerting. A backdoor is news even in a package that was urgent already. With no previous report, every urgent package is new.
 func NewUrgent(prev, cur *Report) []Package {
-	was := map[string]bool{}
+	was, wasMalicious := map[string]bool{}, map[string]bool{}
 	if prev != nil {
 		for _, p := range prev.Packages {
 			if p.Level == LevelUrgent {
 				was[p.Name] = true
 			}
+			if p.Malicious {
+				wasMalicious[p.Name] = true
+			}
 		}
 	}
 	var out []Package
 	for _, p := range cur.Packages {
-		if p.Level == LevelUrgent && !was[p.Name] {
+		if p.Level == LevelUrgent && (!was[p.Name] || p.Malicious && !wasMalicious[p.Name]) {
 			out = append(out, p)
 		}
 	}

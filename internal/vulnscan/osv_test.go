@@ -56,7 +56,8 @@ func TestOSVEcosystem(t *testing.T) {
 		"ID=debian\nVERSION_ID=\"12\"\n":                         "Debian:12",
 		"PRETTY_NAME=\"Armbian 25.8\"\nID=debian\nVERSION_ID=13": "Debian:13",
 		"ID=ubuntu\nVERSION_ID=\"24.04\"\n":                      "Ubuntu:24.04",
-		"ID=debian\nPRETTY_NAME=\"Debian GNU/Linux trixie/sid\"": "", // no release number
+		"ID=debian\nPRETTY_NAME=\"Debian GNU/Linux trixie/sid\"": "",          // no release number
+		"ID=debian\nVERSION_CODENAME=forky":                      "Debian:14", // testing and sid
 		"ID=rocky\nVERSION_ID=\"9.4\"":                           "",
 		"ID=raspbian\nID_LIKE=debian\nVERSION_ID=\"12\"":         "", // its own package versions
 	} {

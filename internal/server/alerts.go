@@ -152,6 +152,9 @@ func (s *Server) alertOnVulnReport(prev, cur *vulnscan.Report) {
 		}
 		if len(p.CVEs) > 0 {
 			l += " (" + p.CVEs[0].ID
+			if p.Malicious {
+				l += ", BACKDOOR in the package"
+			}
 			if p.KEV {
 				l += ", exploited in the wild"
 			}
